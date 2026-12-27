@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>英雄聖水對決：ELIXIR ARENA (動態對決版)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- PeerJS for Serverless WebRTC P2P Multiplayer on GitHub Pages -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #060813;
+      --panel-bg: rgba(15, 22, 43, 0.86);
+      --cyan: #22d3ee;
+      --purple: #a855f7;
+      --gold: #fbbf24;
+      --rose: #f43f5e;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: radial-gradient(circle at 20% 10%, #1d1746 0%, #0a0f24 48%, #04060d 100%);
+      color: #f8fafc;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-display { font-family: 'Orbitron', 'Noto Sans TC', sans-serif; }
+
+    .glass-panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .glow-cyan { box-shadow: 0 0 18px rgba(34, 211, 238, 0.35), inset 0 0 10px rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.7) !important; }
+    .glow-gold { box-shadow: 0 0 22px rgba(251, 191, 36, 0.35), inset 0 0 12px rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.7) !important; }
+
+    .btn-esport {
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-esport:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.12); }
+    .btn-esport:active:not(:disabled) { transform: translateY(1px) scale(0.97); }
+    .btn-esport:disabled { opacity: 0.38; cursor: not-allowed; filter: grayscale(0.45); }
+
+    .bar-fill { transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes urgentPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(244, 63, 94, 0.55); }
+      50% { box-shadow: 0 0 24px rgba(244, 63, 94, 0.95); }
+    }
+    .timer-urgent { animation: urgentPulse 0.45s infinite ease-in-out; }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.6); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.55); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-purple-500/40">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-14 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- ==================== LOBBY & SELECT WRAPPER (Scrollable) ==================== -->
+  <div id="nonBattleWrapper" class="min-h-screen flex flex-col">
+    <!-- Standard Header -->
+    <header class="sticky top-0 z-40 border-b border-purple-500/20 bg-slate-950/85 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-600 via-fuchsia-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-purple-500/30 text-lg">⚡</div>
+          <div>
+            <h1 class="font-display text-sm sm:text-lg font-black tracking-wider bg-gradient-to-r from-cyan-300 via-purple-300 to-amber-300 bg-clip-text text-transparent">
+              ELIXIR ARENA
+            </h1>
+            <p class="text-[11px] text-slate-400 leading-none">英雄聖水對決 · 動態實時對決版</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-[11px] px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-slate-300 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="engineBadgeText">偵測連線引擎...</span>
+          </span>
+          <button onclick="toggleSound()" class="sound-btn px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 transition">🔊 音效開</button>
+          <button onclick="openModal('rulesModal')" class="px-2.5 py-1.5 rounded-lg bg-purple-600/25 hover:bg-purple-600/40 border border-purple-500/40 text-xs text-purple-200 font-medium transition">📖 規則 / GitHub部署</button>
+          <button id="btnHeaderLeave" onclick="openModal('leaveModal')" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-600/25 hover:bg-rose-600/45 border border-rose-500/40 text-xs text-rose-200 font-medium transition">🚪 離開</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 flex-1">
+      <!-- ==================== VIEW 1: LOBBY ==================== -->
+      <section id="viewLobby" class="space-y-6">
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden">
+          <div class="absolute -top-24 -left-24 w-64 h-64 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+          <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-bold tracking-wide mb-3">
+            60FPS 動態戰場 · 每 5 秒 1 AP 實時對決 · 20 位英雄 · 5 輪積分賽
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-cyan-300 via-white to-purple-300 bg-clip-text text-transparent mb-3">
+            英雄聖水對決
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-6">
+            每 5 秒重置 1 點行動點（不保留、超時自動不行動），雙方同步在動態戰場中交鋒！善用普攻、二段連擊、70–90% 隨機格擋、0 AP 戰術道具與英雄大招，奪下 5 輪總冠軍！
+          </p>
+
+          <div class="max-w-md mx-auto mb-6">
+            <label class="block text-left text-xs text-slate-400 mb-1.5 font-medium">玩家暱稱</label>
+            <input id="inputNickname" type="text" maxlength="14" placeholder="輸入你的召喚師名稱..."
+              class="w-full px-4 py-2.5 rounded-xl bg-slate-900/90 border border-purple-500/40 focus:border-cyan-400 focus:outline-none text-white text-sm sm:text-base transition" />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto text-left">
+            <!-- Online PvP -->
+            <div class="glass-panel rounded-2xl p-5 border-cyan-500/40 hover:border-cyan-400 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl">🌐</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-semibold">雙人實時聯機</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-1">實時聯機 (Online PvP)</h3>
+                <p class="text-xs text-slate-400 mb-4">房間隊長自動生成 6 位數字房號，對手輸入即連線。支援 GitHub Pages 免伺服器 P2P 直連。</p>
+              </div>
+              <button onclick="openOnlinePanel()" class="btn-esport w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/25">
+                進入聯機大廳
+              </button>
+            </div>
+
+            <!-- vs AI -->
+            <div class="glass-panel rounded-2xl p-5 border-purple-500/40 hover:border-purple-400 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl">🤖</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 font-semibold">立即開戰</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-1">單人對戰 AI (vs Bot)</h3>
+                <p class="text-xs text-slate-400 mb-4">挑戰智慧動態 AI，立即體驗 5 秒節拍動態對決、60FPS 戰場特效與全 20 位英雄技能。</p>
+              </div>
+              <button onclick="startLocalOrAIMode('ai')" class="btn-esport w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white font-bold text-sm shadow-lg shadow-purple-500/25">
+                開始挑戰 AI
+              </button>
+            </div>
+
+            <!-- Local 2P -->
+            <div class="glass-panel rounded-2xl p-5 border-amber-500/40 hover:border-amber-400 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-2xl">⌨️</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">同機同步鍵盤</span>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-1">同機雙人 (Local 2P)</h3>
+                <p class="text-xs text-slate-400 mb-4">P1 使用 Q/W/E/R、P2 使用 U/I/O/P，雙人同步 5 秒實時輸入出招，刺激面對面競技！</p>
+              </div>
+              <button onclick="startLocalOrAIMode('local')" class="btn-esport w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-sm shadow-lg shadow-amber-500/25">
+                開始同機對決
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Online Room Setup Panel -->
+        <div id="onlineSetupPanel" class="hidden glass-panel rounded-2xl p-5 sm:p-6 max-w-3xl mx-auto border-cyan-500/40">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-cyan-300 flex items-center gap-2"><span>📡</span> 實時聯機房間設定</h3>
+            <button onclick="closeOnlinePanel()" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded-lg bg-slate-800">關閉</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-slate-900/75 rounded-xl p-4 border border-slate-700/80 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-white text-sm">👑 建立房間（房間隊長）</h4>
+                <span class="text-[11px] text-cyan-300">隨機 6 位數字</span>
+              </div>
+              <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer bg-slate-800/70 p-2.5 rounded-lg border border-slate-700">
+                <input id="chkNoDupOnline" type="checkbox" checked class="w-4 h-4 accent-cyan-500 rounded" />
+                <span>5 輪英雄不可重複選擇</span>
+              </label>
+              <button id="btnCreateRoom" onclick="createOnlineRoom()" class="btn-esport w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 text-white font-bold text-sm">
+                建立房間並生成房號
+              </button>
+              <div id="hostWaitingBox" class="hidden mt-3 p-3.5 rounded-xl bg-cyan-950/40 border border-cyan-500/40 text-center space-y-2">
+                <p class="text-xs text-cyan-200">房間已建立！分享 6 位數房號給對手：</p>
+                <div class="flex items-center justify-center gap-2">
+                  <span id="displayRoomCode" class="font-display text-3xl font-black tracking-[0.22em] text-amber-300">000000</span>
+                  <button onclick="copyRoomCode()" class="px-2.5 py-1.5 rounded-lg bg-cyan-600/30 hover:bg-cyan-600/50 border border-cyan-400/50 text-xs text-cyan-100">📋 複製</button>
+                </div>
+                <p class="text-xs text-slate-300 flex items-center justify-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span> 等待對手加入中...
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-slate-900/75 rounded-xl p-4 border border-slate-700/80 space-y-3">
+              <h4 class="font-bold text-white text-sm">🔑 加入房間</h4>
+              <p class="text-xs text-slate-400">輸入房間隊長提供的 6 位數字房號，立即連線進入選角階段。</p>
+              <input id="inputJoinCode" type="text" inputmode="numeric" maxlength="6" placeholder="輸入 6 位數字房號"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-purple-400 focus:outline-none text-center font-display text-xl tracking-[0.2em] text-white" />
+              <button id="btnJoinRoom" onclick="joinOnlineRoom()" class="btn-esport w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold text-sm">
+                加入對戰房間
+              </button>
+              <p id="joinStatusText" class="text-xs text-center text-slate-400 min-h-[16px]"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 20 Heroes Preview -->
+        <div class="glass-panel rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-white text-sm sm:text-base flex items-center gap-2"><span>⚔️</span> 20 位參戰英雄陣容</h3>
+            <span class="text-xs text-slate-400">13 位原創經典英雄 + 7 位全新平衡英雄</span>
+          </div>
+          <div id="lobbyHeroPreview" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: HERO SELECTION ==================== -->
+      <section id="viewSelect" class="hidden space-y-4">
+        <!-- Scoreboard strip -->
+        <div class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center font-bold text-cyan-300 text-sm">P1</div>
+            <div>
+              <div id="selP1Name" class="text-xs sm:text-sm font-bold text-white">玩家 1</div>
+              <div class="text-xs text-cyan-300 font-display font-bold">總分: <span id="selP1Score">0</span></div>
+            </div>
+          </div>
+          <div class="text-center">
+            <div class="text-xs font-bold text-amber-300 tracking-wider uppercase mb-1">第 <span id="selRoundNum">1</span> / 5 輪選角</div>
+            <div id="selRoundDots" class="flex items-center justify-center gap-1.5"></div>
+          </div>
+          <div class="flex items-center gap-2.5 text-right">
+            <div>
+              <div id="selP2Name" class="text-xs sm:text-sm font-bold text-white">玩家 2</div>
+              <div class="text-xs text-rose-300 font-display font-bold">總分: <span id="selP2Score">0</span></div>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-400/40 flex items-center justify-center font-bold text-rose-300 text-sm">P2</div>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                <span>🛡️</span> 英雄盲選階段
+                <span id="selectTurnBanner" class="text-xs px-2.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200">請選擇出戰英雄</span>
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">雙方選定並鎖定英雄後，將立即進入 60FPS 動態對決戰場。</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <span id="p1LockPill" class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">P1 選擇中</span>
+              <span id="p2LockPill" class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">P2 選擇中</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button onclick="setHeroFilter('ALL')" data-filter="ALL" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-600 text-white">全部 (20)</button>
+            <button onclick="setHeroFilter('TK')" data-filter="TK" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">🛡️ TK 坦克</button>
+            <button onclick="setHeroFilter('AD')" data-filter="AD" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">⚔️ AD 輸出</button>
+            <button onclick="setHeroFilter('AT')" data-filter="AT" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">✨ AT 特殊輔助</button>
+            <button onclick="setHeroFilter('CT')" data-filter="CT" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">❄️ CT 控制</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div id="heroSelectGrid" class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 max-h-[500px] overflow-y-auto pr-1"></div>
+            <div class="lg:col-span-4 glass-panel rounded-2xl p-4 border-purple-500/40 flex flex-col justify-between">
+              <div id="heroInspector" class="space-y-3">
+                <div class="text-center py-10 text-slate-400 text-sm">點擊左側英雄卡片查看數值與技能</div>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-700/70">
+                <button id="btnLockHero" onclick="lockSelectedHero()" disabled
+                  class="btn-esport w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-purple-600 to-fuchsia-600 text-white font-black text-sm tracking-wide shadow-lg shadow-purple-500/30">
+                  🔒 鎖定出戰
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: FINAL CHAMPIONSHIP ==================== -->
+      <section id="viewFinal" class="hidden space-y-5">
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 text-center relative overflow-hidden border-amber-400/50 glow-gold">
+          <div class="text-5xl sm:text-6xl mb-3">🏆</div>
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold mb-2">5 輪總決賽結束</span>
+          <h2 id="finalWinnerTitle" class="font-display text-2xl sm:text-4xl font-black text-amber-300 mb-2">冠軍誕生！</h2>
+          <p id="finalSubtitle" class="text-slate-300 text-sm mb-6"></p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-6">
+            <div class="bg-slate-900/80 rounded-xl p-4 border border-cyan-500/40">
+              <div id="finalP1Name" class="text-sm font-bold text-cyan-300">玩家 1</div>
+              <div id="finalP1Total" class="font-display text-3xl font-black text-white my-1">0</div>
+              <div id="finalP1Stats" class="text-xs text-slate-400"></div>
+            </div>
+            <div class="bg-slate-900/80 rounded-xl p-4 border border-rose-500/40">
+              <div id="finalP2Name" class="text-sm font-bold text-rose-300">玩家 2</div>
+              <div id="finalP2Total" class="font-display text-3xl font-black text-white my-1">0</div>
+              <div id="finalP2Stats" class="text-xs text-slate-400"></div>
+            </div>
+          </div>
+
+          <div id="finalAwards" class="flex flex-wrap justify-center gap-3 mb-6 text-xs"></div>
+
+          <div class="max-w-3xl mx-auto overflow-x-auto mb-6">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-700 text-slate-400">
+                  <th class="py-2 px-3">輪次</th>
+                  <th class="py-2 px-3">P1 英雄 / 分數</th>
+                  <th class="py-2 px-3">P2 英雄 / 分數</th>
+                  <th class="py-2 px-3">勝方</th>
+                </tr>
+              </thead>
+              <tbody id="finalHistoryBody" class="divide-y divide-slate-800"></tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="requestRematch()" class="btn-esport px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-black text-sm shadow-lg">🔄 再戰 5 輪</button>
+            <button onclick="leaveToLobby()" class="btn-esport px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-sm">🏠 返回大廳</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 3: FULLSCREEN DYNAMIC BATTLE ARENA ==================== -->
+  <section id="viewBattle" class="hidden h-screen w-screen flex flex-col overflow-hidden bg-slate-950">
+    <!-- 1. TOP INFO BAR -->
+    <div class="shrink-0 h-12 px-3 bg-slate-950/95 border-b border-purple-500/30 flex items-center justify-between gap-2 z-20">
+      <!-- Left: Round & Score -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 font-display font-bold text-xs">
+          R<span id="btRoundNum">1</span>/5
+        </span>
+        <div class="hidden sm:flex items-center gap-1.5 text-xs font-display font-bold">
+          <span class="text-cyan-300" id="btTopP1Score">0</span>
+          <span class="text-slate-500">:</span>
+          <span class="text-rose-300" id="btTopP2Score">0</span>
+        </div>
+        <span id="btRoomBadge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 truncate max-w-[130px]">AI 對戰</span>
+      </div>
+
+      <!-- Center: Beat Counter & Mode Toggle -->
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold text-purple-300">節拍 #<span id="btBeatNum" class="font-display">1</span></span>
+        <button id="btnBeatMode" onclick="toggleBeatMode()" class="px-2 py-1 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 border border-indigo-400/40 text-[11px] text-indigo-200 font-medium transition" title="切換節拍結算模式">
+          ⚡ 雙鎖即發・5秒限時
+        </button>
+      </div>
+
+      <!-- Right: Log, Sound, Leave -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="openModal('logModal')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-cyan-200">📜 記錄</button>
+        <button onclick="toggleSound()" class="sound-btn px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200">🔊</button>
+        <button onclick="openModal('leaveModal')" class="px-2 py-1 rounded-lg bg-rose-600/25 hover:bg-rose-600/45 border border-rose-500/40 text-xs text-rose-200">🚪</button>
+      </div>
+    </div>
+
+    <!-- 2. MIDDLE 3-COLUMN ARENA (Left P1 | Center Canvas | Right P2) -->
+    <div class="flex-1 min-h-0 flex flex-row overflow-hidden relative">
+      <!-- LEFT STATUS PANEL (Player 1) -->
+      <aside class="w-44 sm:w-56 md:w-64 shrink-0 bg-slate-900/90 border-r border-cyan-500/25 p-2.5 sm:p-3 flex flex-col justify-between overflow-y-auto z-10">
+        <div class="space-y-2.5">
+          <!-- Hero Header -->
+          <div class="flex items-center gap-2">
+            <div id="p1Avatar" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-800 border-2 border-cyan-400/70 flex items-center justify-center text-2xl shrink-0 shadow-md">🔥</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] px-1 rounded bg-cyan-500/25 text-cyan-300 font-bold">P1</span>
+                <span id="p1PlayerName" class="text-[11px] text-slate-300 truncate">玩家 1</span>
+              </div>
+              <div id="p1HeroName" class="text-xs sm:text-sm font-black text-white truncate">Fire Wizard</div>
+              <div id="p1PosTags" class="flex gap-1 mt-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Action Status Badge -->
+          <div id="p1BeatBadge" class="text-center py-1 px-2 rounded-lg text-[11px] font-bold bg-cyan-500/20 border border-cyan-400/40 text-cyan-200">
+            ⚡ 1 AP 待命
+          </div>
+
+          <!-- HP Bar -->
+          <div>
+            <div class="flex justify-between text-[11px] mb-0.5">
+              <span class="text-rose-300 font-bold">❤️ HP</span>
+              <span id="p1HpText" class="font-display font-bold text-white">30/30</span>
+            </div>
+            <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
+              <div id="p1HpBar" class="bar-fill h-full bg-gradient-to-r from-rose-600 to-pink-400 rounded-full" style="width:100%"></div>
+            </div>
+          </div>
+
+          <!-- Shield Bar -->
+          <div>
+            <div class="flex justify-between text-[11px] mb-0.5">
+              <span class="text-sky-300 font-bold">🛡️ 護盾</span>
+              <span id="p1ShieldText" class="font-display font-bold text-sky-200">0</span>
+            </div>
+            <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
+              <div id="p1ShieldBar" class="bar-fill h-full bg-gradient-to-r from-sky-500 to-cyan-300 rounded-full" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Elixir Bar -->
+          <div>
+            <div class="flex justify-between text-[11px] mb-0.5">
+              <span class="text-purple-300 font-bold">💧 聖水 ELX</span>
+              <span id="p1ElxText" class="font-display font-bold text-purple-200">5</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
+              <div id="p1ElxBar" class="bar-fill h-full bg-gradient-to-r from-purple-600 via-fuchsia-500 to-pink-400 rounded-full" style="width:25%"></div>
+            </div>
+          </div>
+
+          <!-- ATK & Gold -->
+          <div class="grid grid-cols-2 gap-1.5 text-center">
+            <div class="bg-slate-950/70 rounded-lg py-1 px-1.5 border border-slate-800">
+              <div class="text-[10px] text-slate-400">⚔️ ATK</div>
+              <div id="p1AtkText" class="font-display text-xs font-bold text-rose-300">10</div>
+            </div>
+            <div class="bg-slate-950/70 rounded-lg py-1 px-1.5 border border-slate-800">
+              <div class="text-[10px] text-slate-400">💰 金幣</div>
+              <div id="p1GoldText" class="font-display text-xs font-bold text-amber-300">30G</div>
+            </div>
+          </div>
+
+          <!-- Buffs / Debuffs -->
+          <div id="p1Statuses" class="flex flex-wrap gap-1 min-h-[20px]"></div>
+        </div>
+
+        <!-- Skill Summary -->
+        <div class="mt-2 p-2 rounded-xl bg-slate-950/80 border border-purple-500/25 text-[10px] leading-snug">
+          <div class="flex justify-between font-bold text-purple-300 mb-0.5">
+            <span>✨ 專屬技能</span>
+            <span id="p1SkillCostText" class="text-fuchsia-300">5 ELX</span>
+          </div>
+          <p id="p1SkillDesc" class="text-slate-300 line-clamp-3"></p>
+        </div>
+      </aside>
+
+      <!-- CENTER BATTLEFIELD CANVAS (60FPS) -->
+      <div id="canvasContainer" class="flex-1 min-w-0 relative bg-slate-950 overflow-hidden">
+        <canvas id="battleCanvas" class="block w-full h-full"></canvas>
+      </div>
+
+      <!-- RIGHT STATUS PANEL (Player 2) -->
+      <aside class="w-44 sm:w-56 md:w-64 shrink-0 bg-slate-900/90 border-l border-rose-500/25 p-2.5 sm:p-3 flex flex-col justify-between overflow-y-auto z-10">
+        <div class="space-y-2.5">
+          <!-- Hero Header -->
+          <div class="flex items-center gap-2 flex-row-reverse text-right">
+            <div id="p2Avatar" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-slate-800 border-2 border-rose-400/70 flex items-center justify-center text-2xl shrink-0 shadow-md">❄️</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-end gap-1">
+                <span id="p2PlayerName" class="text-[11px] text-slate-300 truncate">玩家 2</span>
+                <span class="text-[10px] px-1 rounded bg-rose-500/25 text-rose-300 font-bold">P2</span>
+              </div>
+              <div id="p2HeroName" class="text-xs sm:text-sm font-black text-white truncate">Ice Wizard</div>
+              <div id="p2PosTags" class="flex justify-end gap-1 mt-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Action Status Badge -->
+          <div id="p2BeatBadge" class="text-center py-1 px-2 rounded-lg text-[11px] font-bold bg-rose-500/20 border border-rose-400/40 text-rose-200">
+            ⚡ 1 AP 待命
+          </div>
+
+          <!-- HP Bar -->
+          <div>
+            <div class="flex justify-between text-[11px] mb-0.5">
+              <span class="text-rose-300 font-bold">❤️ HP</span>
+              <span id="p2HpText" class="font-display font-bold text-white">35/35</span>
+            </div>
+            <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
+              <div id="p2HpBar" class="bar-fill h-full bg-gradient-to-r from-rose-600 to-pink-400 rounded-full" style="width:100%"></div>
+            </div>
+          </div>
+
+          <!-- Shield Bar -->
+          <div>
+            <div class="flex justify-between text-[11px] mb-0.5">
+              <span class="text-sky-300 font-bold">🛡️ 護盾</span>
+              <span id="p2ShieldText" class="font-display font-bold text-sky-200">0</span>
+            </div>
+            <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
+              <div id="p2ShieldBar" class="bar-fill h-full bg-gradient-to-r from-sky-500 to-cyan-300 rounded-full" style="width:0%"></div>
+            </div>
+          </div>
+
+          <!-- Elixir Bar -->
+          <div>
+            <div class="flex justify-between text-[11px] mb-0.5">
+              <span class="text-purple-300 font-bold">💧 聖水 ELX</span>
+              <span id="p2ElxText" class="font-display font-bold text-purple-200">1</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
+              <div id="p2ElxBar" class="bar-fill h-full bg-gradient-to-r from-purple-600 via-fuchsia-500 to-pink-400 rounded-full" style="width:5%"></div>
+            </div>
+          </div>
+
+          <!-- ATK & Gold -->
+          <div class="grid grid-cols-2 gap-1.5 text-center">
+            <div class="bg-slate-950/70 rounded-lg py-1 px-1.5 border border-slate-800">
+              <div class="text-[10px] text-slate-400">⚔️ ATK</div>
+              <div id="p2AtkText" class="font-display text-xs font-bold text-rose-300">5</div>
+            </div>
+            <div class="bg-slate-950/70 rounded-lg py-1 px-1.5 border border-slate-800">
+              <div class="text-[10px] text-slate-400">💰 金幣</div>
+              <div id="p2GoldText" class="font-display text-xs font-bold text-amber-300">30G</div>
+            </div>
+          </div>
+
+          <!-- Buffs / Debuffs -->
+          <div id="p2Statuses" class="flex flex-wrap justify-end gap-1 min-h-[20px]"></div>
+        </div>
+
+        <!-- Skill Summary -->
+        <div class="mt-2 p-2 rounded-xl bg-slate-950/80 border border-purple-500/25 text-[10px] leading-snug">
+          <div class="flex justify-between font-bold text-purple-300 mb-0.5">
+            <span>✨ 專屬技能</span>
+            <span id="p2SkillCostText" class="text-fuchsia-300">3 ELX</span>
+          </div>
+          <p id="p2SkillDesc" class="text-slate-300 line-clamp-3"></p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 3. BOTTOM ACTION DECK & 5-SECOND PROGRESS BAR -->
+    <div class="shrink-0 bg-slate-950/95 border-t border-purple-500/35 px-3 py-2.5 z-20 relative">
+      <!-- Floating 0-AP Item Shop Popup -->
+      <div id="shopPopup" class="hidden absolute bottom-full right-3 mb-2 w-80 sm:w-96 glass-panel rounded-2xl p-3 border-amber-400/50 shadow-2xl z-30">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-black text-amber-300">🎒 0 AP 戰術道具商店（即時生效）</span>
+          <div class="flex items-center gap-2">
+            <span id="shopPopupGold" class="font-display text-xs font-bold text-amber-200">30G</span>
+            <button onclick="toggleShopPopup(false)" class="text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded bg-slate-800">✕</button>
+          </div>
+        </div>
+        <div id="shopPopupGrid" class="grid grid-cols-1 gap-1.5"></div>
+      </div>
+
+      <!-- 5-Second Countdown Progress Bar Row -->
+      <div class="max-w-5xl mx-auto mb-2">
+        <div class="flex items-center justify-between text-xs mb-1">
+          <div class="flex items-center gap-2">
+            <span id="apCrystalBadge" class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 font-display font-bold text-[11px]">
+              ⚡ AP: 1/1
+            </span>
+            <span class="text-[11px] text-slate-400 hidden sm:inline">每 5 秒獲得 1 AP・不保留・超時自動不行動（消耗 AP 後 +1 聖水）</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="timerPhaseLabel" class="text-[11px] text-cyan-300 font-bold">決策倒數</span>
+            <span id="timerSecondsText" class="font-display text-base sm:text-lg font-black text-cyan-300 w-12 text-right">5.0s</span>
+          </div>
+        </div>
+        <div id="timerBarOuter" class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-700 p-0.5">
+          <div id="timerBarFill" class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500" style="width: 100%; transition: width 0.06s linear;"></div>
+        </div>
+      </div>
+
+      <!-- Action Buttons Row -->
+      <div class="max-w-5xl mx-auto grid grid-cols-5 gap-2">
+        <button id="btnActAttack" onclick="playerChooseAction('attack')" class="btn-esport py-2 px-2 sm:px-3 rounded-xl bg-gradient-to-br from-rose-600 to-red-700 border border-rose-400/40 text-left shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-black text-white">⚔️ 攻擊</span>
+            <span class="text-[10px] px-1 rounded bg-black/35 text-rose-100 font-display">1 AP</span>
+          </div>
+          <div class="text-[10px] text-rose-100/90 truncate mt-0.5">基本傷害 (+1聖水)</div>
+        </button>
+
+        <button id="btnActDouble" onclick="playerChooseAction('double')" class="btn-esport py-2 px-2 sm:px-3 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 border border-amber-300/40 text-left shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-black text-white">⚡ 二段攻擊</span>
+            <span id="doubleCdBadge" class="text-[10px] px-1 rounded bg-black/35 text-amber-100 font-display">1.75x</span>
+          </div>
+          <div class="text-[10px] text-amber-100/90 truncate mt-0.5">高傷爆發 (CD:1)</div>
+        </button>
+
+        <button id="btnActDefend" onclick="playerChooseAction('defend')" class="btn-esport py-2 px-2 sm:px-3 rounded-xl bg-gradient-to-br from-sky-600 to-blue-700 border border-sky-400/40 text-left shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-black text-white">🛡️ 防禦</span>
+            <span class="text-[10px] px-1 rounded bg-black/35 text-sky-100 font-display">1 AP</span>
+          </div>
+          <div class="text-[10px] text-sky-100/90 truncate mt-0.5">抵擋 70~90% 傷害</div>
+        </button>
+
+        <button id="btnActSkill" onclick="playerChooseAction('skill')" class="btn-esport py-2 px-2 sm:px-3 rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-700 border border-fuchsia-400/40 text-left shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-black text-white">✨ 技能</span>
+            <span id="btnSkillCostBadge" class="text-[10px] px-1 rounded bg-black/40 text-fuchsia-200 font-display">5 ELX</span>
+          </div>
+          <div class="text-[10px] text-fuchsia-100/90 truncate mt-0.5">施放英雄專屬大招</div>
+        </button>
+
+        <button id="btnShopToggle" onclick="toggleShopPopup()" class="btn-esport py-2 px-2 sm:px-3 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 border border-amber-300/50 text-left shadow-md">
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-black text-slate-950">🎒 道具</span>
+            <span class="text-[10px] px-1 rounded bg-black/25 text-slate-950 font-display font-bold">0 AP</span>
+          </div>
+          <div class="text-[10px] text-slate-900 font-bold truncate mt-0.5">💰 <span id="btnShopGold">30G</span> 即時使用</div>
+        </button>
+      </div>
+
+      <!-- Local 2P Simultaneous Keyboard Hint -->
+      <div id="local2pKeyHint" class="hidden max-w-5xl mx-auto mt-1.5 flex items-center justify-between text-[11px] px-2 py-1 rounded-lg bg-slate-900/90 border border-slate-800">
+        <span class="text-cyan-300 font-bold">P1 快捷鍵： [Q]攻擊 · [W]二段 · [E]防禦 · [R]技能</span>
+        <span class="text-rose-300 font-bold">P2 快捷鍵： [U]攻擊 · [I]二段 · [O]防禦 · [P]技能</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MODAL: ROUND SETTLEMENT ==================== -->
+  <div id="roundModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl max-w-2xl w-full p-5 sm:p-6 border-purple-500/50 max-h-[90vh] overflow-y-auto">
+      <div class="text-center mb-4">
+        <span id="rmRoundBadge" class="inline-block px-3 py-1 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-200 text-xs font-bold mb-1">第 1 / 5 輪結算</span>
+        <h3 id="rmWinnerText" class="text-2xl font-black text-amber-300">玩家 1 獲勝！</h3>
+      </div>
+      <div id="rmBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5"></div>
+      <div class="text-center">
+        <button id="btnNextRound" onclick="proceedNextRound()" class="btn-esport px-8 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-black text-sm shadow-lg">
+          進入下一輪選角 ➡️
+        </button>
+        <p id="rmWaitHostHint" class="hidden text-xs text-slate-400 mt-2">等待房間隊長開啟下一輪...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BATTLE LOG ==================== -->
+  <div id="logModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl max-w-lg w-full p-5 border-cyan-500/40 max-h-[80vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-2.5 mb-3">
+        <h3 class="text-base font-black text-cyan-300">📜 本輪實時對戰記錄</h3>
+        <button onclick="closeModal('logModal')" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
+      </div>
+      <div id="battleLogBox" class="flex-1 overflow-y-auto space-y-1.5 text-xs pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RULES & GITHUB DEPLOY ==================== -->
+  <div id="rulesModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl max-w-2xl w-full p-5 sm:p-6 border-cyan-500/40 max-h-[88vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+        <h3 class="text-lg font-black text-cyan-300">📖 動態對決規則與 GitHub Pages 部署說明</h3>
+        <button onclick="closeModal('rulesModal')" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700">
+          <h4 class="font-bold text-white mb-1">⏱️ 5 秒動態節拍與 AP 規則</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>每 5 秒重置為剛好 <strong>1 Action Point (AP)</strong>，<strong>不會累積也不會保留</strong>。</li>
+            <li>倒數結束仍未操作，系統將<strong>自動選擇「不行動」</strong>，該節拍 AP 作廢且<strong>不回復聖水</strong>。</li>
+            <li>只要消耗 1 AP 執行攻擊、二段攻擊、防禦或技能，該節拍結算後自動回復 <strong>+1 聖水 (ELX)</strong>。</li>
+            <li><strong>0 AP 道具商店</strong>可隨時於 5 秒內購買並即時在戰場生效（開局 30G，每節拍 +15G）。</li>
+          </ul>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700">
+          <h4 class="font-bold text-white mb-1">🏆 5 輪積分賽制</h4>
+          <p>每輪依據 <strong>總輸出分 + 總承傷與格擋分 + 對局表現分</strong> 計算基礎分；勝方拿 100%，<strong>敗方分數 × 0.8</strong>。5 輪累計總分最高者奪冠！</p>
+        </div>
+        <div class="p-3 rounded-xl bg-cyan-950/40 border border-cyan-500/40">
+          <h4 class="font-bold text-cyan-300 mb-1">🚀 上傳 GitHub Pages 免費實時聯機</h4>
+          <ol class="list-decimal pl-5 space-y-1">
+            <li>將本檔案改名為 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">index.html</code> 上傳至 GitHub Repository。</li>
+            <li>在 Repository 進入 <strong>Settings → Pages</strong>，選擇 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">main</code> 分支部署。</li>
+            <li>內建 <strong>PeerJS (WebRTC)</strong> 免伺服器 P2P 聯機，直接分享 6 位數字房號即可跨裝置實時動態對決！</li>
+          </ol>
+        </div>
+      </div>
+      <div class="text-right">
+        <button onclick="closeModal('rulesModal')" class="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM LEAVE ==================== -->
+  <div id="leaveModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl max-w-sm w-full p-5 border-rose-500/40 text-center space-y-4">
+      <div class="text-3xl">⚠️</div>
+      <h3 class="text-lg font-bold text-white">確定要離開目前對局嗎？</h3>
+      <p class="text-xs text-slate-400">離開後目前的對戰進度將會結束並返回大廳。</p>
+      <div class="flex gap-2 justify-center">
+        <button onclick="closeModal('leaveModal')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200">繼續對戰</button>
+        <button onclick="leaveToLobby()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white">確定離開</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE BRIDGE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    window.__FB_BRIDGE = {
+      available: false, db: null, auth: null, user: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'elixir-arena-dynamic',
+      async init() {
+        try {
+          if (typeof __firebase_config === 'undefined' || !__firebase_config) return false;
+          const config = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+          if (!config || !config.apiKey) return false;
+          const app = initializeApp(config);
+          this.auth = getAuth(app);
+          this.db = getFirestore(app);
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(this.auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(this.auth);
+          }
+          this.user = this.auth.currentUser;
+          this.available = !!this.user;
+          return this.available;
+        } catch (e) {
+          this.available = false;
+          return false;
+        }
+      },
+      docRef(code) { return doc(this.db, 'artifacts', this.appId, 'public', 'data', 'elixir_dyn_rooms', String(code)); },
+      setDoc, getDoc, onSnapshot, updateDoc
+    };
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const ok = await window.__FB_BRIDGE.init();
+      window.initAppEngine(ok ? 'firebase' : 'peerjs');
+    });
+  </script>
+
+  <!-- ==================== MAIN GAME & 60FPS CANVAS ENGINE ==================== -->
+  <script>
+    /* =========================================================================
+       1. 20 HEROES ROSTER (13 Original Reference + 7 New Balanced)
+       ========================================================================= */
+    const HEROES = [
+      { id: 'fire_wizard', name: 'Fire Wizard', zhName: '火焰法師', avatar: '🔥', hex: '#f97316', proj: 'fireball', hp: 30, atk: 10, elx: 5, pos: ['AD'], cost: 5, skillDesc: '強化普攻，隨機 0.5–2.0 倍，並立即發動攻擊' },
+      { id: 'ice_wizard', name: 'Ice Wizard', zhName: '寒冰法師', avatar: '❄️', hex: '#38bdf8', proj: 'ice', hp: 35, atk: 5, elx: 1, pos: ['CT'], cost: 3, skillDesc: '時間加速：接下來 2 個節拍的行動效果觸發 2 次' },
+      { id: 'earth_wizard', name: 'Earth Wizard', zhName: '大地法師', avatar: '🌍', hex: '#22c55e', proj: 'boulder', hp: 80, atk: 4, elx: 2, pos: ['TK'], cost: 10, skillDesc: '回復所有已受損的生命值（回滿至最大生命）' },
+      { id: 'inferno_dragon', name: 'Inferno Dragon', zhName: '煉獄飛龍', avatar: '🐉', hex: '#ef4444', proj: 'fireball', hp: 50, atk: 1, elx: 10, pos: ['AD'], cost: 1, skillDesc: '永久傷害提升 2–5 點（隨機）' },
+      { id: 'machine', name: 'Machine', zhName: '機關傀儡', avatar: '🤖', hex: '#94a3b8', proj: 'lightning', hp: 45, atk: 6, elx: 1, pos: ['CT'], cost: 3, skillDesc: '扣除對方 4–8 點聖水值' },
+      { id: 'bowler', name: 'Bowler', zhName: '巨石投手', avatar: '🪨', hex: '#a855f7', proj: 'boulder', hp: 35, atk: 5, elx: 8, pos: ['AT'], cost: 3, skillDesc: '反彈自身已受損生命的 80% 作為傷害攻擊敵方' },
+      { id: 'fire_spirit', name: 'Fire spirit', zhName: '烈焰精靈', avatar: '☄️', hex: '#fb923c', proj: 'fireball', hp: 30, atk: 6, elx: 10, pos: ['AD'], cost: 3, skillDesc: '造成敵方當前生命值 40% 傷害，並回復造成傷害 40% 的血量' },
+      { id: 'ice_spirit', name: 'Ice spirit', zhName: '寒冰精靈', avatar: '🧊', hex: '#67e8f9', proj: 'ice', hp: 45, atk: 4, elx: 10, pos: ['CT'], cost: 15, skillDesc: '交換雙方當前血條（直接交換雙方當前生命值）' },
+      { id: 'stone_devil', name: 'Stone Devil', zhName: '石頭惡魔', avatar: '👹', hex: '#dc2626', proj: 'blood', hp: 20, atk: 6, elx: 5, pos: ['AD'], cost: 2, skillDesc: '對敵方造成自身攻擊力傷害，並吸血 90%' },
+      { id: 'clown_mike', name: 'Clown Mike', zhName: '小丑麥克', avatar: '🤡', hex: '#e879f9', proj: 'melee', hp: 48, hpRange: [25, 70], atk: 5, atkRange: [0, 9], elx: 15, pos: ['TK'], cost: 10, skillDesc: '開局隨機HP(25-70)/ATK(0-9)。技能：依已損血量 20% 提升血量上限、血量與攻擊力' },
+      { id: 'sniper', name: 'Sniper', zhName: '神槍狙擊手', avatar: '🎯', hex: '#10b981', proj: 'sniper', hp: 20, atk: 14, elx: 1, pos: ['AD'], cost: 3, skillDesc: '60% 機率造成雙倍普攻傷害並無視護盾與防禦（40% 造成 1 倍無視護盾傷害）' },
+      { id: 'monster', name: 'Monster', zhName: '狂暴巨獸', avatar: '🦖', hex: '#84cc16', proj: 'melee', hp: 70, atk: 3, elx: 1, pos: ['TK', 'AD'], cost: 1, skillDesc: '降低自身當前生命值 15%，永久提升攻擊力 3 點' },
+      { id: 'knight', name: 'Knight', zhName: '聖盾騎士', avatar: '🛡️', hex: '#facc15', proj: 'melee', hp: 90, atk: 4, elx: 5, pos: ['TK', 'CT'], cost: 'dynamic', skillDesc: '消耗 ceil(HP/8) 聖水。護佑：回復自身血量（= 敵方當前聖水 × 4）' },
+      // 7 New Balanced Heroes
+      { id: 'shadow_assassin', name: 'Shadow Assassin', zhName: '暗影刺客', avatar: '🗡️', hex: '#8b5cf6', proj: 'melee', hp: 28, atk: 9, elx: 4, pos: ['AD'], cost: 4, skillDesc: '暗影突襲：造成 1.6 倍攻擊傷害，若敵方未防禦則額外造成 8 點真實傷害' },
+      { id: 'storm_mage', name: 'Storm Mage', zhName: '雷霆法師', avatar: '⚡', hex: '#38bdf8', proj: 'lightning', hp: 36, atk: 7, elx: 6, pos: ['AD', 'CT'], cost: 5, skillDesc: '連鎖閃電：造成 1.5 倍攻擊傷害並麻痺敵人（下節拍敵人輸出降低 40%）' },
+      { id: 'holy_priest', name: 'Holy Priest', zhName: '聖光祭司', avatar: '✨', hex: '#fde047', proj: 'heal', hp: 58, atk: 4, elx: 6, pos: ['AT'], cost: 4, skillDesc: '聖潔禱言：回復 16 點生命並獲得 10 點護盾' },
+      { id: 'alchemist', name: 'Alchemist', zhName: '煉金術士', avatar: '🧪', hex: '#4ade80', proj: 'fireball', hp: 42, atk: 5, elx: 4, pos: ['AT'], cost: 3, skillDesc: '聖水蒸餾：立即獲得 5 點聖水並對敵人造成 6 點腐蝕傷害' },
+      { id: 'iron_golem', name: 'Iron Golem', zhName: '鋼鐵魔像', avatar: '🦾', hex: '#64748b', proj: 'melee', hp: 85, atk: 4, elx: 3, pos: ['TK'], cost: 5, skillDesc: '絕對裝甲：獲得 22 點護盾，本節拍與下節拍反彈 50% 受到的傷害' },
+      { id: 'vampire_lord', name: 'Vampire Lord', zhName: '血族領主', avatar: '🦇', hex: '#be123c', proj: 'blood', hp: 48, atk: 6, elx: 5, pos: ['AD', 'TK'], cost: 5, skillDesc: '鮮血盛宴：吸取敵方 12 點生命值並永久提升 1 點攻擊力' },
+      { id: 'time_weaver', name: 'Time Weaver', zhName: '時空織者', avatar: '⏳', hex: '#818cf8', proj: 'ice', hp: 40, atk: 5, elx: 7, pos: ['CT', 'AT'], cost: 6, skillDesc: '時光逆流：回復 14 點生命並扣除敵人 3 點聖水' }
+    ];
+
+    const ITEMS = [
+      { id: 'potion', name: '小型治療藥水', icon: '❤️‍🩹', cost: 25, desc: '立即回復 +12 HP' },
+      { id: 'shield', name: '能量護盾器', icon: '🛡️', cost: 25, desc: '立即獲得 +12 護盾' },
+      { id: 'elixir', name: '聖水瓶', icon: '💧', cost: 30, desc: '立即回復 +3 Elixir' },
+      { id: 'rage', name: '狂暴藥劑', icon: '🔥', cost: 30, desc: '本節拍攻擊力 +4' },
+      { id: 'emp', name: '干擾彈', icon: '📡', cost: 35, desc: '立即扣除敵方 2 點聖水' }
+    ];
+
+    const POS_COLORS = {
+      TK: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+      AD: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+      AT: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+      CT: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40'
+    };
+
+    /* =========================================================================
+       2. WEB AUDIO SYNTHESIZER
+       ========================================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSfx(type) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+
+      if (type === 'attack') {
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(280, now); osc.frequency.exponentialRampToValueAtTime(70, now + 0.14);
+        gain.gain.setValueAtTime(0.16, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+        osc.start(now); osc.stop(now + 0.16);
+      } else if (type === 'double') {
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(340, now); osc.frequency.exponentialRampToValueAtTime(90, now + 0.22);
+        gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+        osc.start(now); osc.stop(now + 0.24);
+      } else if (type === 'defend') {
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(520, now); osc.frequency.linearRampToValueAtTime(760, now + 0.12);
+        gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.start(now); osc.stop(now + 0.19);
+      } else if (type === 'skill') {
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(300, now); osc.frequency.exponentialRampToValueAtTime(920, now + 0.28);
+        gain.gain.setValueAtTime(0.17, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.start(now); osc.stop(now + 0.31);
+      } else if (type === 'item') {
+        osc.type = 'sine'; osc.frequency.setValueAtTime(560, now); osc.frequency.exponentialRampToValueAtTime(840, now + 0.16);
+        gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.start(now); osc.stop(now + 0.19);
+      } else if (type === 'tick') {
+        osc.type = 'sine'; osc.frequency.setValueAtTime(880, now);
+        gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.start(now); osc.stop(now + 0.07);
+      } else if (type === 'ko' || type === 'win') {
+        [523, 659, 784, 1046].forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.09);
+          g.gain.setValueAtTime(0.14, now + i * 0.09); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.28);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.3);
+        });
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.querySelectorAll('.sound-btn').forEach(b => {
+        b.textContent = b.textContent.length > 2 ? (soundEnabled ? '🔊 音效開' : '🔇 音效關') : (soundEnabled ? '🔊' : '🔇');
+      });
+    }
+
+    /* =========================================================================
+       3. GLOBAL STATE & NETWORKING
+       ========================================================================= */
+    let netEngine = 'peerjs';
+    let gameMode = 'ai'; // 'online' | 'ai' | 'local'
+    let myRole = 1;      // 1 (Host/P1) | 2 (Guest/P2)
+    let roomCode = null;
+    let peer = null, peerConn = null, fbUnsub = null;
+    let currentFilter = 'ALL', selectedHeroId = null;
+    let state = null;
+    let lastProcessedVfxId = 0;
+
+    // Real-time 5s Beat Engine variables
+    const BEAT_DURATION = 5000;
+    const RESOLVE_DURATION = 1150;
+    let beatStartTime = 0;
+    let beatPhase = 'idle'; // 'idle' | 'choosing' | 'resolving'
+    let lastTickSec = 99;
+    let aiScheduledForBeat = -1;
+
+    function createInitialState(p1Name, p2Name, noDup = true) {
+      return {
+        phase: 'select', // 'select' | 'battle' | 'round_end' | 'final'
+        round: 1,
+        maxRounds: 5,
+        noDuplicateHeroes: noDup,
+        beatMode: 'fast_lock', // 'fast_lock' (雙鎖即發・5秒限時) | 'strict_5s' (嚴格每5秒結算)
+        players: {
+          1: { name: p1Name || '玩家 1', totalScore: 0, totalDmg: 0, totalTank: 0, usedHeroes: [], lockedHeroId: null },
+          2: { name: p2Name || '玩家 2', totalScore: 0, totalDmg: 0, totalTank: 0, usedHeroes: [], lockedHeroId: null }
+        },
+        roundHistory: [],
+        battle: null,
+        lastRoundResult: null,
+        vfxSeq: 0,
+        vfxQueue: []
+      };
+    }
+
+    function initAppEngine(engine) {
+      netEngine = engine;
+      document.getElementById('engineBadgeText').textContent =
+        engine === 'firebase' ? '聯機引擎：Firebase 雲端同步' : '聯機引擎：PeerJS P2P (GitHub就緒)';
+      renderLobbyHeroPreview();
+      const nick = document.getElementById('inputNickname');
+      if (!nick.value) nick.value = '召喚師' + Math.floor(100 + Math.random() * 900);
+      initCanvasEngine();
+      requestAnimationFrame(mainLoop);
+    }
+
+    /* =========================================================================
+       4. LOBBY & ONLINE ROOMS
+       ========================================================================= */
+    function renderLobbyHeroPreview() {
+      document.getElementById('lobbyHeroPreview').innerHTML = HEROES.map(h => `
+        <div class="bg-slate-900/75 border border-slate-700/70 rounded-xl p-2 flex items-center gap-2 hover:border-purple-500/50 transition">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center text-base shrink-0" style="background:${h.hex}33;border:1px solid ${h.hex}88">${h.avatar}</div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-white truncate">${h.zhName}</div>
+            <div class="text-[10px] text-slate-400 truncate">HP:${h.hpRange ? h.hpRange[0]+'-'+h.hpRange[1] : h.hp} · ATK:${h.atkRange ? h.atkRange[0]+'-'+h.atkRange[1] : h.atk}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openOnlinePanel() {
+      const p = document.getElementById('onlineSetupPanel');
+      p.classList.remove('hidden');
+      p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    function closeOnlinePanel() { document.getElementById('onlineSetupPanel').classList.add('hidden'); }
+    function getNickname() { return (document.getElementById('inputNickname').value || '').trim() || '召喚師'; }
+
+    function copyRoomCode() {
+      const code = document.getElementById('displayRoomCode').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = code; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('已複製房號：' + code, 'cyan'); }
+      catch (e) { showToast('房號：' + code, 'amber'); }
+      document.body.removeChild(ta);
+    }
+
+    async function createOnlineRoom() {
+      cleanupNetwork();
+      gameMode = 'online'; myRole = 1;
+      roomCode = String(Math.floor(100000 + Math.random() * 900000));
+      const p1Name = getNickname();
+      const noDup = document.getElementById('chkNoDupOnline').checked;
+
+      document.getElementById('displayRoomCode').textContent = roomCode;
+      document.getElementById('hostWaitingBox').classList.remove('hidden');
+      document.getElementById('btnCreateRoom').disabled = true;
+
+      if (netEngine === 'firebase') {
+        try {
+          const ref = window.__FB_BRIDGE.docRef(roomCode);
+          await window.__FB_BRIDGE.setDoc(ref, { roomCode, status: 'waiting', p1Name, p2Name: null, noDup, stateJson: null, guestIntent: null, updatedAt: Date.now() });
+          showToast('房間已建立，等待對手加入...', 'cyan');
+          fbUnsub = window.__FB_BRIDGE.onSnapshot(ref, (snap) => {
+            if (!snap.exists()) return;
+            const d = snap.data();
+            if (d.status === 'waiting' && d.p2Name) {
+              state = createInitialState(p1Name, d.p2Name, noDup);
+              pushStateToNetwork();
+              showToast(d.p2Name + ' 已加入！', 'emerald');
+              renderAll();
+            } else if (d.guestIntent && state) {
+              handleGuestIntent(d.guestIntent);
+              window.__FB_BRIDGE.updateDoc(ref, { guestIntent: null }).catch(() => {});
+            }
+          }, () => showToast('連線異常', 'rose'));
+        } catch (e) {
+          showToast('建立房間失敗', 'rose');
+          document.getElementById('btnCreateRoom').disabled = false;
+        }
+      } else {
+        peer = new Peer('elixir-dyn-' + roomCode);
+        peer.on('open', () => showToast('P2P 房間已就緒！房號：' + roomCode, 'cyan'));
+        peer.on('connection', (conn) => {
+          if (peerConn) { conn.close(); return; }
+          peerConn = conn;
+          peerConn.on('data', (msg) => {
+            if (msg.type === 'JOIN') {
+              state = createInitialState(p1Name, msg.name || '玩家 2', noDup);
+              showToast((msg.name || '對手') + ' 已連線！', 'emerald');
+              pushStateToNetwork();
+              renderAll();
+            } else if (msg.type === 'INTENT' && state) {
+              handleGuestIntent(msg.intent);
+            }
+          });
+          peerConn.on('close', () => showToast('對手已斷線', 'rose'));
+        });
+        peer.on('error', (err) => {
+          showToast('P2P 錯誤：' + err.type, 'rose');
+          document.getElementById('btnCreateRoom').disabled = false;
+        });
+      }
+    }
+
+    async function joinOnlineRoom() {
+      const code = (document.getElementById('inputJoinCode').value || '').trim();
+      const statusEl = document.getElementById('joinStatusText');
+      if (!/^\d{6}$/.test(code)) {
+        statusEl.textContent = '請輸入正確的 6 位數字房號';
+        statusEl.className = 'text-xs text-center text-rose-400';
+        return;
+      }
+      cleanupNetwork();
+      gameMode = 'online'; myRole = 2; roomCode = code;
+      const p2Name = getNickname();
+      statusEl.textContent = '正在連線至房間 ' + code + '...';
+      statusEl.className = 'text-xs text-center text-cyan-300';
+
+      if (netEngine === 'firebase') {
+        try {
+          const ref = window.__FB_BRIDGE.docRef(code);
+          const snap = await window.__FB_BRIDGE.getDoc(ref);
+          if (!snap.exists()) { statusEl.textContent = '找不到此房號'; statusEl.className = 'text-xs text-center text-rose-400'; return; }
+          await window.__FB_BRIDGE.updateDoc(ref, { p2Name, updatedAt: Date.now() });
+          fbUnsub = window.__FB_BRIDGE.onSnapshot(ref, (s) => {
+            if (!s.exists()) return;
+            const d = s.data();
+            if (d.stateJson) {
+              const incoming = JSON.parse(d.stateJson);
+              syncGuestState(incoming);
+            }
+          }, () => {});
+        } catch (e) { statusEl.textContent = '加入失敗'; }
+      } else {
+        peer = new Peer();
+        peer.on('open', () => {
+          peerConn = peer.connect('elixir-dyn-' + code, { reliable: true });
+          peerConn.on('open', () => {
+            statusEl.textContent = '已連線！同步中...';
+            peerConn.send({ type: 'JOIN', name: p2Name });
+          });
+          peerConn.on('data', (msg) => {
+            if (msg.type === 'STATE') syncGuestState(msg.state);
+          });
+          peerConn.on('close', () => showToast('與房主連線中斷', 'rose'));
+        });
+        peer.on('error', () => {
+          statusEl.textContent = '無法連線至該房號，請確認房主已建立房間';
+          statusEl.className = 'text-xs text-center text-rose-400';
+        });
+      }
+    }
+
+    function syncGuestState(incoming) {
+      const prevBeat = state?.battle?.beat;
+      state = incoming;
+      if (state.phase === 'battle' && state.battle) {
+        if (prevBeat !== state.battle.beat) {
+          beatStartTime = performance.now();
+          beatPhase = 'choosing';
+          lastTickSec = 99;
+        }
+      }
+      consumeVfxQueue();
+      renderAll();
+    }
+
+    function pushStateToNetwork() {
+      if (gameMode !== 'online' || myRole !== 1 || !state) return;
+      if (netEngine === 'firebase') {
+        window.__FB_BRIDGE.updateDoc(window.__FB_BRIDGE.docRef(roomCode), {
+          status: 'playing', stateJson: JSON.stringify(state), updatedAt: Date.now()
+        }).catch(() => {});
+      } else if (peerConn && peerConn.open) {
+        peerConn.send({ type: 'STATE', state });
+      }
+    }
+
+    function sendIntentToHost(intent) {
+      if (gameMode !== 'online' || myRole !== 2) return;
+      if (netEngine === 'firebase') {
+        window.__FB_BRIDGE.updateDoc(window.__FB_BRIDGE.docRef(roomCode), { guestIntent: intent }).catch(() => {});
+      } else if (peerConn && peerConn.open) {
+        peerConn.send({ type: 'INTENT', intent });
+      }
+    }
+
+    function handleGuestIntent(intent) {
+      if (!state || !intent) return;
+      if (intent.kind === 'LOCK_HERO') applyHeroLock(2, intent.heroId);
+      else if (intent.kind === 'CHOOSE_ACTION') registerPlayerAction(2, intent.action);
+      else if (intent.kind === 'BUY_ITEM') executeBuyItem(2, intent.itemId);
+    }
+
+    function cleanupNetwork() {
+      if (fbUnsub) { fbUnsub(); fbUnsub = null; }
+      if (peerConn) { peerConn.close(); peerConn = null; }
+      if (peer) { peer.destroy(); peer = null; }
+      roomCode = null;
+      document.getElementById('hostWaitingBox').classList.add('hidden');
+      document.getElementById('btnCreateRoom').disabled = false;
+    }
+
+    function startLocalOrAIMode(mode) {
+      cleanupNetwork();
+      gameMode = mode; myRole = 1;
+      state = createInitialState(getNickname(), mode === 'ai' ? '戰術 AI' : '玩家 2 (同機)', true);
+      selectedHeroId = null; lastProcessedVfxId = 0;
+      renderAll();
+    }
+
+    function leaveToLobby() {
+      closeModal('leaveModal'); closeModal('roundModal'); closeModal('logModal');
+      cleanupNetwork();
+      state = null; selectedHeroId = null; beatPhase = 'idle';
+      document.getElementById('nonBattleWrapper').classList.remove('hidden');
+      document.getElementById('viewLobby').classList.remove('hidden');
+      document.getElementById('viewSelect').classList.add('hidden');
+      document.getElementById('viewBattle').classList.add('hidden');
+      document.getElementById('viewFinal').classList.add('hidden');
+      document.getElementById('btnHeaderLeave').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       5. HERO SELECTION
+       ========================================================================= */
+    function getHero(id) { return HEROES.find(h => h.id === id); }
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function getSkillCost(f) {
+      const h = getHero(f.heroId);
+      return h.cost === 'dynamic' ? Math.max(1, Math.ceil(f.hp / 8)) : h.cost;
+    }
+
+    function getSelectingPlayer() {
+      if (gameMode === 'online') return myRole;
+      if (gameMode === 'ai') return 1;
+      return state.players[1].lockedHeroId ? 2 : 1;
+    }
+
+    function setHeroFilter(pos) {
+      currentFilter = pos;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = btn.dataset.filter === pos
+          ? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-600 text-white'
+          : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
+      });
+      renderHeroSelectGrid();
+    }
+
+    function renderHeroSelectGrid() {
+      if (!state) return;
+      const actor = getSelectingPlayer();
+      const used = state.noDuplicateHeroes ? state.players[actor].usedHeroes : [];
+      const locked = !!state.players[actor].lockedHeroId;
+      const list = HEROES.filter(h => currentFilter === 'ALL' || h.pos.includes(currentFilter));
+
+      document.getElementById('heroSelectGrid').innerHTML = list.map(h => {
+        const isUsed = used.includes(h.id);
+        const isSel = selectedHeroId === h.id;
+        return `
+          <button onclick="selectHeroCard('${h.id}')" ${isUsed || locked ? 'disabled' : ''}
+            class="text-left p-2.5 rounded-xl border transition relative ${isSel ? 'bg-purple-900/50 border-cyan-400 glow-cyan' : 'bg-slate-900/75 border-slate-700/80 hover:border-purple-400/60'} ${isUsed ? 'opacity-35 cursor-not-allowed' : ''}">
+            ${isUsed ? '<span class="absolute top-1 right-1 text-[9px] px-1 rounded bg-slate-800 text-slate-400">已出戰</span>' : ''}
+            <div class="flex items-center gap-2 mb-1.5">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center text-lg shrink-0" style="background:${h.hex}33;border:1px solid ${h.hex}99">${h.avatar}</div>
+              <div class="min-w-0">
+                <div class="text-xs font-black text-white truncate">${h.zhName}</div>
+                <div class="text-[10px] text-slate-400 truncate">${h.name}</div>
+              </div>
+            </div>
+            <div class="flex gap-1 mb-1">
+              ${h.pos.map(p => `<span class="text-[9px] px-1 py-0.5 rounded border ${POS_COLORS[p]} font-bold">${p}</span>`).join('')}
+            </div>
+            <div class="grid grid-cols-3 gap-1 text-[10px] text-center bg-slate-950/60 rounded py-0.5">
+              <div class="text-rose-300">❤️${h.hpRange ? h.hpRange[0]+'-'+h.hpRange[1] : h.hp}</div>
+              <div class="text-amber-300">⚔️${h.atkRange ? h.atkRange[0]+'-'+h.atkRange[1] : h.atk}</div>
+              <div class="text-purple-300">💧${h.elx}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectHeroCard(id) {
+      selectedHeroId = id;
+      playSfx('defend');
+      renderHeroSelectGrid();
+      renderHeroInspector();
+    }
+
+    function renderHeroInspector() {
+      const box = document.getElementById('heroInspector');
+      const btn = document.getElementById('btnLockHero');
+      const actor = getSelectingPlayer();
+      const locked = !!state.players[actor].lockedHeroId;
+      const h = getHero(selectedHeroId);
+      if (!h) {
+        box.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">點擊左側英雄卡片查看數值與技能</div>`;
+        btn.disabled = true; return;
+      }
+      box.innerHTML = `
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl" style="background:${h.hex}33;border:2px solid ${h.hex}">${h.avatar}</div>
+          <div>
+            <h3 class="text-lg font-black text-white">${h.zhName}</h3>
+            <p class="text-xs text-slate-400">${h.name}</p>
+            <div class="flex gap-1 mt-1">${h.pos.map(p => `<span class="text-[10px] px-1.5 py-0.5 rounded border ${POS_COLORS[p]} font-bold">${p}</span>`).join('')}</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-slate-900/80 rounded-xl p-2 border border-slate-700/70"><div class="text-[10px] text-slate-400">生命 HP</div><div class="font-display font-bold text-rose-300 text-sm">${h.hpRange ? h.hpRange[0]+'~'+h.hpRange[1] : h.hp}</div></div>
+          <div class="bg-slate-900/80 rounded-xl p-2 border border-slate-700/70"><div class="text-[10px] text-slate-400">攻擊 ATK</div><div class="font-display font-bold text-amber-300 text-sm">${h.atkRange ? h.atkRange[0]+'~'+h.atkRange[1] : h.atk}</div></div>
+          <div class="bg-slate-900/80 rounded-xl p-2 border border-slate-700/70"><div class="text-[10px] text-slate-400">初始聖水</div><div class="font-display font-bold text-purple-300 text-sm">${h.elx} ELX</div></div>
+        </div>
+        <div class="bg-purple-950/35 border border-purple-500/35 rounded-xl p-3">
+          <div class="flex justify-between items-center text-xs mb-1">
+            <span class="font-bold text-purple-300">✨ 專屬技能</span>
+            <span class="text-fuchsia-300 font-bold">消耗: ${h.cost === 'dynamic' ? 'ceil(HP/8)' : h.cost} ELX</span>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">${h.skillDesc}</p>
+        </div>
+      `;
+      btn.disabled = locked;
+      btn.textContent = locked ? '✅ 已鎖定，等待對手...' : '🔒 鎖定出戰';
+    }
+
+    function lockSelectedHero() {
+      if (!selectedHeroId || !state) return;
+      const actor = getSelectingPlayer();
+      if (gameMode === 'online' && myRole === 2) {
+        sendIntentToHost({ kind: 'LOCK_HERO', heroId: selectedHeroId });
+        state.players[2].lockedHeroId = selectedHeroId;
+        renderAll();
+      } else {
+        applyHeroLock(actor, selectedHeroId);
+      }
+    }
+
+    function applyHeroLock(pNum, heroId) {
+      state.players[pNum].lockedHeroId = heroId;
+      selectedHeroId = null;
+      if (gameMode === 'ai' && pNum === 1) {
+        const used = state.noDuplicateHeroes ? state.players[2].usedHeroes : [];
+        const pool = HEROES.filter(h => !used.includes(h.id));
+        state.players[2].lockedHeroId = (pool[Math.floor(Math.random() * pool.length)] || HEROES[0]).id;
+      }
+      if (state.players[1].lockedHeroId && state.players[2].lockedHeroId) {
+        startBattleRound();
+      } else {
+        pushStateToNetwork();
+        renderAll();
+      }
+    }
+
+    /* =========================================================================
+       6. DYNAMIC REAL-TIME 5-SECOND BEAT BATTLE ENGINE
+       ========================================================================= */
+    function createFighter(heroId) {
+      const h = getHero(heroId);
+      const hp = h.hpRange ? randInt(h.hpRange[0], h.hpRange[1]) : h.hp;
+      const atk = h.atkRange ? randInt(h.atkRange[0], h.atkRange[1]) : h.atk;
+      return {
+        heroId: h.id, hp, maxHp: hp, atk, elx: h.elx, shield: 0, gold: 30,
+        doubleCd: 0,
+        pendingAction: null, // null | 'attack' | 'double' | 'defend' | 'skill' | 'none'
+        tempAtkBonus: 0,
+        hasteBeats: 0,       // Ice Wizard: action triggers 2x
+        paralyzeBeats: 0,    // Storm Mage: -40% dmg
+        reflectBeats: 0,     // Iron Golem: reflect 50% dmg
+        stats: { dmgDealt: 0, dmgTaken: 0, dmgBlocked: 0, skillsUsed: 0, defendsSuccess: 0, actionsTaken: 0, totalBeats: 0 }
+      };
+    }
+
+    function startBattleRound() {
+      const h1 = state.players[1].lockedHeroId;
+      const h2 = state.players[2].lockedHeroId;
+      state.players[1].usedHeroes.push(h1);
+      state.players[2].usedHeroes.push(h2);
+
+      state.phase = 'battle';
+      state.battle = {
+        beat: 1,
+        fighters: { 1: createFighter(h1), 2: createFighter(h2) },
+        logs: [`⚔️ 第 ${state.round} 輪開戰！${getHero(h1).zhName} VS ${getHero(h2).zhName}`]
+      };
+      beatPhase = 'choosing';
+      beatStartTime = performance.now();
+      lastTickSec = 99;
+      aiScheduledForBeat = -1;
+
+      pushVfx({ type: 'banner', text: `ROUND ${state.round} · FIGHT!`, color: '#fbbf24' });
+      playSfx('skill');
+      pushStateToNetwork();
+      renderAll();
+      resizeCanvas();
+    }
+
+    function toggleBeatMode() {
+      if (!state) return;
+      if (gameMode === 'online' && myRole !== 1) { showToast('僅房間隊長可切換節拍模式', 'amber'); return; }
+      state.beatMode = state.beatMode === 'fast_lock' ? 'strict_5s' : 'fast_lock';
+      pushStateToNetwork();
+      renderBattleHUD();
+    }
+
+    function addLog(msg) {
+      if (!state?.battle) return;
+      state.battle.logs.unshift(msg);
+      if (state.battle.logs.length > 60) state.battle.logs.pop();
+    }
+
+    function pushVfx(ev) {
+      if (!state) return;
+      state.vfxSeq++;
+      state.vfxQueue.push({ id: state.vfxSeq, ...ev });
+      if (state.vfxQueue.length > 24) state.vfxQueue.shift();
+    }
+
+    // Player clicks action button (or keyboard shortcut)
+    function playerChooseAction(action, forcedPlayer = null) {
+      if (!state || state.phase !== 'battle' || beatPhase !== 'choosing') return;
+      const actor = forcedPlayer || (gameMode === 'online' ? myRole : 1);
+      const f = state.battle.fighters[actor];
+      if (f.pendingAction !== null) return; // Already locked this beat
+      if (action === 'double' && f.doubleCd > 0) return;
+      if (action === 'skill' && f.elx < getSkillCost(f)) return;
+
+      if (gameMode === 'online' && myRole === 2) {
+        f.pendingAction = action; // optimistic lock
+        sendIntentToHost({ kind: 'CHOOSE_ACTION', action });
+        renderBattleHUD();
+      } else {
+        registerPlayerAction(actor, action);
+      }
+    }
+
+    function registerPlayerAction(actor, action) {
+      if (!state || state.phase !== 'battle' || beatPhase !== 'choosing') return;
+      const f = state.battle.fighters[actor];
+      if (f.pendingAction !== null) return;
+      if (action === 'double' && f.doubleCd > 0) return;
+      if (action === 'skill' && f.elx < getSkillCost(f)) return;
+
+      f.pendingAction = action;
+      playSfx('defend');
+      pushStateToNetwork();
+      renderBattleHUD();
+
+      // If fast_lock mode and both locked -> resolve immediately!
+      if (state.beatMode === 'fast_lock' &&
+          state.battle.fighters[1].pendingAction !== null &&
+          state.battle.fighters[2].pendingAction !== null) {
+        resolveBeat();
+      }
+    }
+
+    // 0 AP Item Shop
+    function toggleShopPopup(force) {
+      const el = document.getElementById('shopPopup');
+      const show = typeof force === 'boolean' ? force : el.classList.contains('hidden');
+      el.classList.toggle('hidden', !show);
+      if (show) renderShopPopup();
+    }
+
+    function renderShopPopup() {
+      if (!state?.battle) return;
+      const actor = gameMode === 'online' ? myRole : 1;
+      const f = state.battle.fighters[actor];
+      document.getElementById('shopPopupGold').textContent = f.gold + 'G';
+      document.getElementById('shopPopupGrid').innerHTML = ITEMS.map(it => `
+        <button onclick="playerBuyItem('${it.id}')" ${f.gold < it.cost || beatPhase !== 'choosing' ? 'disabled' : ''}
+          class="btn-esport flex items-center justify-between p-2 rounded-xl bg-slate-900/90 border border-slate-700 hover:border-amber-400/60 text-left">
+          <div>
+            <div class="text-xs font-bold text-white">${it.icon} ${it.name}</div>
+            <div class="text-[10px] text-slate-400">${it.desc}</div>
+          </div>
+          <span class="font-display text-xs font-bold text-amber-300 ml-2">${it.cost}G</span>
+        </button>
+      `).join('');
+    }
+
+    function playerBuyItem(itemId) {
+      if (!state || state.phase !== 'battle' || beatPhase !== 'choosing') return;
+      const actor = gameMode === 'online' ? myRole : 1;
+      if (gameMode === 'online' && myRole === 2) {
+        sendIntentToHost({ kind: 'BUY_ITEM', itemId });
+      } else {
+        executeBuyItem(actor, itemId);
+      }
+    }
+
+    function executeBuyItem(actor, itemId) {
+      const f = state.battle.fighters[actor];
+      const oppNum = actor === 1 ? 2 : 1;
+      const opp = state.battle.fighters[oppNum];
+      const it = ITEMS.find(x => x.id === itemId);
+      if (!it || f.gold < it.cost) return;
+
+      f.gold -= it.cost;
+      if (it.id === 'potion') {
+        const h = Math.min(f.maxHp - f.hp, 12);
+        f.hp += h;
+        addLog(`❤️‍🩹 ${state.players[actor].name} 使用【${it.name}】回復 +${h} HP`);
+        pushVfx({ type: 'float', target: actor, text: `+${h} HP`, color: '#4ade80' });
+        pushVfx({ type: 'burst', target: actor, color: '#4ade80' });
+      } else if (it.id === 'shield') {
+        f.shield += 12;
+        addLog(`🛡️ ${state.players[actor].name} 使用【${it.name}】獲得 +12 護盾`);
+        pushVfx({ type: 'float', target: actor, text: `+12 護盾`, color: '#38bdf8' });
+        pushVfx({ type: 'burst', target: actor, color: '#38bdf8' });
+      } else if (it.id === 'elixir') {
+        f.elx += 3;
+        addLog(`💧 ${state.players[actor].name} 使用【${it.name}】獲得 +3 聖水`);
+        pushVfx({ type: 'float', target: actor, text: `+3 ELX`, color: '#c084fc' });
+        pushVfx({ type: 'burst', target: actor, color: '#c084fc' });
+      } else if (it.id === 'rage') {
+        f.tempAtkBonus += 4;
+        addLog(`🔥 ${state.players[actor].name} 使用【${it.name}】本節拍攻擊 +4`);
+        pushVfx({ type: 'float', target: actor, text: `ATK +4!`, color: '#fbbf24' });
+        pushVfx({ type: 'burst', target: actor, color: '#fbbf24' });
+      } else if (it.id === 'emp') {
+        const lost = Math.min(opp.elx, 2);
+        opp.elx -= lost;
+        addLog(`📡 ${state.players[actor].name} 使用【${it.name}】扣除敵方 ${lost} 聖水`);
+        pushVfx({ type: 'float', target: oppNum, text: `-${lost} ELX`, color: '#e879f9' });
+        pushVfx({ type: 'burst', target: oppNum, color: '#e879f9' });
+      }
+      playSfx('item');
+      pushStateToNetwork();
+      consumeVfxQueue();
+      renderBattleHUD();
+      renderShopPopup();
+    }
+
+    /* =========================================================================
+       7. SIMULTANEOUS BEAT RESOLUTION
+       ========================================================================= */
+    function resolveBeat() {
+      if (beatPhase !== 'choosing' || !state?.battle) return;
+      beatPhase = 'resolving';
+      toggleShopPopup(false);
+
+      const b = state.battle;
+      const f1 = b.fighters[1];
+      const f2 = b.fighters[2];
+
+      // Auto-assign 'none' (不行動) if timed out
+      const a1 = f1.pendingAction || 'none';
+      const a2 = f2.pendingAction || 'none';
+      f1.pendingAction = a1;
+      f2.pendingAction = a2;
+
+      f1.stats.totalBeats++;
+      f2.stats.totalBeats++;
+
+      // Defense flags for this beat
+      const def1 = a1 === 'defend';
+      const def2 = a2 === 'defend';
+
+      if (def1) {
+        pushVfx({ type: 'shield_up', target: 1 });
+        addLog(`🛡️ ${state.players[1].name} 展開能量防禦！`);
+      }
+      if (def2) {
+        pushVfx({ type: 'shield_up', target: 2 });
+        addLog(`🛡️ ${state.players[2].name} 展開能量防禦！`);
+      }
+
+      // Timeout visual
+      if (a1 === 'none') {
+        pushVfx({ type: 'float', target: 1, text: '⏱ 不行動', color: '#94a3b8' });
+        addLog(`💤 ${state.players[1].name} 超時未操作，本節拍不行動（無聖水回復）`);
+      }
+      if (a2 === 'none') {
+        pushVfx({ type: 'float', target: 2, text: '⏱ 不行動', color: '#94a3b8' });
+        addLog(`💤 ${state.players[2].name} 超時未操作，本節拍不行動（無聖水回復）`);
+      }
+
+      // Execute actions for both players
+      const execOne = (actor, act, oppDefending) => {
+        const f = b.fighters[actor];
+        const oppNum = actor === 1 ? 2 : 1;
+        const opp = b.fighters[oppNum];
+        const h = getHero(f.heroId);
+
+        if (act === 'none') return;
+        f.stats.actionsTaken++;
+
+        // Ice Wizard Haste: triggers 2x
+        const triggers = (f.hasteBeats > 0 && act !== 'defend') ? 2 : 1;
+        if (f.hasteBeats > 0) f.hasteBeats--;
+
+        for (let t = 0; t < triggers; t++) {
+          if (act === 'attack') {
+            const dmg = f.atk + f.tempAtkBonus;
+            addLog(`⚔️ ${state.players[actor].name} 發動普攻！`);
+            pushVfx({ type: 'attack', from: actor, to: oppNum, style: h.proj, color: h.hex });
+            applyDamage(actor, oppNum, dmg, oppDefending);
+          } else if (act === 'double') {
+            if (t === 0) f.doubleCd = 2; // Will tick down to 1 next beat -> CD:1
+            const dmg = Math.round((f.atk + f.tempAtkBonus) * 1.75);
+            addLog(`⚡ ${state.players[actor].name} 發動【二段攻擊】(1.75x)！`);
+            pushVfx({ type: 'double', from: actor, to: oppNum, style: h.proj, color: '#fbbf24' });
+            applyDamage(actor, oppNum, dmg, oppDefending);
+          } else if (act === 'skill') {
+            if (t === 0) {
+              const cost = getSkillCost(f);
+              if (f.elx < cost) break;
+              f.elx -= cost;
+              f.stats.skillsUsed++;
+              pushVfx({ type: 'banner', text: `${h.avatar} ${h.zhName} · 技能發動!`, color: h.hex });
+            }
+            executeHeroSkill(actor, oppNum, f, opp, h, oppDefending);
+          }
+        }
+
+        // Core Rule: +1 Elixir when 1 AP is spent
+        f.elx += 1;
+        pushVfx({ type: 'float', target: actor, text: '+1 ELX', color: '#c084fc', delay: 220 });
+      };
+
+      execOne(1, a1, def2);
+      execOne(2, a2, def1);
+
+      // Tick end-of-beat buffs/cooldowns & gold income
+      [1, 2].forEach(num => {
+        const f = b.fighters[num];
+        f.tempAtkBonus = 0;
+        if (f.doubleCd > 0) f.doubleCd--;
+        if (f.paralyzeBeats > 0) f.paralyzeBeats--;
+        if (f.reflectBeats > 0) f.reflectBeats--;
+        f.gold += 15;
+      });
+
+      pushStateToNetwork();
+      consumeVfxQueue();
+      renderBattleHUD();
+
+      // Schedule next beat or round end after animation window
+      setTimeout(() => {
+        if (!state || state.phase !== 'battle') return;
+        if (checkRoundKO()) return;
+        b.beat += 1;
+        b.fighters[1].pendingAction = null;
+        b.fighters[2].pendingAction = null;
+        beatPhase = 'choosing';
+        beatStartTime = performance.now();
+        lastTickSec = 99;
+        aiScheduledForBeat = -1;
+        pushStateToNetwork();
+        renderBattleHUD();
+      }, RESOLVE_DURATION);
+    }
+
+    function applyDamage(attackerNum, defenderNum, rawDmg, oppDefending, opts = {}) {
+      const atkF = state.battle.fighters[attackerNum];
+      const defF = state.battle.fighters[defenderNum];
+
+      let dmg = Math.max(0, Math.round(rawDmg));
+      if (atkF.paralyzeBeats > 0 && !opts.isReflect) {
+        dmg = Math.round(dmg * 0.6);
+      }
+
+      // Defense block (70% - 90%)
+      if (oppDefending && !opts.ignoreDefense && !opts.isReflect) {
+        const pct = randInt(70, 90);
+        const blocked = Math.round(dmg * (pct / 100));
+        dmg = Math.max(0, dmg - blocked);
+        defF.stats.dmgBlocked += blocked;
+        defF.stats.defendsSuccess++;
+        pushVfx({ type: 'float', target: defenderNum, text: `🛡️ 格擋 -${pct}%!`, color: '#38bdf8' });
+        addLog(`🛡️ ${state.players[defenderNum].name} 成功格擋 ${pct}% 傷害 (-${blocked})`);
+      }
+
+      // Shield absorption
+      let shAbs = 0;
+      if (defF.shield > 0 && !opts.ignoreShield) {
+        shAbs = Math.min(defF.shield, dmg);
+        defF.shield -= shAbs;
+        dmg -= shAbs;
+        defF.stats.dmgBlocked += shAbs;
+      }
+
+      const actual = Math.min(defF.hp, dmg);
+      defF.hp = Math.max(0, defF.hp - dmg);
+      atkF.stats.dmgDealt += (actual + shAbs);
+      defF.stats.dmgTaken += actual;
+
+      if (actual > 0 || shAbs > 0) {
+        pushVfx({ type: 'hit', target: defenderNum, dmg: actual, shield: shAbs });
+      }
+
+      // Iron Golem 50% reflect
+      if (defF.reflectBeats > 0 && actual > 0 && !opts.isReflect) {
+        const refDmg = Math.max(1, Math.round(actual * 0.5));
+        addLog(`🦾 ${state.players[defenderNum].name} 絕對裝甲反彈 ${refDmg} 傷害！`);
+        applyDamage(defenderNum, attackerNum, refDmg, false, { ignoreDefense: true, isReflect: true });
+      }
+      return actual;
+    }
+
+    function healFighter(pNum, amount) {
+      const f = state.battle.fighters[pNum];
+      const actual = Math.min(f.maxHp - f.hp, Math.max(0, Math.round(amount)));
+      f.hp += actual;
+      if (actual > 0) {
+        pushVfx({ type: 'float', target: pNum, text: `+${actual} HP`, color: '#4ade80' });
+        pushVfx({ type: 'burst', target: pNum, color: '#4ade80' });
+      }
+      return actual;
+    }
+
+    function executeHeroSkill(actor, oppNum, f, opp, h, oppDefending) {
+      const name = state.players[actor].name;
+      const curAtk = f.atk + f.tempAtkBonus;
+      switch (h.id) {
+        case 'fire_wizard': {
+          const mult = +(0.5 + Math.random() * 1.5).toFixed(2);
+          const dmg = Math.round(curAtk * mult);
+          addLog(`🔥 ${name} 火焰強化 (${mult}x = ${dmg})！`);
+          pushVfx({ type: 'attack', from: actor, to: oppNum, style: 'fireball', color: '#f97316' });
+          applyDamage(actor, oppNum, dmg, oppDefending);
+          break;
+        }
+        case 'ice_wizard': {
+          f.hasteBeats = 2;
+          addLog(`❄️ ${name} 開啟時間加速！接下來 2 節拍行動觸發 2 次！`);
+          pushVfx({ type: 'float', target: actor, text: '❄️ 行動×2 (2拍)', color: '#38bdf8' });
+          pushVfx({ type: 'burst', target: actor, color: '#38bdf8' });
+          break;
+        }
+        case 'earth_wizard': {
+          const healed = healFighter(actor, f.maxHp - f.hp);
+          addLog(`🌍 ${name} 大地復甦！回滿生命 (+${healed} HP)！`);
+          break;
+        }
+        case 'inferno_dragon': {
+          const boost = randInt(2, 5);
+          f.atk += boost;
+          addLog(`🐉 ${name} 煉獄充能！攻擊力永久 +${boost} (現 ${f.atk})！`);
+          pushVfx({ type: 'float', target: actor, text: `ATK +${boost}`, color: '#fbbf24' });
+          pushVfx({ type: 'burst', target: actor, color: '#ef4444' });
+          break;
+        }
+        case 'machine': {
+          const drain = Math.min(opp.elx, randInt(4, 8));
+          opp.elx -= drain;
+          addLog(`🤖 ${name} 聖水虹吸！扣除敵方 ${drain} 聖水！`);
+          pushVfx({ type: 'attack', from: actor, to: oppNum, style: 'lightning', color: '#a855f7' });
+          pushVfx({ type: 'float', target: oppNum, text: `-${drain} ELX`, color: '#e879f9' });
+          break;
+        }
+        case 'bowler': {
+          const dmg = Math.round(Math.max(0, f.maxHp - f.hp) * 0.8);
+          addLog(`🪨 ${name} 巨石反彈！造成已損生命 80% (${dmg} 傷害)！`);
+          pushVfx({ type: 'attack', from: actor, to: oppNum, style: 'boulder', color: '#a855f7' });
+          applyDamage(actor, oppNum, dmg, oppDefending);
+          break;
+        }
+        case 'fire_spirit': {
+          const raw = Math.round(opp.hp * 0.4);
+          addLog(`☄️ ${name} 烈焰爆裂！造成敵方血量 40% 傷害並吸血！`);
+          pushVfx({ type: 'attack', from: actor, to: oppNum, style: 'fireball', color: '#fb923c' });
+          const dealt = applyDamage(actor, oppNum, raw, oppDefending);
+          healFighter(actor, Math.round(dealt * 0.4));
+          break;
+        }
+        case 'ice_spirit': {
+          const tmp = f.hp; f.hp = opp.hp; opp.hp = tmp;
+          if (f.hp > f.maxHp) f.maxHp = f.hp;
+          if (opp.hp > opp.maxHp) opp.maxHp = opp.hp;
+          addLog(`🧊 ${name} 交換血條！雙方血量互換 (${f.hp} ⇄ ${opp.hp})！`);
+          pushVfx({ type: 'burst', target: 1, color: '#67e8f9' });
+          pushVfx({ type: 'burst', target: 2, color: '#67e8f9' });
+          break;
+        }
+        case 'stone_devil': {
+          addLog(`👹 ${name} 惡魔噬咬！造成 ${curAtk} 傷害並吸血 90%！`);
+          pushVfx({ type: 'attack', from: actor, to: oppNum, style: 'blood', color: '#dc2626' });
+          const dealt = applyDamage(actor, oppNum, curAtk, oppDefending);
+          healFighter(actor, Math.round(dealt * 0.9));
+          break;
+        }
+        case 'clown_mike': {
+          const bonus = Math.max(1, Math.round(Math.max(0, f.maxHp - f.hp) * 0.2));
+          f.maxHp += bonus; f.hp += bonus; f.atk += bonus;
+          addLog(`🤡 ${name} 小丑狂歡！血量上限/血量/攻擊皆 +${bonus}！`);
+          pushVfx({ type: 'float', target: actor, text: `+${bonus} HP/ATK`, color: '#e879f9' });
+          pushVfx({ type: 'burst', target: actor, color: '#e879f9' });
+          break;
+        }
+        case 'sniper': {
+          const crit = Math.random() < 0.6;
+          const dmg = crit ? curAtk * 2 : curAtk;
+          addLog(`🎯 ${name} 致命狙擊！${crit ? '60% 雙倍暴擊！' : '穿透命中！'}`);
+          pushVfx({ type: 'attack', from: actor, to: oppNum, style: 'sniper', color: '#10b981' });
+          applyDamage(actor, oppNum, dmg, oppDefending, { ignoreDefense: crit, ignoreShield: true });
+          break;
+        }
+        case 'monster': {
+          const loss = Math.max(1, Math.round(f.hp * 0.15));
+          f.hp = Math.max(1, f.hp - loss);
+          f.atk += 3;
+          addLog(`🦖 ${name} 狂暴化！自損 ${loss} HP，永久 ATK +3！`);
+          pushVfx({ type: 'float', target: actor, text: `-${loss}HP / +3ATK`, color: '#84cc16' });
+          break;
+        }
+        case 'knight': {
+          const hAmt = healFighter(actor, opp.elx * 4);
+          addLog(`🛡️ ${name} 聖盾護佑！依敵方聖水×4 回復 ${hAmt} HP！`);
+          break;
+        }
+        case 'shadow_assassin': {
+          const dmg = Math.round(curAtk * 1.6) + (oppDefending ? 0 : 8);
+          addLog(`🗡️ ${name} 暗影突襲！${oppDefending ? '造成 1.6x 傷害' : '敵未防禦，觸發 +8 真實傷害！'}`);
+          pushVfx({ type: 'attack', from: actor, to: oppNum, style: 'melee', color: '#8b5cf6' });
+          applyDamage(actor, oppNum, dmg, oppDefending);
+          break;
+        }
+        case 'storm_mage': {
+          const dmg = Math.round(curAtk * 1.5);
+          opp.paralyzeBeats = 2;
+          addLog(`⚡ ${name} 連鎖閃電！造成 1.5x 傷害並麻痺敵人！`);
+          pushVfx({ type: 'attack', from: actor, to: oppNum, style: 'lightning', color: '#38bdf8' });
+          applyDamage(actor, oppNum, dmg, oppDefending);
+          break;
+        }
+        case 'holy_priest': {
+          f.shield += 10;
+          const hAmt = healFighter(actor, 16);
+          addLog(`✨ ${name} 聖潔禱言！回復 ${hAmt} HP 並獲得 10 護盾！`);
+          break;
+        }
+        case 'alchemist': {
+          f.elx += 5;
+          addLog(`🧪 ${name} 聖水蒸餾！獲得 +5 聖水並造成 6 腐蝕傷害！`);
+          pushVfx({ type: 'float', target: actor, text: '+5 ELX', color: '#4ade80' });
+          pushVfx({ type: 'attack', from: actor, to: oppNum, style: 'fireball', color: '#4ade80' });
+          applyDamage(actor, oppNum, 6, oppDefending);
+          break;
+        }
+        case 'iron_golem': {
+          f.shield += 22;
+          f.reflectBeats = 2;
+          addLog(`🦾 ${name} 絕對裝甲！獲得 22 護盾並開啟 50% 反傷！`);
+          pushVfx({ type: 'float', target: actor, text: '+22 護盾 / 反傷', color: '#94a3b8' });
+          pushVfx({ type: 'shield_up', target: actor });
+          break;
+        }
+        case 'vampire_lord': {
+          f.atk += 1;
+          addLog(`🦇 ${name} 鮮血盛宴！吸取 12 生命並永久 ATK +1！`);
+          pushVfx({ type: 'attack', from: actor, to: oppNum, style: 'blood', color: '#be123c' });
+          const dealt = applyDamage(actor, oppNum, 12, oppDefending);
+          healFighter(actor, dealt);
+          break;
+        }
+        case 'time_weaver': {
+          const hAmt = healFighter(actor, 14);
+          const drain = Math.min(opp.elx, 3);
+          opp.elx -= drain;
+          addLog(`⏳ ${name} 時光逆流！回復 ${hAmt} HP 並扣除敵方 ${drain} 聖水！`);
+          pushVfx({ type: 'float', target: oppNum, text: `-${drain} ELX`, color: '#818cf8' });
+          break;
+        }
+      }
+    }
+
+    function checkRoundKO() {
+      const f1 = state.battle.fighters[1];
+      const f2 = state.battle.fighters[2];
+      if (f1.hp > 0 && f2.hp > 0) return false;
+
+      let winner = 1;
+      if (f1.hp <= 0 && f2.hp <= 0) {
+        winner = f1.stats.dmgDealt >= f2.stats.dmgDealt ? 1 : 2;
+      } else {
+        winner = f1.hp > 0 ? 1 : 2;
+      }
+
+      const calc = (num) => {
+        const f = state.battle.fighters[num];
+        const isWin = num === winner;
+        const dmgScore = Math.round(f.stats.dmgDealt * 2.5);
+        const tankScore = Math.round(f.stats.dmgTaken * 1.2 + f.stats.dmgBlocked * 2.0);
+        const actRate = f.stats.totalBeats > 0 ? (f.stats.actionsTaken / f.stats.totalBeats) : 1;
+        const hpBonus = isWin ? Math.round((f.hp / Math.max(1, f.maxHp)) * 45) : 0;
+        const perfScore = hpBonus + f.stats.skillsUsed * 12 + f.stats.defendsSuccess * 15 + Math.round(actRate * 25);
+        const baseTotal = dmgScore + tankScore + perfScore;
+        const finalScore = isWin ? baseTotal : Math.round(baseTotal * 0.8);
+        return { dmgScore, tankScore, perfScore, baseTotal, finalScore, isWin, heroId: f.heroId };
+      };
+
+      const r1 = calc(1), r2 = calc(2);
+      state.players[1].totalScore += r1.finalScore;
+      state.players[2].totalScore += r2.finalScore;
+      state.players[1].totalDmg += f1.stats.dmgDealt;
+      state.players[2].totalDmg += f2.stats.dmgDealt;
+      state.players[1].totalTank += (f1.stats.dmgTaken + f1.stats.dmgBlocked);
+      state.players[2].totalTank += (f2.stats.dmgTaken + f2.stats.dmgBlocked);
+
+      state.lastRoundResult = { round: state.round, winner, p1: r1, p2: r2 };
+      state.roundHistory.push(state.lastRoundResult);
+      state.phase = 'round_end';
+      beatPhase = 'idle';
+
+      playSfx('win');
+      pushStateToNetwork();
+      renderAll();
+      return true;
+    }
+
+    function proceedNextRound() {
+      if (gameMode === 'online' && myRole !== 1) return;
+      if (state.round >= state.maxRounds) {
+        state.phase = 'final';
+      } else {
+        state.round += 1;
+        state.phase = 'select';
+        state.players[1].lockedHeroId = null;
+        state.players[2].lockedHeroId = null;
+        state.battle = null;
+        selectedHeroId = null;
+      }
+      closeModal('roundModal');
+      pushStateToNetwork();
+      renderAll();
+    }
+
+    function requestRematch() {
+      if (gameMode === 'online' && myRole !== 1) { showToast('請等待房間隊長開啟新賽局', 'amber'); return; }
+      state = createInitialState(state.players[1].name, state.players[2].name, state.noDuplicateHeroes);
+      selectedHeroId = null;
+      pushStateToNetwork();
+      renderAll();
+    }
+
+    /* =========================================================================
+       8. KEYBOARD CONTROLS (Local 2P Simultaneous + Single Player)
+       ========================================================================= */
+    window.addEventListener('keydown', (e) => {
+      if (!state || state.phase !== 'battle' || beatPhase !== 'choosing') return;
+      const k = e.key.toLowerCase();
+      if (gameMode === 'local') {
+        if (k === 'q') playerChooseAction('attack', 1);
+        else if (k === 'w') playerChooseAction('double', 1);
+        else if (k === 'e') playerChooseAction('defend', 1);
+        else if (k === 'r') playerChooseAction('skill', 1);
+        else if (k === 'u') playerChooseAction('attack', 2);
+        else if (k === 'i') playerChooseAction('double', 2);
+        else if (k === 'o') playerChooseAction('defend', 2);
+        else if (k === 'p') playerChooseAction('skill', 2);
+      } else {
+        if (k === '1' || k === 'q') playerChooseAction('attack');
+        else if (k === '2' || k === 'w') playerChooseAction('double');
+        else if (k === '3' || k === 'e') playerChooseAction('defend');
+        else if (k === '4' || k === 'r') playerChooseAction('skill');
+      }
+    });
+
+    /* =========================================================================
+       9. 60FPS HTML5 CANVAS BATTLEFIELD RENDERER
+       ========================================================================= */
+    let canvas, ctx, cw = 600, ch = 400;
+    const vfxParticles = [];
+    const vfxProjectiles = [];
+    const vfxFloats = [];
+    let screenShake = 0;
+    let bannerObj = null;
+    const heroAnim = {
+      1: { xOff: 0, hitFlash: 0, shieldAlpha: 0 },
+      2: { xOff: 0, hitFlash: 0, shieldAlpha: 0 }
+    };
+
+    function initCanvasEngine() {
+      canvas = document.getElementById('battleCanvas');
+      ctx = canvas.getContext('2d');
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+    }
+
+    function resizeCanvas() {
+      const box = document.getElementById('canvasContainer');
+      if (!box || !canvas) return;
+      const rect = box.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = rect.width; ch = rect.height;
+      canvas.width = cw * dpr;
+      canvas.height = ch * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function getFighterPos(num) {
+      return { x: num === 1 ? cw * 0.25 : cw * 0.75, y: ch * 0.56 };
+    }
+
+    function consumeVfxQueue() {
+      if (!state?.vfxQueue) return;
+      state.vfxQueue.forEach(ev => {
+        if (ev.id <= lastProcessedVfxId) return;
+        lastProcessedVfxId = ev.id;
+        triggerCanvasVfx(ev);
+      });
+    }
+
+    function triggerCanvasVfx(ev) {
+      if (ev.type === 'banner') {
+        bannerObj = { text: ev.text, color: ev.color || '#fbbf24', life: 1.0 };
+        playSfx('skill');
+      } else if (ev.type === 'shield_up') {
+        heroAnim[ev.target].shieldAlpha = 1.0;
+        playSfx('defend');
+      } else if (ev.type === 'float') {
+        const pos = getFighterPos(ev.target);
+        setTimeout(() => {
+          vfxFloats.push({ x: pos.x + (Math.random() - 0.5) * 30, y: pos.y - 55, text: ev.text, color: ev.color || '#fff', life: 1.0 });
+        }, ev.delay || 0);
+      } else if (ev.type === 'burst') {
+        const pos = getFighterPos(ev.target);
+        for (let i = 0; i < 18; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 1.5 + Math.random() * 3.5;
+          vfxParticles.push({ x: pos.x, y: pos.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, color: ev.color, life: 1.0, size: 3 + Math.random() * 4 });
+        }
+      } else if (ev.type === 'hit') {
+        const pos = getFighterPos(ev.target);
+        heroAnim[ev.target].hitFlash = 1.0;
+        heroAnim[ev.target].xOff = ev.target === 1 ? -18 : 18;
+        screenShake = Math.max(screenShake, 8);
+        const label = ev.shield > 0 && ev.dmg === 0 ? `🛡️ -${ev.shield}` : `-${ev.dmg}`;
+        vfxFloats.push({ x: pos.x, y: pos.y - 65, text: label, color: '#fb7185', life: 1.15, big: true });
+        for (let i = 0; i < 16; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 2 + Math.random() * 5;
+          vfxParticles.push({ x: pos.x, y: pos.y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, color: '#fb7185', life: 1.0, size: 3 + Math.random() * 3 });
+        }
+      } else if (ev.type === 'attack' || ev.type === 'double') {
+        const pFrom = getFighterPos(ev.from);
+        const pTo = getFighterPos(ev.to);
+        heroAnim[ev.from].xOff = ev.from === 1 ? 36 : -36;
+        playSfx(ev.type === 'double' ? 'double' : 'attack');
+        const count = ev.type === 'double' ? 2 : 1;
+        for (let c = 0; c < count; c++) {
+          setTimeout(() => {
+            vfxProjectiles.push({
+              x: pFrom.x, y: pFrom.y - 10, tx: pTo.x, ty: pTo.y - 10,
+              t: 0, style: ev.style || 'fireball', color: ev.color || '#f97316'
+            });
+          }, c * 150);
+        }
+      }
+    }
+
+    function mainLoop(now) {
+      // 1. Update 5-Second Beat Timer
+      if (state && state.phase === 'battle') {
+        if (beatPhase === 'choosing') {
+          const elapsed = now - beatStartTime;
+          const remain = Math.max(0, BEAT_DURATION - elapsed);
+          const pct = (remain / BEAT_DURATION) * 100;
+
+          const fill = document.getElementById('timerBarFill');
+          const txt = document.getElementById('timerSecondsText');
+          const outer = document.getElementById('timerBarOuter');
+          if (fill && txt) {
+            fill.style.width = pct + '%';
+            txt.textContent = (remain / 1000).toFixed(1) + 's';
+            if (remain <= 1500) {
+              fill.className = 'h-full rounded-full bg-gradient-to-r from-rose-600 to-red-400';
+              txt.className = 'font-display text-base sm:text-lg font-black text-rose-400 w-12 text-right';
+              outer.classList.add('timer-urgent');
+              const sec = Math.ceil(remain / 500);
+              if (sec !== lastTickSec && remain > 0) { lastTickSec = sec; playSfx('tick'); }
+            } else if (remain <= 3000) {
+              fill.className = 'h-full rounded-full bg-gradient-to-r from-amber-500 to-yellow-300';
+              txt.className = 'font-display text-base sm:text-lg font-black text-amber-300 w-12 text-right';
+              outer.classList.remove('timer-urgent');
+            } else {
+              fill.className = 'h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500';
+              txt.className = 'font-display text-base sm:text-lg font-black text-cyan-300 w-12 text-right';
+              outer.classList.remove('timer-urgent');
+            }
+          }
+
+          // Schedule AI decision during choosing window
+          if (gameMode === 'ai' && aiScheduledForBeat !== state.battle.beat && elapsed > 900) {
+            aiScheduledForBeat = state.battle.beat;
+            performAIDecision();
+          }
+
+          // Host/Local resolves beat when timer hits 0
+          if (remain <= 0 && (gameMode !== 'online' || myRole === 1)) {
+            resolveBeat();
+          }
+        } else if (beatPhase === 'resolving') {
+          const txt = document.getElementById('timerSecondsText');
+          if (txt) txt.textContent = '交鋒!';
+        }
+
+        // 2. Render 60FPS Canvas
+        drawBattleCanvas(now);
+      }
+      requestAnimationFrame(mainLoop);
+    }
+
+    function performAIDecision() {
+      if (!state?.battle || beatPhase !== 'choosing') return;
+      const ai = state.battle.fighters[2];
+      if (ai.pendingAction !== null) return;
+      // Optional 0 AP item
+      if (ai.gold >= 25 && ai.hp < ai.maxHp * 0.45) executeBuyItem(2, 'potion');
+      else if (ai.gold >= 25 && ai.shield === 0 && Math.random() < 0.35) executeBuyItem(2, 'shield');
+
+      const cost = getSkillCost(ai);
+      let act = 'attack';
+      if (ai.elx >= cost && Math.random() < 0.65) act = 'skill';
+      else if (ai.doubleCd === 0 && Math.random() < 0.55) act = 'double';
+      else if (ai.hp < ai.maxHp * 0.4 && Math.random() < 0.4) act = 'defend';
+      registerPlayerAction(2, act);
+    }
+
+    function drawBattleCanvas(now) {
+      if (!ctx || !state?.battle) return;
+      ctx.save();
+      if (screenShake > 0.2) {
+        ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+        screenShake *= 0.85;
+      }
+
+      // Background
+      const grad = ctx.createRadialGradient(cw * 0.5, ch * 0.45, 20, cw * 0.5, ch * 0.5, Math.max(cw, ch) * 0.7);
+      grad.addColorStop(0, '#1a1545');
+      grad.addColorStop(0.6, '#0b1026');
+      grad.addColorStop(1, '#04060d');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Perspective Energy Floor Grid
+      const horizonY = ch * 0.48;
+      ctx.strokeStyle = 'rgba(139, 92, 246, 0.16)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 8; i++) {
+        const y = horizonY + Math.pow(i / 8, 1.5) * (ch - horizonY);
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke();
+      }
+      for (let j = -6; j <= 6; j++) {
+        ctx.beginPath();
+        ctx.moveTo(cw * 0.5 + j * 35, horizonY);
+        ctx.lineTo(cw * 0.5 + j * 140, ch);
+        ctx.stroke();
+      }
+
+      // Draw Fighters (P1 & P2)
+      [1, 2].forEach(num => {
+        const f = state.battle.fighters[num];
+        const h = getHero(f.heroId);
+        const base = getFighterPos(num);
+        const anim = heroAnim[num];
+        anim.xOff *= 0.84;
+        anim.hitFlash *= 0.88;
+        anim.shieldAlpha *= 0.94;
+
+        const bob = Math.sin(now * 0.004 + num * 2) * 6;
+        const x = base.x + anim.xOff;
+        const y = base.y + bob;
+
+        // Ground shadow & pedestal ring
+        ctx.save();
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.beginPath(); ctx.ellipse(base.x, base.y + 52, 42, 12, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = f.pendingAction ? '#fbbf24' : (num === 1 ? 'rgba(34,211,238,0.55)' : 'rgba(244,63,94,0.55)');
+        ctx.lineWidth = f.pendingAction ? 3 : 2;
+        ctx.beginPath(); ctx.ellipse(base.x, base.y + 52, 46, 14, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        // Charge aura if locked
+        if (f.pendingAction && beatPhase === 'choosing') {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(x, y, 44 + Math.sin(now * 0.012) * 4, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Stylized Hero Body (Glowing Geometric Core + Emblem)
+        ctx.save();
+        ctx.shadowColor = anim.hitFlash > 0.2 ? '#ffffff' : h.hex;
+        ctx.shadowBlur = 22;
+        ctx.fillStyle = anim.hitFlash > 0.2 ? '#ffffff' : `${h.hex}cc`;
+        ctx.beginPath();
+        ctx.arc(x, y, 34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#ffffffcc';
+        ctx.stroke();
+        ctx.restore();
+
+        // Avatar Emoji
+        ctx.font = '32px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(h.avatar, x, y + 2);
+
+        // Hex Defense Shield
+        if (anim.shieldAlpha > 0.05 || f.shield > 0) {
+          ctx.save();
+          ctx.strokeStyle = `rgba(56, 189, 248, ${Math.max(anim.shieldAlpha, f.shield > 0 ? 0.35 : 0)})`;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let s = 0; s < 6; s++) {
+            const a = (Math.PI / 3) * s + now * 0.001;
+            const px = x + Math.cos(a) * 48;
+            const py = y + Math.sin(a) * 48;
+            s === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+          }
+          ctx.closePath(); ctx.stroke();
+          ctx.restore();
+        }
+      });
+
+      // Projectiles
+      for (let i = vfxProjectiles.length - 1; i >= 0; i--) {
+        const p = vfxProjectiles[i];
+        p.t += 0.075;
+        if (p.t >= 1) { vfxProjectiles.splice(i, 1); continue; }
+        const cx = p.x + (p.tx - p.x) * p.t;
+        const cy = p.y + (p.ty - p.y) * p.t - Math.sin(p.t * Math.PI) * 28;
+        ctx.save();
+        ctx.shadowColor = p.color; ctx.shadowBlur = 16;
+        if (p.style === 'sniper' || p.style === 'lightning') {
+          ctx.strokeStyle = p.color; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(cx, cy); ctx.stroke();
+        } else {
+          ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Particles
+      for (let i = vfxParticles.length - 1; i >= 0; i--) {
+        const pt = vfxParticles[i];
+        pt.x += pt.vx; pt.y += pt.vy; pt.life -= 0.03;
+        if (pt.life <= 0) { vfxParticles.splice(i, 1); continue; }
+        ctx.globalAlpha = pt.life;
+        ctx.fillStyle = pt.color;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size * pt.life, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      // Floating Combat Text
+      for (let i = vfxFloats.length - 1; i >= 0; i--) {
+        const fl = vfxFloats[i];
+        fl.y -= 1.1; fl.life -= 0.018;
+        if (fl.life <= 0) { vfxFloats.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, fl.life * 1.4);
+        ctx.font = fl.big ? '900 24px Orbitron, Noto Sans TC' : '800 16px Noto Sans TC';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#000'; ctx.fillText(fl.text, fl.x + 2, fl.y + 2);
+        ctx.fillStyle = fl.color; ctx.fillText(fl.text, fl.x, fl.y);
+        ctx.restore();
+      }
+
+      // Skill Banner Overlay
+      if (bannerObj) {
+        bannerObj.life -= 0.016;
+        if (bannerObj.life <= 0) { bannerObj = null; }
+        else {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, bannerObj.life * 2);
+          ctx.fillStyle = 'rgba(6, 8, 19, 0.78)';
+          ctx.fillRect(0, ch * 0.14, cw, 44);
+          ctx.strokeStyle = bannerObj.color; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(0, ch * 0.14); ctx.lineTo(cw, ch * 0.14); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, ch * 0.14 + 44); ctx.lineTo(cw, ch * 0.14 + 44); ctx.stroke();
+          ctx.font = '900 18px Orbitron, Noto Sans TC';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillStyle = bannerObj.color;
+          ctx.fillText(bannerObj.text, cw * 0.5, ch * 0.14 + 22);
+          ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       10. UI RENDERING
+       ========================================================================= */
+    function renderAll() {
+      if (!state) return;
+      const isBattle = state.phase === 'battle' || state.phase === 'round_end';
+
+      document.getElementById('nonBattleWrapper').classList.toggle('hidden', isBattle);
+      document.getElementById('viewBattle').classList.toggle('hidden', !isBattle);
+      document.getElementById('btnHeaderLeave').classList.remove('hidden');
+
+      if (!isBattle) {
+        document.getElementById('viewLobby').classList.add('hidden');
+        document.getElementById('viewSelect').classList.toggle('hidden', state.phase !== 'select');
+        document.getElementById('viewFinal').classList.toggle('hidden', state.phase !== 'final');
+        if (state.phase === 'select') renderSelectView();
+        else if (state.phase === 'final') renderFinalView();
+      } else {
+        renderBattleHUD();
+        if (state.phase === 'round_end') renderRoundModal();
+        else closeModal('roundModal');
+      }
+    }
+
+    function renderSelectView() {
+      document.getElementById('selP1Name').textContent = state.players[1].name;
+      document.getElementById('selP2Name').textContent = state.players[2].name;
+      document.getElementById('selP1Score').textContent = state.players[1].totalScore;
+      document.getElementById('selP2Score').textContent = state.players[2].totalScore;
+      document.getElementById('selRoundNum').textContent = state.round;
+      document.getElementById('selRoundDots').innerHTML = Array.from({ length: 5 }, (_, i) => {
+        const h = state.roundHistory[i];
+        const cls = h ? (h.winner === 1 ? 'bg-cyan-400' : 'bg-rose-400') : (i + 1 === state.round ? 'bg-amber-400 animate-pulse' : 'bg-slate-700');
+        return `<span class="w-6 h-2 rounded-full ${cls}"></span>`;
+      }).join('');
+
+      const actor = getSelectingPlayer();
+      document.getElementById('selectTurnBanner').textContent = gameMode === 'local' ? `輪到 ${state.players[actor].name} 盲選` : `第 ${state.round} 輪盲選`;
+      document.getElementById('p1LockPill').textContent = state.players[1].lockedHeroId ? `✅ ${state.players[1].name} 已鎖定` : `⏳ ${state.players[1].name} 選擇中`;
+      document.getElementById('p2LockPill').textContent = state.players[2].lockedHeroId ? `✅ ${state.players[2].name} 已鎖定` : `⏳ ${state.players[2].name} 選擇中`;
+      renderHeroSelectGrid();
+      renderHeroInspector();
+    }
+
+    function renderBattleHUD() {
+      const b = state.battle;
+      if (!b) return;
+      document.getElementById('btRoundNum').textContent = state.round;
+      document.getElementById('btTopP1Score').textContent = state.players[1].totalScore;
+      document.getElementById('btTopP2Score').textContent = state.players[2].totalScore;
+      document.getElementById('btBeatNum').textContent = b.beat;
+      document.getElementById('btRoomBadge').textContent = gameMode === 'online' ? `房號 ${roomCode}` : (gameMode === 'ai' ? 'AI 動態對決' : '同機雙人');
+      document.getElementById('btnBeatMode').textContent = state.beatMode === 'fast_lock' ? '⚡ 雙鎖即發・5秒限時' : '⏱️ 嚴格每5秒結算';
+      document.getElementById('local2pKeyHint').classList.toggle('hidden', gameMode !== 'local');
+
+      [1, 2].forEach(num => {
+        const f = b.fighters[num];
+        const h = getHero(f.heroId);
+        document.getElementById(`p${num}Avatar`).textContent = h.avatar;
+        document.getElementById(`p${num}PlayerName`).textContent = state.players[num].name;
+        document.getElementById(`p${num}HeroName`).textContent = h.zhName;
+        document.getElementById(`p${num}PosTags`).innerHTML = h.pos.map(p => `<span class="text-[9px] px-1 rounded border ${POS_COLORS[p]} font-bold">${p}</span>`).join('');
+
+        document.getElementById(`p${num}HpText`).textContent = `${f.hp}/${f.maxHp}`;
+        document.getElementById(`p${num}HpBar`).style.width = Math.max(0, Math.min(100, (f.hp / Math.max(1, f.maxHp)) * 100)) + '%';
+        document.getElementById(`p${num}ShieldText`).textContent = f.shield;
+        document.getElementById(`p${num}ShieldBar`).style.width = Math.min(100, (f.shield / 35) * 100) + '%';
+        document.getElementById(`p${num}ElxText`).textContent = f.elx;
+        document.getElementById(`p${num}ElxBar`).style.width = Math.min(100, (f.elx / 20) * 100) + '%';
+        document.getElementById(`p${num}AtkText`).textContent = f.atk + f.tempAtkBonus;
+        document.getElementById(`p${num}GoldText`).textContent = f.gold + 'G';
+        document.getElementById(`p${num}SkillCostText`).textContent = getSkillCost(f) + ' ELX';
+        document.getElementById(`p${num}SkillDesc`).textContent = h.skillDesc;
+
+        // Beat Status Badge
+        const badge = document.getElementById(`p${num}BeatBadge`);
+        if (f.pendingAction === 'none') {
+          badge.textContent = '💤 超時不行動';
+          badge.className = 'text-center py-1 px-2 rounded-lg text-[11px] font-bold bg-slate-800 border border-slate-600 text-slate-400';
+        } else if (f.pendingAction) {
+          badge.textContent = '🔒 已鎖定行動';
+          badge.className = 'text-center py-1 px-2 rounded-lg text-[11px] font-bold bg-amber-500/20 border border-amber-400/50 text-amber-300';
+        } else {
+          badge.textContent = '⚡ 1 AP 待命';
+          badge.className = `text-center py-1 px-2 rounded-lg text-[11px] font-bold ${num === 1 ? 'bg-cyan-500/20 border border-cyan-400/40 text-cyan-200' : 'bg-rose-500/20 border border-rose-400/40 text-rose-200'}`;
+        }
+
+        // Buffs
+        const st = [];
+        if (f.tempAtkBonus > 0) st.push(`<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200">🔥 ATK+${f.tempAtkBonus}</span>`);
+        if (f.hasteBeats > 0) st.push(`<span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-500/25 text-cyan-200">❄️ 加速(${f.hasteBeats})</span>`);
+        if (f.paralyzeBeats > 0) st.push(`<span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/25 text-purple-200">⚡ 麻痺</span>`);
+        if (f.reflectBeats > 0) st.push(`<span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-500/30 text-slate-200">🦾 反傷50%</span>`);
+        document.getElementById(`p${num}Statuses`).innerHTML = st.join('');
+      });
+
+      // Bottom Control Deck (for myRole, or P1 in local/AI)
+      const meNum = gameMode === 'online' ? myRole : 1;
+      const me = b.fighters[meNum];
+      const locked = me.pendingAction !== null || beatPhase !== 'choosing';
+      const cost = getSkillCost(me);
+
+      document.getElementById('apCrystalBadge').textContent = locked ? '🔒 AP: 0/1' : '⚡ AP: 1/1';
+      document.getElementById('btnActAttack').disabled = locked;
+      document.getElementById('btnActDouble').disabled = locked || me.doubleCd > 0;
+      document.getElementById('doubleCdBadge').textContent = me.doubleCd > 0 ? `CD:${me.doubleCd}` : '1.75x';
+      document.getElementById('btnActDefend').disabled = locked;
+      document.getElementById('btnActSkill').disabled = locked || me.elx < cost;
+      document.getElementById('btnSkillCostBadge').textContent = cost + ' ELX';
+      document.getElementById('btnShopGold').textContent = me.gold + 'G';
+
+      // Battle Log modal content
+      document.getElementById('battleLogBox').innerHTML = b.logs.map((l, i) => `
+        <div class="px-2.5 py-1.5 rounded-lg ${i === 0 ? 'bg-purple-500/20 border border-purple-400/30 text-white font-medium' : 'bg-slate-900/70 text-slate-300'}">${l}</div>
+      `).join('');
+    }
+
+    function renderRoundModal() {
+      const res = state.lastRoundResult;
+      if (!res) return;
+      document.getElementById('rmRoundBadge').textContent = `第 ${res.round} / 5 輪結算`;
+      document.getElementById('rmWinnerText').textContent = `🏆 ${state.players[res.winner].name} 獲得本輪勝利！`;
+      document.getElementById('rmBreakdownGrid').innerHTML = [1, 2].map(num => {
+        const r = num === 1 ? res.p1 : res.p2;
+        const h = getHero(r.heroId);
+        return `
+          <div class="rounded-xl p-4 bg-slate-900/85 border ${r.isWin ? 'border-amber-400/60' : 'border-slate-700'}">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-sm text-white">${h.avatar} ${state.players[num].name}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full font-bold ${r.isWin ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-700 text-slate-300'}">${r.isWin ? '勝方 (100%)' : '敗方 (×0.8)'}</span>
+            </div>
+            <div class="space-y-1 text-xs text-slate-300 mb-3">
+              <div class="flex justify-between"><span>⚔️ 總輸出分</span><span class="font-display text-white">${r.dmgScore}</span></div>
+              <div class="flex justify-between"><span>🛡️ 承傷與格擋分</span><span class="font-display text-white">${r.tankScore}</span></div>
+              <div class="flex justify-between"><span>⭐ 對局表現分</span><span class="font-display text-white">${r.perfScore}</span></div>
+              <div class="flex justify-between border-t border-slate-700 pt-1 text-slate-400"><span>原始總分</span><span>${r.baseTotal}</span></div>
+            </div>
+            <div class="flex justify-between items-center text-sm font-black">
+              <span class="text-purple-300">最終得分</span>
+              <span class="font-display text-xl ${r.isWin ? 'text-amber-300' : 'text-slate-200'}">+${r.finalScore}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const btnNext = document.getElementById('btnNextRound');
+      const hint = document.getElementById('rmWaitHostHint');
+      btnNext.textContent = state.round >= 5 ? '🏆 查看 5 輪總決賽結果' : '進入下一輪選角 ➡️';
+      if (gameMode === 'online' && myRole === 2) { btnNext.classList.add('hidden'); hint.classList.remove('hidden'); }
+      else { btnNext.classList.remove('hidden'); hint.classList.add('hidden'); }
+      openModal('roundModal');
+    }
+
+    function renderFinalView() {
+      const p1 = state.players[1], p2 = state.players[2];
+      document.getElementById('finalWinnerTitle').textContent =
+        p1.totalScore > p2.totalScore ? `👑 總冠軍：${p1.name}！` : (p2.totalScore > p1.totalScore ? `👑 總冠軍：${p2.name}！` : '🤝 雙方平手！');
+      document.getElementById('finalSubtitle').textContent = `5 輪最終比分 ${p1.totalScore} : ${p2.totalScore}`;
+      document.getElementById('finalP1Name').textContent = p1.name;
+      document.getElementById('finalP1Total').textContent = p1.totalScore;
+      document.getElementById('finalP1Stats').textContent = `總輸出 ${p1.totalDmg} · 總承傷/格擋 ${p1.totalTank}`;
+      document.getElementById('finalP2Name').textContent = p2.name;
+      document.getElementById('finalP2Total').textContent = p2.totalScore;
+      document.getElementById('finalP2Stats').textContent = `總輸出 ${p2.totalDmg} · 總承傷/格擋 ${p2.totalTank}`;
+      document.getElementById('finalAwards').innerHTML = `
+        <span class="px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 font-bold">⚔️ 總輸出王：${p1.totalDmg >= p2.totalDmg ? p1.name : p2.name}</span>
+        <span class="px-3 py-1.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 font-bold">🛡️ 總承傷王：${p1.totalTank >= p2.totalTank ? p1.name : p2.name}</span>
+      `;
+      document.getElementById('finalHistoryBody').innerHTML = state.roundHistory.map(r => `
+        <tr>
+          <td class="py-2 px-3 font-bold text-amber-300">第 ${r.round} 輪</td>
+          <td class="py-2 px-3 text-cyan-200">${getHero(r.p1.heroId).avatar} ${getHero(r.p1.heroId).zhName} (+${r.p1.finalScore})</td>
+          <td class="py-2 px-3 text-rose-200">${getHero(r.p2.heroId).avatar} ${getHero(r.p2.heroId).zhName} (+${r.p2.finalScore})</td>
+          <td class="py-2 px-3 font-bold text-white">${state.players[r.winner].name}</td>
+        </tr>
+      `).join('');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function showToast(msg, tone = 'purple') {
+      const colors = {
+        purple: 'border-purple-400/50 bg-purple-950/90 text-purple-100',
+        cyan: 'border-cyan-400/50 bg-cyan-950/90 text-cyan-100',
+        emerald: 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100',
+        amber: 'border-amber-400/50 bg-amber-950/90 text-amber-100',
+        rose: 'border-rose-400/50 bg-rose-950/90 text-rose-100'
+      };
+      const div = document.createElement('div');
+      div.className = `px-4 py-2 rounded-xl border shadow-lg text-xs font-bold backdrop-blur-md transition-all ${colors[tone] || colors.purple}`;
+      div.textContent = msg;
+      document.getElementById('toastContainer').appendChild(div);
+      setTimeout(() => { div.style.opacity = '0'; setTimeout(() => div.remove(), 300); }, 2600);
+    }
+  </script>
+</body>
+</html>
