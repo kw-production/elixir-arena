@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%E2%8F%B3%3C/text%3E%3C/svg%3E" />
-  <title>英雄聖水對決 v8.0（全 19 位英雄・靈動實時行動條・時空旅人・骷髏巨人・技能無上限版）</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%A7%B8%3C/text%3E%3C/svg%3E" />
+  <title>英雄聖水對決 v9.1（全 22 位英雄・七大定位・鬆弛熊・心魔・女巫・聯機修復版）</title>
   <style>
     /* =========================================================================
-       英雄聖水對決 v8.0 — 純原生無外部框架樣式表（100dvh 嚴格防溢位・靈動實時聯機版）
+       英雄聖水對決 v9.1 — 純原生無外部框架樣式表（100dvh 嚴格防溢位・靈動實時聯機版）
        ========================================================================= */
     :root {
       --bg-deep: #050814;
@@ -107,7 +107,7 @@
     .btn-ghost { background: rgba(30, 41, 59, 0.85); border-color: var(--border-subtle); color: #e2e8f0; }
     .btn-ghost:hover:not(:disabled) { border-color: var(--cyan); color: #fff; }
 
-    /* 定位與狀態徽章 */
+    /* 七大英雄定位與狀態徽章 */
     .role-badge {
       display: inline-block;
       font-size: 10px;
@@ -118,10 +118,14 @@
       line-height: 1.35;
       white-space: nowrap;
     }
-    .role-坦克 { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border-color: rgba(59, 130, 246, 0.55); }
+    .role-坦克 { background: rgba(14, 165, 233, 0.22); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.58); }
+    .role-戰士 { background: rgba(234, 88, 12, 0.24); color: #fdba74; border-color: rgba(251, 146, 60, 0.6); }
+    .role-射手 { background: rgba(244, 63, 94, 0.24); color: #fda4af; border-color: rgba(251, 113, 133, 0.6); }
+    .role-刺客 { background: rgba(217, 70, 239, 0.24); color: #f0abfc; border-color: rgba(232, 121, 249, 0.62); }
+    .role-召喚師 { background: rgba(16, 185, 129, 0.24); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.6); }
+    .role-控制 { background: rgba(139, 92, 246, 0.24); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.6); }
+    .role-特殊輔助 { background: rgba(234, 179, 8, 0.22); color: #fde047; border-color: rgba(250, 204, 21, 0.58); }
     .role-輸出 { background: rgba(244, 63, 94, 0.22); color: #fda4af; border-color: rgba(244, 63, 94, 0.55); }
-    .role-特殊輔助 { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.55); }
-    .role-控制 { background: rgba(168, 85, 247, 0.22); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.55); }
     .role-召喚物 { background: rgba(245, 158, 11, 0.24); color: #fde68a; border-color: rgba(245, 158, 11, 0.65); }
 
     /* 六維評分等級色彩 */
@@ -834,44 +838,45 @@
   <section id="viewLobby">
     <header class="panel lobby-header">
       <div>
-        <div class="brand-title">⏳ 英雄聖水對決 v8.0（全 19 位英雄・靈動實時行動條・時空旅人・骷髏巨人版）</div>
+        <div class="brand-title">🧸 英雄聖水對決 v9.1（全 22 位英雄・七大定位・鬆弛熊・心魔・女巫・聯機修復版）</div>
         <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-          全新「靈動」屬性決定實際回合與行動點時間 · 護盾／防禦全面升級為「對手 2 輪時間標籤」 · 新英雄「時空旅人」與「骷髏巨人」 · 全技能無上限
+          七大定位全面重組（坦克／戰士／射手／刺客／召喚師／控制／特殊輔助） · 新六維評分（傷害／生存／壓制／靈活／控場／輔助） · v9.1 實時聯機場次同步強化與平衡更新
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <button onclick="openHeroTabs('detail','time_traveler')" class="btn btn-primary" style="padding:7px 12px;font-size:12px;">⏳ 新英雄：時空旅人</button>
-        <button onclick="openHeroTabs('detail','skeleton_giant')" class="btn btn-cyan" style="padding:7px 12px;font-size:12px;">☠️ 新英雄：骷髏巨人</button>
-        <button id="btnLobbySfx" onclick="toggleSfx()" class="btn btn-ghost" style="padding:7px 12px;font-size:12px;">🔊 音效：開</button>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <button onclick="openHeroTabs('detail','relax_bear')" class="btn btn-amber" style="padding:7px 11px;font-size:12px;">🧸 鬆弛熊</button>
+        <button onclick="openHeroTabs('detail','inner_demon')" class="btn btn-primary" style="padding:7px 11px;font-size:12px;">👁️ 心魔</button>
+        <button onclick="openHeroTabs('detail','witch')" class="btn btn-emerald" style="padding:7px 11px;font-size:12px;">🦇 女巫</button>
+        <button id="btnLobbySfx" onclick="toggleSfx()" class="btn btn-ghost" style="padding:7px 11px;font-size:12px;">🔊 音效：開</button>
       </div>
     </header>
 
     <!-- 步驟 1：三大對戰模式選擇 -->
     <div class="panel" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
-      <div style="font-size:14px;font-weight:900;color:#e2e8f0;">🎯 步驟 1：選擇對戰模式（實際回合與行動點充能時間 ＝ 基礎時間 − 己方英雄靈動數值）</div>
+      <div style="font-size:14px;font-weight:900;color:#e2e8f0;">🎯 步驟 1：選擇對戰模式（實際回合與行動點時間 ＝ 基礎時間 − 靈動數值；單武將最低 3.5 秒、雙武將最低 5.5 秒）</div>
       <div class="mode-selector-grid">
         <button id="modeCard_classic" onclick="selectRoomMode('classic')" class="mode-card active">
           <div class="mode-card-title">
             <span>⚔️ 1. 經典模式</span>
-            <span class="role-badge role-坦克">5 場 · 單武將 · 基礎 20 秒</span>
+            <span class="role-badge role-坦克">5 場 · 單武將 · 最低 3.5 秒</span>
           </div>
-          <div class="mode-card-desc">5 場積分制。基礎 <b>20 秒</b>重置 1 點行動點，實際時間為 <b>20 − 靈動數值</b>（5 至 16 秒），靈動越高出招越快！</div>
+          <div class="mode-card-desc">5 場積分制。基礎 <b>20 秒</b>重置 1 點行動點，實際時間為 <b>max(3.5, 20 − 靈動)</b>，靈動越高出招越快！</div>
         </button>
 
         <button id="modeCard_restricted" onclick="selectRoomMode('restricted')" class="mode-card">
           <div class="mode-card-title">
             <span>🚫 2. 限制模式</span>
-            <span class="role-badge role-輸出">5 場 · 不重複 · 基礎 20 秒</span>
+            <span class="role-badge role-射手">5 場 · 不重複 · 最低 3.5 秒</span>
           </div>
-          <div class="mode-card-desc">5 場積分制。實際行動點時間為 <b>20 − 靈動數值</b>，5 場內己方英雄<b>不可重複</b>，考驗靈動快慢配陣策略！</div>
+          <div class="mode-card-desc">5 場積分制。實際行動點時間為 <b>max(3.5, 20 − 靈動)</b>，5 場內己方英雄<b>不可重複</b>，考驗七大定位配陣！</div>
         </button>
 
         <button id="modeCard_dual" onclick="selectRoomMode('dual')" class="mode-card">
           <div class="mode-card-title">
             <span>👑 3. 雙武將模式</span>
-            <span class="role-badge role-控制">3 場 · 雙武將 · 基礎 30 秒</span>
+            <span class="role-badge role-控制">3 場 · 雙武將 · 最低 5.5 秒</span>
           </div>
-          <div class="mode-card-desc">全面解鎖<b>副技能</b>！基礎 <b>30 秒</b>重置 2 點行動點，實際時間為 <b>30 − 雙英雄靈動數值之和</b>，3 場決勝負！</div>
+          <div class="mode-card-desc">全面解鎖<b>副技能</b>！基礎 <b>30 秒</b>重置 2 點行動點，實際時間為 <b>max(5.5, 30 − 雙英雄靈動之和)</b>，3 場決勝負！</div>
         </button>
       </div>
     </div>
@@ -916,8 +921,8 @@
           ⚔️ 同機雙人對戰
         </button>
         <div style="background:rgba(6,9,20,0.72);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:9px 11px;font-size:11.5px;color:#cbd5e1;line-height:1.6;">
-          <div><b>⚡ 靈動實時行動系統：</b>英雄靈動（4 至 15）直接縮短回合與行動點時間！護盾與防禦皆化為<b>標籤</b>，持續時間為<b>對手 2 輪實際回合時間</b>。</div>
-          <div><b>⏳ 時空旅人 &amp; ☠️ 骷髏巨人：</b>時空旅人無限疊加靈動並延展我方標籤／清除負面標籤；骷髏巨人分裂 10 隻小骷髏圍攻與無上限合體！</div>
+          <div><b>🧸 鬆弛熊 &amp; 👁️ 心魔 &amp; 🦇 女巫：</b>鬆弛熊分肢高傷嘲諷傀儡與附身隊友共生增益；心魔心錨引爆反噬與奪舍敵人轉嫁傷技；女巫每輪生蝠進化嘲諷首領並單輪克隆全軍！</div>
+          <div><b>⚡ 靈動平衡升級：</b>單武將最低週期 <b>3.5 秒</b>、雙武將最低週期 <b>5.5 秒</b>；全 22 位英雄數值全面特化重塑！</div>
         </div>
       </div>
     </div>
@@ -926,10 +931,10 @@
     <div class="panel roster-strip-box">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-weight:900;font-size:14px;">⚔️ 參戰英雄陣容（全 19 位靈動平衡英雄）</span>
-          <span style="font-size:12px;color:var(--cyan);">點擊任意英雄即可開啟「六維雷達圖鑑」查看靈動週期、評級與技能</span>
+          <span style="font-weight:900;font-size:14px;">⚔️ 參戰英雄陣容（全 22 位七大定位特化英雄）</span>
+          <span style="font-size:12px;color:var(--cyan);">點擊任意英雄開啟新版「傷害／生存／壓制／靈活／控場／輔助」六維雷達圖鑑</span>
         </div>
-        <button onclick="openHeroTabs('table')" class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">📖 全 19 位英雄六維圖鑑</button>
+        <button onclick="openHeroTabs('table')" class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">📖 全 22 位英雄六維圖鑑</button>
       </div>
       <div id="lobbyHeroRoster" class="roster-scroll"></div>
     </div>
@@ -954,11 +959,14 @@
 
     <div class="select-filters">
       <div class="filter-group" id="selectFilterGroup">
-        <button onclick="setSelectFilter('全部')" class="btn btn-primary" style="padding:5px 12px;font-size:12px;">全部 (19)</button>
-        <button onclick="setSelectFilter('坦克')" class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">坦克</button>
-        <button onclick="setSelectFilter('輸出')" class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">輸出</button>
-        <button onclick="setSelectFilter('特殊輔助')" class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">特殊輔助</button>
-        <button onclick="setSelectFilter('控制')" class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">控制</button>
+        <button onclick="setSelectFilter('全部')" class="btn btn-primary" style="padding:5px 11px;font-size:12px;">全部 (22)</button>
+        <button onclick="setSelectFilter('坦克')" class="btn btn-ghost" style="padding:5px 11px;font-size:12px;">坦克</button>
+        <button onclick="setSelectFilter('戰士')" class="btn btn-ghost" style="padding:5px 11px;font-size:12px;">戰士</button>
+        <button onclick="setSelectFilter('射手')" class="btn btn-ghost" style="padding:5px 11px;font-size:12px;">射手</button>
+        <button onclick="setSelectFilter('刺客')" class="btn btn-ghost" style="padding:5px 11px;font-size:12px;">刺客</button>
+        <button onclick="setSelectFilter('召喚師')" class="btn btn-ghost" style="padding:5px 11px;font-size:12px;">召喚師</button>
+        <button onclick="setSelectFilter('控制')" class="btn btn-ghost" style="padding:5px 11px;font-size:12px;">控制</button>
+        <button onclick="setSelectFilter('特殊輔助')" class="btn btn-ghost" style="padding:5px 11px;font-size:12px;">特殊輔助</button>
       </div>
       <button onclick="pickRandomHeroes()" class="btn btn-ghost" style="padding:5px 12px;font-size:12px;">🎲 隨機選角</button>
     </div>
@@ -1084,7 +1092,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button id="tabBtnDetail" onclick="switchHeroTab('detail')" class="btn btn-primary" style="padding:6px 12px;font-size:12px;">📋 英雄詳細資料與六維圖</button>
           <button id="tabBtnCompare" onclick="switchHeroTab('compare')" class="btn btn-ghost" style="padding:6px 12px;font-size:12px;">⚔️ 雙方對陣對比</button>
-          <button id="tabBtnTable" onclick="switchHeroTab('table')" class="btn btn-ghost" style="padding:6px 12px;font-size:12px;">📊 全 19 位英雄總表</button>
+          <button id="tabBtnTable" onclick="switchHeroTab('table')" class="btn btn-ghost" style="padding:6px 12px;font-size:12px;">📊 全 22 位英雄總表</button>
         </div>
         <button onclick="closeModal('heroTabsModal')" class="btn btn-ghost" style="padding:5px 10px;font-size:12px;">✕</button>
       </div>
@@ -1111,7 +1119,7 @@
   <div id="historyModal" class="modal-backdrop hidden">
     <div class="modal-box" style="max-width:780px;">
       <div class="modal-header">
-        <div style="font-weight:900;font-size:15px;">📜 完整回合紀錄與場次回顧</div>
+        <div style="font-weight:900;font-size:15px;">📜 完整戰鬥紀錄與場次回顧</div>
         <button onclick="closeModal('historyModal')" class="btn btn-ghost" style="padding:5px 10px;font-size:12px;">✕</button>
       </div>
       <div id="historyTabsBar" style="display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--border-subtle);background:rgba(15,23,42,0.7);"></div>
@@ -1132,15 +1140,16 @@
   </div>
 
   <!-- =========================================================================
-       核心遊戲邏輯腳本（全 17 位英雄、街頭新星、統一反噬、六維雷達圖）
+       核心遊戲邏輯腳本（v9.0 全 22 位英雄、七大定位、新六維雷達圖、鬆弛熊／心魔／女巫）
        ========================================================================= -->
   <script>
     'use strict';
 
     /* =========================================================================
-       1. 全 19 位靈動平衡英雄（靈動 4 至 15）、六維評級與叢林動物定義
+       1. 全 22 位特化平衡英雄、七大定位、新六維評級與召喚物定義
        ========================================================================= */
-    const DIM_LABELS = ['輸出', '爆發', '生存', '靈動', '控制', '輔助'];
+    const HERO_ROLE_FILTERS = ['全部', '坦克', '戰士', '射手', '刺客', '召喚師', '控制', '特殊輔助'];
+    const DIM_LABELS = ['傷害', '生存', '壓制', '靈活', '控場', '輔助'];
 
     function scoreToGrade(val) {
       if (val >= 94) return { label: 'A+', cls: 'grade-Ap', color: '#fef08a' };
@@ -1154,189 +1163,197 @@
       return { label: 'C-', cls: 'grade-C', color: '#94a3b8' };
     }
 
+    const LIMB_PUPPET_PARTS = [
+      { key: 'left_arm',  name: '左臂傀儡', avatar: '🦾' },
+      { key: 'right_arm', name: '右臂傀儡', avatar: '🥊' },
+      { key: 'left_leg',  name: '左腿傀儡', avatar: '🦿' },
+      { key: 'right_leg', name: '右腿傀儡', avatar: '🥾' }
+    ];
+
     const JUNGLE_ANIMALS = [
       {
         type: 'wolf', name: '狼犬', avatar: '🐺', hex: '#f97316',
-        hp: 14, atk: 5, survival: '中', damage: '中',
+        hp: 15, atk: 5, survival: '中', damage: '中',
         mechDesc: '存在時令己方全體進入狂暴（每隻令己方英雄攻擊力提升 2 點、無上限，且普通攻擊與二段攻擊附加 15% 吸血）。'
       },
       {
         type: 'cheetah', name: '獵豹', avatar: '🐆', hex: '#eab308',
-        hp: 20, atk: 8, survival: '高', damage: '高',
-        mechDesc: '高生存與高傷害的純粹突擊猛獸，無特殊機制。'
+        hp: 22, atk: 9, survival: '高', damage: '極高',
+        mechDesc: '高生存與極高單點突襲傷害的叢林猛獸，無特殊機制。'
       },
       {
         type: 'boar', name: '野豬', avatar: '🐗', hex: '#a16207',
-        hp: 22, atk: 3, survival: '高', damage: '低',
+        hp: 24, atk: 3, survival: '高', damage: '低',
         mechDesc: '數量增加時所有己方野豬的生命值上限與攻擊力隨數量呈指數提升（無上限）。'
       },
       {
         type: 'elephant', name: '巨象', avatar: '🐘', hex: '#64748b',
-        hp: 32, atk: 3, survival: '極高', damage: '低',
-        mechDesc: '咆哮並吸引仇恨！在場時敵方單體攻擊與單體技能必須優先選中擊殺，其他己方單位不可被單體選中。'
+        hp: 36, atk: 3, survival: '極高', damage: '低',
+        mechDesc: '咆哮嘲諷！在場時敵方單體攻擊與單體技能必須優先選中嘲諷單位。'
       }
     ];
 
+    // dims 順序嚴格對應：['傷害', '生存', '壓制', '靈活', '控場', '輔助']
     const HEROES = [
       {
         num: 1, id: 'fire_wizard', name: '火焰法師', avatar: '🔥', hex: '#f97316',
-        roles: ['輸出'], hp: 54, atk: 11, agi: 9, elx: 3,
-        dims: [96, 98, 58, 72, 48, 48],
+        roles: ['射手'], hp: 43, atk: 12, agi: 9, elx: 3,
+        dims: [97, 44, 86, 72, 48, 42],
         mainName: '熾焰連彈', mainCost: 3,
-        mainDesc: '強化普攻造成 1.4 至 2.1 倍傷害並必定附加「灼燒標籤」（持續對手 2 輪時間，每輪扣 4 血）；倍率達 1.65 倍以上額外回復 1 聖水並立即引爆 5 點無視護盾灼熱真傷。',
+        mainDesc: '強化遠程火球造成 1.45 至 2.15 倍傷害並必定附加「灼燒標籤」（持續對手 2 輪時間，每輪扣 5 血）；倍率達 1.65 倍以上額外回復 1 聖水並立即引爆 6 點無視護盾灼熱真傷。',
         subName: '烈焰風暴', subCost: 5,
-        subDesc: '對敵方全體造成攻擊力 135% 傷害，並附加「強效灼燒標籤」（持續對手 2 輪時間，每輪扣 5 點生命值）。'
+        subDesc: '對敵方全體造成攻擊力 140% 傷害，並附加「強效灼燒標籤」（持續對手 2 輪時間，每輪扣 6 點生命值）。'
       },
       {
         num: 2, id: 'ice_wizard', name: '寒冰法師', avatar: '❄️', hex: '#38bdf8',
-        roles: ['控制'], hp: 56, atk: 7, agi: 10, elx: 3,
-        dims: [72, 68, 64, 78, 94, 52],
+        roles: ['控制', '射手'], hp: 54, atk: 8, agi: 10, elx: 3,
+        dims: [76, 62, 82, 78, 95, 54],
         mainName: '寒霜超頻', mainCost: 3,
-        mainDesc: '連續發動 2 次冰箭攻擊（每次造成攻擊力 80% 傷害，合計 160%），並附加「封鎖二段標籤」（持續對手 2 輪時間）。',
+        mainDesc: '連續發動 2 次冰箭射擊（每次造成攻擊力 85% 傷害，合計 170%），並附加「封鎖二段標籤」（持續對手 2 輪時間）。',
         subName: '極寒領域', subCost: 4,
-        subDesc: '對敵方全體造成 5 點傷害並展開「極寒領域標籤」（持續對手 2 輪時間，敵方攻擊力下降 30% 且無法觸發二段攻擊）。'
+        subDesc: '對敵方全體造成 6 點傷害並展開「極寒領域標籤」（持續對手 2 輪時間，敵方攻擊力下降 35% 且無法觸發二段攻擊）。'
       },
       {
         num: 3, id: 'earth_wizard', name: '大地法師', avatar: '🌍', hex: '#22c55e',
-        roles: ['坦克'], hp: 116, atk: 9, agi: 5, elx: 4,
-        dims: [68, 62, 98, 44, 54, 94],
+        roles: ['坦克', '特殊輔助'], hp: 128, atk: 8, agi: 5, elx: 4,
+        dims: [68, 98, 66, 44, 54, 95],
         mainName: '厚土復甦', mainCost: 4,
-        mainDesc: '回復自身已損失生命值的 75%（無上限），賦予 22 點「護盾標籤」（持續對手 2 輪時間），並立即對目標造成「基礎 8 點＋當前護盾值 50%」的碎岩傷害（無上限）。',
+        mainDesc: '回復自身已損失生命值的 75%（無上限），賦予 24 點「護盾標籤」（持續對手 2 輪時間），並立即對目標造成「基礎 8 點＋當前護盾值 55%」的碎岩傷害（無上限）。',
         subName: '大地庇護', subCost: 4,
-        subDesc: '為己方全體回復 20 點生命值，賦予 20 點群體「護盾標籤」（持續對手 2 輪時間）並清除所有負面標籤。'
+        subDesc: '為己方全體回復 22 點生命值，賦予 22 點群體「護盾標籤」（持續對手 2 輪時間）並清除所有負面標籤。'
       },
       {
         num: 4, id: 'inferno_dragon', name: '地獄飛龍', avatar: '🐉', hex: '#ef4444',
-        roles: ['輸出'], hp: 64, atk: 6, agi: 8, elx: 4,
-        dims: [94, 86, 68, 64, 46, 48],
+        roles: ['射手', '戰士'], hp: 66, atk: 6, agi: 8, elx: 4,
+        dims: [96, 68, 92, 64, 48, 48],
         mainName: '龍息蓄能', mainCost: 2,
-        mainDesc: '永久提升自身攻擊力 3 至 4 點（無累計上限），並立即造成當前攻擊力 80% 的灼熱傷害。',
+        mainDesc: '永久提升自身攻擊力 4 點（無累計上限），並立即造成當前攻擊力 85% 的高熱射線傷害。',
         subName: '煉獄火海', subCost: 5,
-        subDesc: '對敵方全體造成 10 點真實傷害（無視護盾），並展開「煉獄火海標籤」（持續對手 2 輪時間，敵方承受傷害提高 25%）。'
+        subDesc: '對敵方全體造成 12 點真實傷害（無視護盾與防禦），並展開「煉獄火海標籤」（持續對手 2 輪時間，敵方承受傷害提高 30%）。'
       },
       {
         num: 5, id: 'machine', name: '機械人', avatar: '🤖', hex: '#94a3b8',
-        roles: ['控制'], hp: 66, atk: 8, agi: 8, elx: 3,
-        dims: [68, 56, 76, 64, 96, 56],
+        roles: ['控制', '戰士'], hp: 74, atk: 8, agi: 8, elx: 3,
+        dims: [72, 80, 98, 64, 94, 56],
         mainName: '聖水抽離', mainCost: 3,
-        mainDesc: '扣除敵方 3 至 5 點聖水並造成攻擊力 100% 傷害；每成功扣除 1 點聖水額外造成 1 點真實傷害，並回復自身等量聖水（無單次回復上限）。',
+        mainDesc: '扣除敵方 3 至 5 點聖水並造成攻擊力 100% 傷害；每成功扣除 1 點聖水額外造成 2 點真實傷害，並回復自身等量聖水（無單次回復上限）。',
         subName: '電磁干擾', subCost: 4,
-        subDesc: '對敵方全體造成 6 點傷害並扣除 3 點聖水，展開「電磁干擾標籤」（持續對手 2 輪時間，敵方消耗行動點無法回復聖水）。'
+        subDesc: '對敵方全體造成 7 點傷害並扣除 3 點聖水，展開「電磁干擾標籤」（持續對手 2 輪時間，敵方消耗行動點無法回復聖水）。'
       },
       {
         num: 6, id: 'bowler', name: '巨石投手', avatar: '🪨', hex: '#a855f7',
-        roles: ['特殊輔助'], hp: 76, atk: 7, agi: 7, elx: 4,
-        dims: [70, 80, 84, 56, 74, 76],
+        roles: ['戰士', '控制'], hp: 86, atk: 7, agi: 6, elx: 4,
+        dims: [78, 86, 80, 50, 82, 72],
         mainName: '巨岩反震', mainCost: 3,
-        mainDesc: '賦予自身 14 點「護盾標籤」（持續對手 2 輪時間），並對敵方造成「基礎 6 點＋自身已損失生命值 60%」的反震傷害（無上限）。',
+        mainDesc: '賦予自身 16 點「護盾標籤」（持續對手 2 輪時間），並對敵方造成「基礎 6 點＋自身已損失生命值 65%」的反震重擊（無上限）。',
         subName: '震地巨岩', subCost: 4,
-        subDesc: '對敵方全體造成 14 點群體傷害，並附加「震懾標籤」（持續對手 2 輪時間，造成的傷害降低 35%）。'
+        subDesc: '對敵方全體造成 15 點群體傷害，並附加「震懾標籤」（持續對手 2 輪時間，造成的傷害降低 35%）。'
       },
       {
         num: 7, id: 'fire_spirit', name: '烈焰精靈', avatar: '☄️', hex: '#fb923c',
-        roles: ['輸出'], hp: 32, atk: 3, agi: 14, elx: 3,
-        dims: [82, 78, 46, 95, 34, 80],
+        roles: ['刺客'], hp: 34, atk: 3, agi: 14, elx: 3,
+        dims: [84, 52, 88, 95, 34, 80],
         mainName: '熾熱掠奪', mainCost: 3,
-        mainDesc: '極速火靈突襲！對敵方造成目標當前生命值 18% 傷害（下限 4 點、無上限），並回復實際造成傷害 50% 的生命值。',
+        mainDesc: '極速火靈刺殺！對敵方造成目標當前生命值 20% 傷害（下限 4 點、無上限），並回復實際造成傷害 50% 的生命值。',
         subName: '炎魂狂潮', subCost: 5,
-        subDesc: '為己方全體回復 6 點生命值並賦予「炎魂狂暴標籤」（持續我方 2 輪時間，攻擊力提升 4 點且普攻與二段攻擊附加 30% 吸血）。'
+        subDesc: '為己方全體回復 7 點生命值並賦予「炎魂狂暴標籤」（持續我方 2 輪時間，攻擊力提升 4 點且普攻與二段攻擊附加 30% 吸血）。'
       },
       {
         num: 8, id: 'ice_spirit', name: '寒冰精靈', avatar: '🧊', hex: '#67e8f9',
-        roles: ['控制'], hp: 58, atk: 6, agi: 9, elx: 4,
-        dims: [56, 82, 74, 72, 92, 64],
+        roles: ['控制', '特殊輔助'], hp: 56, atk: 6, agi: 10, elx: 4,
+        dims: [60, 76, 92, 78, 92, 72],
         mainName: '極冰移魂', mainCost: 6,
-        mainDesc: '與目標交換「當前生命值百分比」（無單次變動上限），並賦予自身 10 點「護盾標籤」（持續對手 2 輪時間）。',
+        mainDesc: '與目標交換「當前生命值百分比」（無單次變動上限），並賦予自身 12 點「護盾標籤」（持續對手 2 輪時間）。',
         subName: '冰封結界', subCost: 4,
-        subDesc: '賦予自身 6 點「護盾標籤」並展開「冰封結界標籤」（持續對手 2 輪時間，防禦標籤減傷上限降為 30%，敵方施放技能額外多消耗 1 聖水）。'
+        subDesc: '賦予自身 8 點「護盾標籤」並展開「冰封結界標籤」（持續對手 2 輪時間，防禦標籤減傷上限降為 30%，敵方施放技能額外多消耗 1 聖水）。'
       },
       {
         num: 9, id: 'stone_devil', name: '岩石惡魔', avatar: '👹', hex: '#dc2626',
-        roles: ['輸出'], hp: 52, atk: 9, agi: 9, elx: 3,
-        dims: [88, 84, 76, 72, 58, 60],
+        roles: ['戰士'], hp: 60, atk: 10, agi: 8, elx: 3,
+        dims: [88, 84, 88, 64, 62, 66],
         mainName: '嗜血魔爪', mainCost: 3,
-        mainDesc: '對敵方造成自身攻擊力 125% 傷害，並回復實際造成傷害 80% 的生命值。',
+        mainDesc: '對敵方造成自身攻擊力 130% 撕裂傷害，並回復實際造成傷害 85% 的生命值。',
         subName: '暗岩裂隙', subCost: 5,
-        subDesc: '對敵方全體造成攻擊力 105% 傷害並附加「禁止治療標籤」（持續對手 2 輪時間），同時為己方全體回復總傷害 35% 的生命值。'
+        subDesc: '對敵方全體造成攻擊力 110% 傷害並附加「禁止治療標籤」（持續對手 2 輪時間），同時為己方全體回復總傷害 40% 的生命值。'
       },
       {
         num: 10, id: 'clown_mike', name: '小丑麥克', avatar: '🤡', hex: '#e879f9',
-        roles: ['坦克'], hp: 63, hpRange: [54, 72], atk: 6, atkRange: [5, 8], agi: 10, elx: 5,
-        dims: [66, 68, 86, 80, 76, 72],
+        roles: ['戰士', '特殊輔助'], hp: 66, hpRange: [54, 78], atk: 7, atkRange: [5, 9], agi: 10, elx: 6,
+        dims: [76, 84, 74, 78, 78, 78],
         mainName: '瘋狂謝幕', mainCost: 4,
-        mainDesc: '回復自身已損失生命值的 30%（無上限），永久提升攻擊力 2 至 3 點（無累計上限），並賦予 8 點「護盾標籤」（持續對手 2 輪時間）。',
+        mainDesc: '回復自身已損失生命值的 35%（無上限），永久提升攻擊力 2 至 4 點（無累計上限），並賦予 10 點「護盾標籤」（持續對手 2 輪時間）。',
         subName: '混亂劇場', subCost: 4,
-        subDesc: '交換敵方兩名武將攻擊力（單武將展開「混亂劇場標籤」持續對手 2 輪時間，令敵傷浮動 0.65 至 1.05 倍），同時己方全體隨機獲得永久攻擊 +4 或 16 點「護盾標籤」。'
+        subDesc: '交換敵方兩名武將攻擊力（單武將展開「混亂劇場標籤」持續對手 2 輪時間，令敵傷浮動 0.60 至 1.05 倍），同時己方全體隨機獲得永久攻擊 +5 或 18 點「護盾標籤」。'
       },
       {
         num: 11, id: 'sniper', name: '狙擊手', avatar: '🎯', hex: '#10b981',
-        roles: ['輸出'], hp: 56, atk: 16, agi: 6, elx: 3,
-        dims: [97, 99, 46, 50, 66, 28],
+        roles: ['射手'], hp: 48, atk: 18, agi: 5, elx: 3,
+        dims: [99, 40, 96, 44, 68, 28],
         mainName: '穿甲狙殺', mainCost: 4,
-        mainDesc: '重型蓄力穿甲狙擊！無視護盾標籤與防禦標籤減傷，造成攻擊力 125% 傷害，並有 50% 機率暴擊提升至 180%。',
+        mainDesc: '全遊戲最高單發攻擊射手！無視護盾標籤與防禦標籤減傷，造成攻擊力 125% 傷害，並有 50% 機率暴擊提升至 185%。',
         subName: '火力覆蓋', subCost: 5,
         subDesc: '對敵方全體造成攻擊力 85% 無視護盾傷害，清除目標防禦標籤並附加「禁防禦標籤」（持續對手 2 輪時間）。'
       },
       {
         num: 12, id: 'monster', name: '怪獸', avatar: '🦖', hex: '#84cc16',
-        roles: ['坦克', '輸出'], hp: 82, atk: 7, agi: 7, elx: 3,
-        dims: [90, 86, 86, 56, 34, 74],
+        roles: ['戰士', '坦克'], hp: 94, atk: 8, agi: 7, elx: 3,
+        dims: [94, 86, 82, 56, 36, 78],
         mainName: '狂化獻祭', mainCost: 2,
-        mainDesc: '消耗自身當前生命值 10%（至少 4 點），永久提升攻擊力 3 點（無累計上限），並立即造成攻擊力 95% 的猛擊傷害。',
+        mainDesc: '消耗自身當前生命值 10%（至少 4 點），永久提升攻擊力 4 點（無累計上限），並立即造成攻擊力 100% 的狂暴猛擊。',
         subName: '嗜血狂怒', subCost: 4,
         subDesc: '消耗自身當前生命值 8%，為己方全體賦予「嗜血狂怒標籤」（持續我方 2 輪時間，攻擊力提升 5 點且「二段攻擊」倍率升至 2.0 倍）。'
       },
       {
         num: 13, id: 'knight', name: '騎士', avatar: '🛡️', hex: '#facc15',
-        roles: ['坦克', '控制'], hp: 120, atk: 9, agi: 5, elx: 3,
-        dims: [58, 46, 99, 44, 64, 94],
+        roles: ['坦克', '特殊輔助'], hp: 132, atk: 8, agi: 5, elx: 3,
+        dims: [56, 99, 72, 44, 64, 96],
         mainName: '聖光護佑', mainCost: 'dynamic',
-        mainDesc: '動態消耗無條件進位（當前生命值除以 24，約 2 至 5 點聖水）；回復自身「12＋敵方聖水 × 2」點生命值（無上限），並賦予 16 點「護盾標籤」（持續對手 2 輪時間）。',
+        mainDesc: '動態消耗無條件進位（當前生命值除以 26，約 2 至 5 點聖水）；回復自身「12＋敵方聖水 × 2.5（四捨五入）」點生命值（無上限），並賦予 18 點「護盾標籤」（持續對手 2 輪時間）。',
         subName: '聖盾誓約', subCost: 5,
-        subDesc: '為己方全體賦予 24 點「護盾標籤」與「聖盾減傷 40% 標籤」（皆持續對手 2 輪時間），並清除所有負面標籤。'
+        subDesc: '為己方全體賦予 26 點「護盾標籤」與「聖盾減傷 40% 標籤」（皆持續對手 2 輪時間），並清除所有負面標籤。'
       },
       {
         num: 14, id: 'dream_witch', name: '攝夢女', avatar: '🌙', hex: '#818cf8',
-        roles: ['特殊輔助', '控制'], hp: 46, atk: 5, agi: 12, elx: 3,
-        dims: [64, 62, 72, 88, 95, 84],
+        roles: ['召喚師', '控制'], hp: 48, atk: 5, agi: 12, elx: 3,
+        dims: [74, 74, 86, 88, 96, 80],
         mainName: '夢境幻影', mainCost: 4,
-        mainDesc: '召喚 1 名「夢境影像」（生命值 18 點、攻擊力 4 點，無數量上限），影像陣亡不影響本體；每名存活影像令本體攻擊力提升 3 點（無上限），且承受傷害降低 20%。',
+        mainDesc: '召喚 1 名可獨立行動的「夢境影像」（生命值 20 點、攻擊力 4 點，無數量上限）；每名存活影像令本體攻擊力提升 3 點（無上限），且本體承受傷害降低 20%。',
         subName: '噩夢震懾', subCost: 6,
         subDesc: '震懾敵方指定 1 名英雄，附加「衰弱反噬標籤」（持續對手 2 輪時間），期間該英雄的所有攻擊、防禦與技能行動皆觸發「反噬」。'
       },
       {
         num: 15, id: 'royal_ghost', name: '幽魂', avatar: '👻', hex: '#2dd4bf',
-        roles: ['特殊輔助', '輸出'], hp: 28, atk: 2, agi: 15, elx: 3,
-        dims: [78, 56, 70, 99, 54, 78],
+        roles: ['刺客', '召喚師'], hp: 30, atk: 2, agi: 15, elx: 3,
+        dims: [76, 72, 82, 99, 56, 76],
         mainName: '皇家亡靈', mainCost: 4,
-        mainDesc: '全遊戲最高 15 靈動極速幽影！召喚 2 隻「皇家幽魂守衛」（1 血、無數量上限），我方每輪充能結算時每隻對敵方全體造成 1 點傷害。',
+        mainDesc: '全遊戲最高 15 初始靈動刺客！召喚 2 隻「皇家幽魂守衛」（1 血、無數量上限），我方每輪充能結算時每隻對敵方全體造成 1 點穿透傷害。',
         subName: '虛空幽影', subCost: 5,
         subDesc: '賦予自身「幽靈狀態標籤」（持續對手 2 輪時間），無法被單體選中（無其他可選中隊友改為減免 60% 單體傷害），期間消耗行動點額外多回 1 聖水。'
       },
       {
         num: 16, id: 'druid', name: '德魯伊', avatar: '🌿', hex: '#10b981',
-        roles: ['特殊輔助', '坦克'], hp: 58, atk: 5, agi: 9, elx: 3,
-        dims: [72, 66, 86, 72, 78, 94],
+        roles: ['召喚師', '特殊輔助'], hp: 62, atk: 5, agi: 9, elx: 3,
+        dims: [76, 86, 80, 72, 80, 95],
         mainName: '自然呼喚', mainCost: 4,
         mainDesc: '隨機召喚 1 隻叢林動物（狼犬、獵豹、野豬或巨象，無數量上限），每隻動物皆為正式單位並於我方每輪充能結算自動出擊。',
         subName: '森林之王', subCost: 5,
-        subDesc: '回收場上所有可回收己方召喚物（至少 1 隻），每隻為己方英雄各回復 10 點生命值（無上限）並賦予 6 點「護盾標籤」（持續對手 2 輪時間）。'
+        subDesc: '回收場上所有可回收己方召喚物（至少 1 隻），每隻為己方英雄各回復 11 點生命值（無上限）並賦予 7 點「護盾標籤」（持續對手 2 輪時間）。'
       },
       {
         num: 17, id: 'street_star', name: '街頭新星', avatar: '🎤', hex: '#f472b6',
-        roles: ['輸出', '控制'], hp: 38, atk: 4, agi: 13, elx: 3,
-        dims: [84, 88, 64, 92, 96, 66],
+        roles: ['刺客', '控制'], hp: 38, atk: 4, agi: 13, elx: 3,
+        dims: [84, 66, 92, 92, 97, 66],
         mainName: '天籟之音', mainCost: 3,
-        mainDesc: '發射穿透音浪，對目標造成「基礎 4 點＋目標當前聖水 × 2」點傷害（無上限），同時賦予自身 8 點「護盾標籤」（持續對手 2 輪時間）。',
+        mainDesc: '發射高頻音浪，對目標造成「基礎 4 點＋目標當前聖水 × 2」點傷害（無上限），同時賦予自身 9 點「護盾標籤」（持續對手 2 輪時間）。',
         subName: '回響領域', subCost: 6,
         subDesc: '立即展開「回響領域標籤」（持續對手 1 輪實際回合時間），令領域內所有敵方單位期間的行動全面觸發「反噬」！'
       },
       {
         num: 18, id: 'skeleton_giant', name: '骷髏巨人', avatar: '☠️', hex: '#cbd5e1',
-        roles: ['坦克', '特殊輔助'], hp: 150, atk: 4, agi: 4, elx: 3,
-        dims: [80, 86, 99, 38, 66, 86],
+        roles: ['坦克', '召喚師'], hp: 93, atk: 4, agi: 4, elx: 3,
+        dims: [82, 88, 86, 40, 68, 84],
         mainName: '骨骸重組', mainCost: 3,
-        mainDesc: '超重裝巨像！分裂成 10 隻小骷髏（每隻生命值為當前生命值÷10 向上取整，攻擊力 4 不變），下次角色攻擊由所有小骷髏同時圍攻；再次施放則合體成骷髏巨人，生命值為所有小骷髏生命值總和（無上限）。',
+        mainDesc: '分裂成 10 隻小骷髏（每隻生命值為當前生命值÷10 向上取整，攻擊力 4 不變），下次角色攻擊由所有小骷髏同時圍攻；再次施放則合體成骷髏巨人，生命值為所有小骷髏生命值總和（無上限）。',
         subName: '骸骨增援', subCost: 4,
         subDesc: '釋放 4 隻小骷髏入陣（每隻生命值為當前生命值÷10 向上取整，攻擊力不變、無數量上限），骷髏巨人不會因此失去生命值。',
         passiveName: '亡骸遺志',
@@ -1344,12 +1361,41 @@
       },
       {
         num: 19, id: 'time_traveler', name: '時空旅人', avatar: '⏳', hex: '#22d3ee',
-        roles: ['特殊輔助', '控制'], hp: 52, atk: 6, agi: 11, elx: 3,
-        dims: [68, 64, 74, 98, 88, 96],
+        roles: ['特殊輔助', '刺客'], hp: 50, atk: 6, agi: 11, elx: 3,
+        dims: [66, 74, 82, 98, 86, 98],
         mainName: '時空加速', mainCost: 3,
-        mainDesc: '永久提升自身「靈動」屬性 2 點（無累計上限！），立即重算並縮短我方實際回合與行動點充能時間，且令當前行動條剩餘等待時間立即加速 2 秒。',
+        mainDesc: '永久提升自身「靈動」屬性 2 點（無累計上限！），立即重算並縮短我方實際回合時間（至單將 3.5s／雙將 5.5s 下限），且令當前充能條立即加速推進 2 秒。',
         subName: '時間延展', subCost: 4,
-        subDesc: '延長場上所有「我方使用的標籤」持續時間（含我方護盾標籤、防禦標籤、增益標籤、我方領域標籤及我方施加於敵方的負面標籤，各延長對手 1 輪實際回合時間，無上限），並立即刪除我方承受的所有負面標籤！'
+        subDesc: '延長場上所有「我方使用的標籤」持續時間（含我方護盾／防禦／增益／附身／克隆標籤、我方領域標籤及我方施加於敵方的負面標籤，各延長對手 1 輪實際回合時間，無上限），並立即刪除我方承受的所有負面標籤！'
+      },
+      {
+        num: 20, id: 'relax_bear', name: '鬆弛熊', avatar: '🧸', hex: '#f59e0b',
+        roles: ['坦克', '召喚師', '特殊輔助'], hp: 176, atk: 3, agi: 4, elx: 4,
+        dims: [84, 99, 88, 42, 86, 94],
+        mainName: '四肢分離', mainCost: 3,
+        mainDesc: '全遊戲最高生命巨熊！隨機將其中一四肢分裂成為「肢體傀儡」（扣除自身當前生命值 20% 轉化為傀儡血量，傀儡擁有高達 16 點極高攻擊力且在場時強制「嘲諷」並每輪自動痛擊敵軍）。',
+        subName: '絨毛附身', subCost: 3,
+        subDesc: '開啟後附身在隨機存活隊友身上並「無法被選中」，立即及每輪隨機為該隊友「恢復 22 點生命值」、「施加狂暴標籤（+4 攻＆30% 吸血）」或「建立 24 點護盾標籤」；若附身期間隊友陣亡則鬆弛熊同時陣亡；再次開啟（0 聖水）取消附身。'
+      },
+      {
+        num: 21, id: 'inner_demon', name: '心魔', avatar: '👁️', hex: '#c026d3',
+        roles: ['控制', '刺客'], hp: 64, atk: 4, agi: 11, elx: 3,
+        dims: [68, 86, 94, 86, 98, 62],
+        mainName: '心錨引爆', mainCost: 2,
+        mainDesc: '首次釋放對目標植入「心錨標籤」並造成 100% 精神傷害；再次釋放「引爆心錨」造成 10 點震爆傷害並觸發持續對手 2 輪時間的「心錨反噬標籤」——期間對方只要使用普通攻擊或二段攻擊，立即觸發「反噬」自傷！',
+        subName: '奪舍寄生', subCost: 5,
+        subDesc: '附身在指定敵人身上（持續對手 2 輪實際回合時間）：附身狀態下心魔完全「無敵」但仍在場上顯示實體；若心魔被敵方攻擊選中，直接改為扣除被附身敵人生命值；若被敵方技能選中，該技能直接轉移作用於被附身敵人！'
+      },
+      {
+        num: 22, id: 'witch', name: '女巫', avatar: '🦇', hex: '#a855f7',
+        roles: ['召喚師'], hp: 44, atk: 4, agi: 10, elx: 3,
+        dims: [82, 58, 90, 78, 86, 84],
+        mainName: '血月統御', mainCost: 3,
+        mainDesc: '每輪固定自動生成 1 隻「夜行蝙蝠」（8 血、4 攻）；施放主技能後，該輪生成的蝙蝠將進化為「蝙蝠首領」（生命值大幅提升至 30 點、攻擊力 6 點，並具有強制「嘲諷」；若該輪蝙蝠已陣亡或已進化則使下輪生成蝙蝠直接進化為首領）。',
+        subName: '魔影克隆', subCost: 4,
+        subDesc: '瞬間克隆場上所有己方存活召喚物（包含蝙蝠、蝙蝠首領、叢林動物、肢體傀儡、夢境影像、幽魂守衛與小骷髏，無數量上限！），克隆召喚物存在 1 輪時間。',
+        passiveName: '夜蝠湧現',
+        passiveDesc: '開局及我方每輪靈動充能開始時，女巫固定在場上自動生成 1 隻「夜行蝙蝠」（8 血、4 攻，每輪自動出擊）。'
       }
     ];
 
@@ -1362,9 +1408,9 @@
     ];
 
     const MODE_META = {
-      classic:    { name: '經典模式', rounds: 5, heroesPerSide: 1, baseTurnSec: 20, maxAp: 1, unlockSub: false, noRepeat: false },
-      restricted: { name: '限制模式', rounds: 5, heroesPerSide: 1, baseTurnSec: 20, maxAp: 1, unlockSub: false, noRepeat: true  },
-      dual:       { name: '雙武將模式', rounds: 3, heroesPerSide: 2, baseTurnSec: 30, maxAp: 2, unlockSub: true,  noRepeat: false }
+      classic:    { name: '經典模式', rounds: 5, heroesPerSide: 1, baseTurnSec: 20, minTurnSec: 3.5, maxAp: 1, unlockSub: false, noRepeat: false },
+      restricted: { name: '限制模式', rounds: 5, heroesPerSide: 1, baseTurnSec: 20, minTurnSec: 3.5, maxAp: 1, unlockSub: false, noRepeat: true  },
+      dual:       { name: '雙武將模式', rounds: 3, heroesPerSide: 2, baseTurnSec: 30, minTurnSec: 5.5, maxAp: 2, unlockSub: true,  noRepeat: false }
     };
 
     /* =========================================================================
@@ -1392,26 +1438,32 @@
     let selectedEnemyIdx = 0;
 
     let activeHeroTab = 'detail';
-    let inspectedHeroId = 'time_traveler';
-    let compareHeroA = 'time_traveler';
-    let compareHeroB = 'skeleton_giant';
+    let inspectedHeroId = 'relax_bear';
+    let compareHeroA = 'relax_bear';
+    let compareHeroB = 'inner_demon';
     let encTableFilter = '全部';
 
     let peer = null;
     let peerConn = null;
     let currentRoomCode = null;
     let pendingNetVfx = [];
+    let lastSyncedSelectRound = 0;
+    let lastGuestRecvTime = 0;
+    let onlineWatchdogTimer = null;
 
     /* =========================================================================
-       3. 工具函式、靈動時間計算與 Web Audio 合成音效
+       3. 工具函式、靈動時間計算（單武將最低 3.5s／雙武將最低 5.5s）與 Web Audio 音效
        ========================================================================= */
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
     const getHero = (id) => HEROES.find(h => h.id === id) || HEROES[0];
 
+    function getMinCycleSeconds(baseSec) {
+      return baseSec >= 30 ? 5.5 : 3.5;
+    }
+
     function calcCycleSeconds(baseSec, totalAgi) {
-      const raw = baseSec - totalAgi;
-      if (raw >= 1.0) return +raw.toFixed(2);
-      return +Math.max(0.35, 1.0 / (1 + (1.0 - raw) * 0.6)).toFixed(2);
+      const minSec = getMinCycleSeconds(baseSec);
+      return +Math.max(minSec, baseSec - totalAgi).toFixed(2);
     }
 
     function getTeamTotalAgility(teamNum) {
@@ -1446,7 +1498,7 @@
     function getMainSkillCost(unit, teamNum) {
       if (unit.isSummon) return 99;
       const h = getHero(unit.heroId);
-      let base = h.mainCost === 'dynamic' ? Math.max(2, Math.min(5, Math.ceil(unit.hp / 24))) : h.mainCost;
+      let base = h.mainCost === 'dynamic' ? Math.max(2, Math.min(5, Math.ceil(unit.hp / 26))) : h.mainCost;
       const oppTeam = teamNum === 1 ? 2 : 1;
       if (getFieldActive(oppTeam, 'ice_barrier')) base += 1;
       return base;
@@ -1454,6 +1506,7 @@
 
     function getSubSkillCost(unit, teamNum) {
       if (unit.isSummon) return 99;
+      if (unit.heroId === 'relax_bear' && unit.possessingAllyUid) return 0;
       const h = getHero(unit.heroId);
       let base = h.subCost;
       const oppTeam = teamNum === 1 ? 2 : 1;
@@ -1534,9 +1587,9 @@
     }
 
     /* =========================================================================
-       4. GitHub Pages 專用 6 位數字房號實時聯機（PeerJS WebRTC 多重節點容錯）
+       4. GitHub Pages 專用 6 位數字房號實時聯機（PeerJS WebRTC 多重節點容錯與場次同步保護）
        ========================================================================= */
-    const PEER_PREFIX = 'elixir-arena-v80-';
+    const PEER_PREFIX = 'elixir-arena-v91-';
     const PEER_CONFIG = {
       config: {
         iceServers: [
@@ -1649,6 +1702,7 @@
     function setupPeerConn(conn) {
       conn.on('open', () => {
         showToast('✅ 實時聯機連線成功！', '#34d399');
+        lastGuestRecvTime = performance.now();
         if (myRole === 2) conn.send({ kind: 'HELLO', name: getMyPlayerName() });
       });
       conn.on('data', (msg) => {
@@ -1656,10 +1710,10 @@
         if (myRole === 1) {
           if (msg.kind === 'HELLO') {
             initMatchState('online', selectedRoomMode, getMyPlayerName(), msg.name || '挑戰者');
-            pushStateToGuest();
             enterSelectView();
+            pushStateToGuest(true);
           } else if (msg.kind === 'PICK_HEROES') {
-            if (!state) return;
+            if (!state || state.phase !== 'select') return;
             state.players[2].pickedHeroIds = msg.heroIds;
             state.players[2].ready = true;
             checkBothHeroesReady();
@@ -1667,13 +1721,26 @@
             executeImmediateAction(2, msg.actorIdx, msg.targetIdx, msg.action);
           } else if (msg.kind === 'BUY_ITEM') {
             executeBuyItem(2, msg.heroIdx, msg.itemId);
+          } else if (msg.kind === 'NEXT_ROUND') {
+            if (!state) return;
+            if (state.phase === 'round_end' && (msg.fromRound === undefined || state.round === msg.fromRound)) {
+              proceedNextRound(msg.fromRound);
+            } else {
+              pushStateToGuest(true);
+            }
+          } else if (msg.kind === 'REQUEST_SYNC') {
+            if (state) pushStateToGuest(true);
           }
         } else {
           if (msg.kind === 'STATE_SYNC') {
+            lastGuestRecvTime = performance.now();
             const prevPhase = state?.phase;
+            const prevRound = state?.round;
             state = msg.state;
             if (msg.vfx && msg.vfx.length) msg.vfx.forEach(spawnVfx);
-            if (msg.hudUpdate !== false || prevPhase !== state?.phase) {
+            const roundModalOpen = !document.getElementById('roundModal').classList.contains('hidden');
+            const modalMismatch = roundModalOpen && state?.phase !== 'round_end' && state?.phase !== 'match_end';
+            if (msg.hudUpdate !== false || prevPhase !== state?.phase || prevRound !== state?.round || modalMismatch) {
               syncGuestView();
             } else {
               updateLiveTimersDOM();
@@ -1686,14 +1753,18 @@
 
     function pushStateToGuest(hudUpdate = true) {
       if (gameMode === 'online' && myRole === 1 && peerConn && peerConn.open) {
-        peerConn.send({ kind: 'STATE_SYNC', state, hudUpdate, vfx: pendingNetVfx });
-        pendingNetVfx = [];
-        lastNetSyncTime = performance.now();
+        try {
+          peerConn.send({ kind: 'STATE_SYNC', state, hudUpdate, vfx: pendingNetVfx });
+          pendingNetVfx = [];
+          lastNetSyncTime = performance.now();
+        } catch (e) {}
       }
     }
 
     function sendIntentToHost(payload) {
-      if (peerConn && peerConn.open) peerConn.send(payload);
+      if (peerConn && peerConn.open) {
+        try { peerConn.send(payload); } catch (e) {}
+      }
     }
 
     function copyTextSafe(text, successMsg) {
@@ -1732,10 +1803,11 @@
     }
 
     /* =========================================================================
-       5. 賽程與選角流程（即時顯示英雄靈動屬性與實際回合／行動點時間）
+       5. 賽程與選角流程（七大定位篩選、即時顯示靈動週期與 3.5s／5.5s 下限）
        ========================================================================= */
     function initMatchState(mode, roomMode, p1Name, p2Name) {
       gameMode = mode;
+      lastSyncedSelectRound = 0;
       state = {
         phase: 'select',
         roomMode,
@@ -1760,6 +1832,7 @@
     function returnToLobby() {
       cancelOnlineRoom();
       state = null;
+      lastSyncedSelectRound = 0;
       closeModal('roundModal');
       closeModal('shopModal');
       closeModal('historyModal');
@@ -1768,10 +1841,15 @@
 
     function enterSelectView() {
       state.phase = 'select';
+      state.battle = null;
       state.players[1].pickedHeroIds = []; state.players[1].ready = false;
       state.players[2].pickedHeroIds = []; state.players[2].ready = false;
       local2pPickStep = 1;
       tempSelectedIds = [];
+      lastSyncedSelectRound = state.round;
+      closeModal('roundModal');
+      closeModal('shopModal');
+      closeModal('historyModal');
       showView('viewSelect');
       renderSelectView();
     }
@@ -1779,6 +1857,13 @@
     function syncGuestView() {
       if (!state) return;
       if (state.phase === 'select') {
+        closeModal('roundModal');
+        closeModal('shopModal');
+        closeModal('historyModal');
+        if (lastSyncedSelectRound !== state.round) {
+          lastSyncedSelectRound = state.round;
+          tempSelectedIds = [];
+        }
         showView('viewSelect');
         renderSelectView();
       } else if (state.phase === 'battle') {
@@ -1787,6 +1872,7 @@
         ensureValidSelections();
         renderBattleHUD();
       } else if (state.phase === 'round_end' || state.phase === 'match_end') {
+        closeModal('shopModal');
         showRoundSettlementModal();
       }
     }
@@ -1823,10 +1909,10 @@
         `第 ${state.round} / ${meta.rounds} 場 · ${state.players[pNum].name} 請選擇 ${meta.heroesPerSide} 位出戰英雄`;
       document.getElementById('selectSubTitle').textContent =
         meta.heroesPerSide === 2
-          ? '雙武將對決（基礎 30 秒雙行動點 · 實際週期 ＝ 30 − 雙英雄靈動之和）：請選 2 位不同英雄，全面解鎖主技能與副技能！'
+          ? '雙武將對決（基礎 30 秒雙行動點 · 實際週期 ＝ max(5.5s, 30 − 雙英雄靈動之和)）：請選 2 位不同英雄，全面解鎖主技能與副技能！'
           : (meta.noRepeat
-              ? '限制模式（基礎 20 秒單行動點 · 實際週期 ＝ 20 − 靈動數值）：已出戰過的己方英雄將鎖定不可重複選擇。'
-              : '經典模式（基礎 20 秒單行動點 · 實際週期 ＝ 20 − 靈動數值）：盲選鎖定後雙方同時進入實時戰場。');
+              ? '限制模式（基礎 20 秒單行動點 · 實際週期 ＝ max(3.5s, 20 − 靈動數值)）：已出戰過的己方英雄將鎖定不可重複選擇。'
+              : '經典模式（基礎 20 秒單行動點 · 實際週期 ＝ max(3.5s, 20 − 靈動數值)）：盲選鎖定後雙方同時進入實時戰場。');
       document.getElementById('selectScoreSummary').textContent =
         `${state.players[1].name} ${state.players[1].totalScore} 分 對決 ${state.players[2].name} ${state.players[2].totalScore} 分`;
 
@@ -1887,16 +1973,17 @@
       if (pickedHeroes.length === meta.heroesPerSide) {
         const sumAgi = pickedHeroes.reduce((s, h) => s + h.agi, 0);
         const actualSec = calcCycleSeconds(meta.baseTurnSec, sumAgi);
-        cyclePreviewHtml = ` ｜ <span style="color:var(--cyan);font-family:var(--font-mono);font-weight:900;">⚡ 總靈動 ${sumAgi} → 實際回合／行動點時間：${meta.baseTurnSec} − ${sumAgi} ＝ ${actualSec} 秒（每輪 ${meta.maxAp} 行動點）</span>`;
+        const hitFloor = (meta.baseTurnSec - sumAgi) < meta.minTurnSec;
+        cyclePreviewHtml = ` ｜ <span style="color:var(--cyan);font-family:var(--font-mono);font-weight:900;">⚡ 總靈動 ${sumAgi} → 實際回合／行動點時間：max(${meta.minTurnSec}, ${meta.baseTurnSec} − ${sumAgi}) ＝ ${actualSec} 秒${hitFloor ? '（已達極限下限）' : ''}（每輪 ${meta.maxAp} 行動點）</span>`;
       } else if (pickedHeroes.length > 0) {
         const sumAgi = pickedHeroes.reduce((s, h) => s + h.agi, 0);
-        cyclePreviewHtml = ` ｜ <span style="color:#94a3b8;">目前靈動 ${sumAgi}（請再選 1 位英雄計算雙武將週期）</span>`;
+        cyclePreviewHtml = ` ｜ <span style="color:#94a3b8;">目前靈動 ${sumAgi}（請再選 1 位英雄計算雙武將週期，最低 ${meta.minTurnSec} 秒）</span>`;
       }
 
       document.getElementById('selectedHeroBrief').innerHTML =
         tempSelectedIds.length
           ? `已選擇 (${tempSelectedIds.length}/${meta.heroesPerSide})：${pickedNames}${cyclePreviewHtml}`
-          : `請從上方點選 ${meta.heroesPerSide} 位英雄（基礎時間 ${meta.baseTurnSec} 秒 − 靈動數值 ＝ 實際回合與行動點時間）...`;
+          : `請從上方點選 ${meta.heroesPerSide} 位英雄（基礎 ${meta.baseTurnSec} 秒 − 靈動 ＝ 實際回合時間，最低 ${meta.minTurnSec} 秒）...`;
 
       const btn = document.getElementById('btnConfirmHero');
       btn.disabled = alreadyLocked || tempSelectedIds.length !== meta.heroesPerSide;
@@ -1964,7 +2051,7 @@
     }
 
     /* =========================================================================
-       6. 實時靈動雙行動條戰鬥核心引擎（全 19 英雄、對手 2 輪時間標籤、時空旅人、骷髏巨人、全無上限）
+       6. 實時靈動雙行動條戰鬥核心引擎（全 22 英雄、統一嘲諷、鬆弛熊／心魔／女巫、3.5s/5.5s 下限）
        ========================================================================= */
     let uidCounter = 1;
 
@@ -1978,14 +2065,25 @@
         monsterRageMs: 0,
         oathShieldMs: 0,
         burnMs: 0,
-        burnDmg: 4,
+        burnDmg: 5,
         dazeMs: 0,
         noDoubleMs: 0,
         noHealMs: 0,
         noDefendMs: 0,
         backlashMs: 0,
         backlashSourceTeam: 0,
-        backlashSourceUid: null
+        backlashSourceUid: null,
+        mindAnchorOwnerUid: null,
+        anchorBacklashMs: 0,
+        anchorBacklashSourceUid: null,
+        possessingAllyUid: null,
+        possessingEnemyUid: null,
+        possessEnemyMs: 0,
+        pendingLeaderBats: 0,
+        isTempClone: false,
+        cloneRemainMs: 0,
+        limbKey: null,
+        spawnCycle: 0
       };
     }
 
@@ -1994,9 +2092,9 @@
       let hp = h.hp;
       let atk = h.atk;
       if (h.id === 'clown_mike') {
-        const r = randInt(0, 18);
+        const r = randInt(0, 24);
         hp = 54 + r;
-        atk = 8 - Math.floor(r / 6);
+        atk = 9 - Math.floor(r / 6);
       }
       return {
         uid: 'u_' + (uidCounter++),
@@ -2022,24 +2120,48 @@
       };
     }
 
-    function createSummonUnit(type) {
+    function createSummonUnit(type, extra = {}) {
       const base = {
         uid: 's_' + (uidCounter++),
         isSummon: true,
         summonType: type,
-        ownerUid: null,
+        ownerUid: extra.ownerUid || null,
         isSplit: false,
         absorbed: false,
         agi: 0, baseAgi: 0, bonusAgiAccum: 0,
         bonusAtkAccum: 0, prevRoundDidAttack: false,
         shieldElxBonusTriggered: false, tempAtkBonus: 0,
-        ...createBaseTagFields()
+        ...createBaseTagFields(),
+        limbKey: extra.limbKey || null,
+        spawnCycle: extra.spawnCycle || 0,
+        isTempClone: !!extra.isTempClone,
+        cloneRemainMs: extra.cloneRemainMs || 0
       };
       if (type === 'dream_clone') {
-        return { ...base, heroId: 'dream_witch', name: '夢境影像', avatar: '🪞', hex: '#a5b4fc', canAct: true, hp: 18, maxHp: 18, atk: 4, baseHp: 18, baseAtk: 4 };
+        return { ...base, heroId: 'dream_witch', name: '夢境影像', avatar: '🪞', hex: '#a5b4fc', canAct: true, hp: 20, maxHp: 20, atk: 4, baseHp: 20, baseAtk: 4 };
       }
       if (type === 'ghost_guard') {
         return { ...base, heroId: 'royal_ghost', name: '皇家幽魂守衛', avatar: '🕯️', hex: '#5eead4', canAct: false, hp: 1, maxHp: 1, atk: 1, baseHp: 1, baseAtk: 1 };
+      }
+      if (type === 'limb_puppet') {
+        const pHp = Math.max(1, Math.round(extra.hp || 28));
+        const pAtk = extra.atk || 16;
+        return {
+          ...base,
+          heroId: 'relax_bear',
+          name: extra.name || '肢體傀儡',
+          avatar: extra.avatar || '🦾',
+          hex: '#f59e0b',
+          canAct: false,
+          hp: pHp, maxHp: pHp, atk: pAtk,
+          baseHp: pHp, baseAtk: pAtk
+        };
+      }
+      if (type === 'bat') {
+        return { ...base, heroId: 'witch', name: '夜行蝙蝠', avatar: '🦇', hex: '#a855f7', canAct: false, hp: 8, maxHp: 8, atk: 4, baseHp: 8, baseAtk: 4 };
+      }
+      if (type === 'bat_leader') {
+        return { ...base, heroId: 'witch', name: '蝙蝠首領', avatar: '🦇', hex: '#c084fc', canAct: false, hp: 30, maxHp: 30, atk: 6, baseHp: 30, baseAtk: 6 };
       }
       const animal = JUNGLE_ANIMALS.find(a => a.type === type) || JUNGLE_ANIMALS[0];
       return {
@@ -2077,10 +2199,10 @@
       };
     }
 
-    function getOwnedMiniSkeletons(teamNum, ownerUid) {
+    function getOwnedMiniSkeletons(teamNum, ownerUid, includeTemp = false) {
       if (!state?.battle) return [];
       return state.battle.teams[teamNum].units.filter(
-        x => x.isSummon && x.summonType === 'mini_skeleton' && x.ownerUid === ownerUid && x.hp > 0 && !x.absorbed
+        x => x.isSummon && x.summonType === 'mini_skeleton' && x.ownerUid === ownerUid && x.hp > 0 && !x.absorbed && (includeTemp || !x.isTempClone)
       );
     }
 
@@ -2089,7 +2211,7 @@
       const team = state.battle.teams[teamNum];
       team.units.forEach(u => {
         if (!u.isSummon && u.isSplit) {
-          const skels = getOwnedMiniSkeletons(teamNum, u.uid);
+          const skels = getOwnedMiniSkeletons(teamNum, u.uid, false);
           const sumHp = skels.reduce((s, x) => s + x.hp, 0);
           if (sumHp > 0) {
             u.hp = sumHp;
@@ -2101,7 +2223,7 @@
 
     function isRecyclableSummon(teamNum, su) {
       if (!su || !su.isSummon || su.hp <= 0 || su.absorbed) return false;
-      if (su.summonType === 'mini_skeleton') {
+      if (su.summonType === 'mini_skeleton' && !su.isTempClone) {
         const owner = state.battle.teams[teamNum].units.find(x => x.uid === su.ownerUid && !x.isSummon);
         if (owner && owner.isSplit) return false;
       }
@@ -2116,7 +2238,7 @@
       if (count === 0) return;
       const mult = Math.pow(2, count - 1);
       const newAtk = Math.min(999999, Math.round(3 * mult));
-      const newMaxHp = Math.min(999999, Math.round(22 * Math.pow(1.5, count - 1)));
+      const newMaxHp = Math.min(999999, Math.round(24 * Math.pow(1.5, count - 1)));
       boars.forEach(b => {
         const diff = newMaxHp - b.maxHp;
         b.atk = newAtk;
@@ -2124,6 +2246,90 @@
         if (diff > 0) b.hp += diff;
         else b.hp = Math.min(b.hp, b.maxHp);
       });
+    }
+
+    function isTauntUnit(u) {
+      return !!(u && u.isSummon && (u.summonType === 'elephant' || u.summonType === 'limb_puppet' || u.summonType === 'bat_leader') && u.hp > 0 && !u.absorbed);
+    }
+
+    function hasAliveTauntUnit(teamNum) {
+      if (!state?.battle) return false;
+      return state.battle.teams[teamNum].units.some(isTauntUnit);
+    }
+
+    function getActiveTauntNames(teamNum) {
+      if (!state?.battle) return '嘲諷單位';
+      const names = [...new Set(state.battle.teams[teamNum].units.filter(isTauntUnit).map(u => u.name))];
+      return names.join('／') || '嘲諷單位';
+    }
+
+    function getActivePossessedAlly(unit, teamNum) {
+      if (!unit || !unit.possessingAllyUid || unit.hp <= 0) return null;
+      const team = state?.battle?.teams[teamNum];
+      if (!team) return null;
+      const idx = team.units.findIndex(x => x.uid === unit.possessingAllyUid && x.hp > 0 && !x.absorbed);
+      if (idx === -1) return null;
+      return { team: teamNum, idx, unit: team.units[idx] };
+    }
+
+    function getActivePossessedEnemy(unit, unitTeamNum) {
+      if (!unit || !unit.possessingEnemyUid || (unit.possessEnemyMs || 0) <= 0 || unit.hp <= 0) return null;
+      const oppNum = unitTeamNum === 1 ? 2 : 1;
+      const oppTeam = state?.battle?.teams[oppNum];
+      if (!oppTeam) return null;
+      let idx = oppTeam.units.findIndex(x => x.uid === unit.possessingEnemyUid && x.hp > 0 && !x.absorbed);
+      if (idx === -1) return null;
+      if (oppTeam.units[idx].isSplit) {
+        const skIdx = oppTeam.units.findIndex(x => x.isSummon && x.summonType === 'mini_skeleton' && x.ownerUid === oppTeam.units[idx].uid && x.hp > 0 && !x.absorbed);
+        if (skIdx === -1) return null;
+        idx = skIdx;
+      }
+      return { team: oppNum, idx, unit: oppTeam.units[idx] };
+    }
+
+    function spawnWitchCycleBats(teamNum) {
+      if (!state?.battle) return;
+      const team = state.battle.teams[teamNum];
+      const witches = team.units.filter(u => !u.isSummon && u.heroId === 'witch' && u.hp > 0 && !u.absorbed);
+      witches.forEach(w => {
+        const wIdx = team.units.indexOf(w);
+        if ((w.pendingLeaderBats || 0) > 0) {
+          w.pendingLeaderBats -= 1;
+          team.units.push(createSummonUnit('bat_leader', { ownerUid: w.uid, spawnCycle: team.cycleNum }));
+          pushTurnEvent(`🦇👑 ${state.players[teamNum].name} 的 ${w.name}【夜蝠湧現＋血月統御】第 ${team.cycleNum} 輪生成的蝙蝠直接進化為「蝙蝠首領」（30 血、6 攻、強制嘲諷）！`);
+          if (wIdx !== -1) queueVfx({ type: 'float', team: teamNum, idx: wIdx, text: '🦇👑 首領降臨!', color: '#c084fc' });
+        } else {
+          team.units.push(createSummonUnit('bat', { ownerUid: w.uid, spawnCycle: team.cycleNum }));
+          pushTurnEvent(`🦇 ${state.players[teamNum].name} 的 ${w.name}【夜蝠湧現】第 ${team.cycleNum} 輪固定生成 1 隻「夜行蝙蝠」（8 血、4 攻）！`);
+          if (wIdx !== -1) queueVfx({ type: 'float', team: teamNum, idx: wIdx, text: '🦇 生成夜蝠', color: '#a855f7' });
+        }
+      });
+    }
+
+    function applyRelaxBearBlessing(teamNum, bearUnit) {
+      const host = getActivePossessedAlly(bearUnit, teamNum);
+      if (!host) {
+        if (bearUnit) bearUnit.possessingAllyUid = null;
+        return;
+      }
+      const roll = randInt(0, 2);
+      if (roll === 0) {
+        const real = healUnit(teamNum, host.idx, 22);
+        pushTurnEvent(`🧸❤️ ${bearUnit.name}《絨毛附身》守護 ${host.unit.name}，隨機觸發「恢復生命」回復 ${real} 點生命值！`);
+      } else if (roll === 1) {
+        const durMs = 2 * getTeamCycleMs(teamNum);
+        host.unit.rageMs = Math.max(host.unit.rageMs, durMs);
+        if (host.unit.isSplit) {
+          getOwnedMiniSkeletons(teamNum, host.unit.uid, true).forEach(sk => {
+            sk.rageMs = Math.max(sk.rageMs, durMs);
+          });
+        }
+        queueVfx({ type: 'float', team: teamNum, idx: host.idx, text: '🧸🔥 絨毛狂暴!', color: '#fb923c' });
+        pushTurnEvent(`🧸🔥 ${bearUnit.name}《絨毛附身》守護 ${host.unit.name}，隨機觸發「狂暴效果」（攻擊 +4 且普攻／二段 30% 吸血）！`);
+      } else {
+        grantShieldTag(teamNum, host.idx, 24);
+        pushTurnEvent(`🧸🛡️ ${bearUnit.name}《絨毛附身》守護 ${host.unit.name}，隨機觸發「建立護盾」賦予 24 點護盾標籤！`);
+      }
     }
 
     function createTeam(heroIds, roomMode) {
@@ -2181,6 +2387,12 @@
         roundScores: null
       };
 
+      spawnWitchCycleBats(1);
+      spawnWitchCycleBats(2);
+      if (state.battle.currentTurnEvents.length > 0) {
+        flushBattleLogEntry('🦇 開局被動《夜蝠湧現》召喚進場');
+      }
+
       local2pTurn = 1;
       selectedAllyIdx = 0;
       selectedEnemyIdx = 0;
@@ -2212,18 +2424,17 @@
       renderBattleHUD();
     }
 
-    function hasAliveElephant(teamNum) {
-      return state.battle.teams[teamNum].units.some(u => u.isSummon && u.summonType === 'elephant' && u.hp > 0 && !u.absorbed);
-    }
-
     function hasOtherTargetableUnit(teamNum, excludeIdx) {
-      return state.battle.teams[teamNum].units.some((u, i) => i !== excludeIdx && u.hp > 0 && !u.isSplit && !u.absorbed && u.ghostMs <= 0);
+      return state.battle.teams[teamNum].units.some((u, i) =>
+        i !== excludeIdx && u.hp > 0 && !u.isSplit && !u.absorbed && u.ghostMs <= 0 && !getActivePossessedAlly(u, teamNum)
+      );
     }
 
     function isUnitTargetableBySingle(teamNum, idx) {
       const u = state.battle.teams[teamNum].units[idx];
       if (!u || u.hp <= 0 || u.isSplit || u.absorbed) return false;
-      if (hasAliveElephant(teamNum)) return u.isSummon && u.summonType === 'elephant';
+      if (getActivePossessedAlly(u, teamNum)) return false;
+      if (hasAliveTauntUnit(teamNum)) return isTauntUnit(u);
       if (u.ghostMs > 0 && hasOtherTargetableUnit(teamNum, idx)) return false;
       return true;
     }
@@ -2240,7 +2451,7 @@
       }
       if (!enemies[selectedEnemyIdx] || !isUnitTargetableBySingle(oppT, selectedEnemyIdx)) {
         const validIdx = enemies.findIndex((_, i) => isUnitTargetableBySingle(oppT, i));
-        selectedEnemyIdx = validIdx !== -1 ? validIdx : Math.max(0, enemies.findIndex(u => u.hp > 0 && !u.isSplit));
+        selectedEnemyIdx = validIdx !== -1 ? validIdx : Math.max(0, enemies.findIndex(u => u.hp > 0 && !u.isSplit && !u.absorbed));
       }
     }
 
@@ -2276,8 +2487,13 @@
           }
         }
         if (!isUnitTargetableBySingle(teamNum, idx)) {
-          if (hasAliveElephant(teamNum)) showToast('🐘 敵方「巨象」正在咆哮嘲諷，必須優先擊殺巨象！', '#fbbf24');
-          else showToast('👻 該英雄正處於幽靈標籤保護下，無法被單體選中！', '#c084fc');
+          if (getActivePossessedAlly(u, teamNum)) {
+            showToast('🧸 鬆弛熊正處於《絨毛附身》狀態，無法被選中！', '#f59e0b');
+          } else if (hasAliveTauntUnit(teamNum)) {
+            showToast(`🛡️ 敵方「${getActiveTauntNames(teamNum)}」正在強制嘲諷，必須優先選中嘲諷單位！`, '#fbbf24');
+          } else {
+            showToast('👻 該英雄正處於幽靈標籤保護下，無法被單體選中！', '#c084fc');
+          }
           return;
         }
         selectedEnemyIdx = idx;
@@ -2325,7 +2541,8 @@
           const sh = (u.shield > 0 && u.shieldMs > 0) ? `+盾${u.shield}` : '';
           const df = u.defendMs > 0 ? '+防禦' : '';
           const ag = !u.isSummon ? `/靈${u.agi}` : '';
-          parts.push(`${u.avatar}${u.name}(${u.hp}/${u.maxHp}${sh}${df}${ag})`);
+          const pos = getActivePossessedAlly(u, tNum) ? '[附身隊友]' : (getActivePossessedEnemy(u, tNum) ? '[奪舍無敵]' : '');
+          parts.push(`${u.avatar}${u.name}(${u.hp}/${u.maxHp}${sh}${df}${ag})${pos}`);
         }
       });
       if (skelCount > 0 && !units.some(u => !u.isSummon && u.isSplit)) {
@@ -2379,7 +2596,7 @@
       const durMs = customDurMs !== undefined ? customDurMs : (2 * getTeamCycleMs(oppNum));
 
       if (u.isSplit) {
-        const skels = getOwnedMiniSkeletons(teamNum, u.uid);
+        const skels = getOwnedMiniSkeletons(teamNum, u.uid, false);
         if (skels.length > 0) {
           const baseSh = Math.floor(shVal / skels.length);
           let rem = shVal - baseSh * skels.length;
@@ -2441,6 +2658,15 @@
         target.backlashSourceUid = null;
         count++;
       }
+      if (target.mindAnchorOwnerUid) {
+        target.mindAnchorOwnerUid = null;
+        count++;
+      }
+      if (target.anchorBacklashMs > 0) {
+        target.anchorBacklashMs = 0;
+        target.anchorBacklashSourceUid = null;
+        count++;
+      }
       return count;
     }
 
@@ -2481,6 +2707,10 @@
 
       if (action === 'skill1') {
         if (unit.isSummon) { showToast('召喚物沒有主技能！', '#fbbf24'); return; }
+        if (unit.heroId === 'relax_bear' && unit.hp < 5) {
+          showToast('🧸 鬆弛熊當前生命值過低（需至少 5 點生命），無法繼續分裂四肢傀儡！', '#f59e0b');
+          return;
+        }
         if (team.elx < getMainSkillCost(unit, myT)) {
           showToast('💧 隊伍聖水不足，無法施放主技能！', '#c084fc');
           return;
@@ -2492,6 +2722,14 @@
         if (!meta.unlockSub) { showToast('🔒 副技能僅於「雙武將模式」解鎖！', '#fbbf24'); return; }
         if (unit.heroId === 'druid' && !team.units.some(x => isRecyclableSummon(myT, x))) {
           showToast('🌿 場上至少需有 1 隻可回收己方召喚物方可施放《森林之王》！', '#34d399');
+          return;
+        }
+        if (unit.heroId === 'relax_bear' && !getActivePossessedAlly(unit, myT) && !team.units.some(x => !x.isSummon && x.uid !== unit.uid && x.hp > 0 && !x.absorbed)) {
+          showToast('🧸 場上需有存活的隊友英雄方可開啟《絨毛附身》！', '#f59e0b');
+          return;
+        }
+        if (unit.heroId === 'witch' && !team.units.some(x => x.isSummon && x.hp > 0 && !x.absorbed)) {
+          showToast('🦇 場上至少需有 1 隻存活己方召喚物方可施放《魔影克隆》！', '#a855f7');
           return;
         }
         if (team.elx < getSubSkillCost(unit, myT)) {
@@ -2524,10 +2762,16 @@
       if (action === 'attack' && team.usedDoubleUidsThisCycle.includes(u.uid)) return false;
       if (action === 'double' && !getDoubleAttackStatus(tNum, actorIdx).allowed) return false;
       if (action === 'defend' && u.noDefendMs > 0) return false;
-      if (action === 'skill1' && (u.isSummon || team.elx < getMainSkillCost(u, tNum))) return false;
+      if (action === 'skill1') {
+        if (u.isSummon || team.elx < getMainSkillCost(u, tNum)) return false;
+        if (u.heroId === 'relax_bear' && u.hp < 5) return false;
+      }
       if (action === 'skill2') {
+        if (!getActivePossessedAlly(u, tNum)) u.possessingAllyUid = null;
         if (u.isSummon || !meta.unlockSub || team.elx < getSubSkillCost(u, tNum)) return false;
         if (u.heroId === 'druid' && !team.units.some(x => isRecyclableSummon(tNum, x))) return false;
+        if (u.heroId === 'relax_bear' && !u.possessingAllyUid && !team.units.some(x => !x.isSummon && x.uid !== u.uid && x.hp > 0 && !x.absorbed)) return false;
+        if (u.heroId === 'witch' && !team.units.some(x => x.isSummon && x.hp > 0 && !x.absorbed)) return false;
       }
 
       let tIdx = targetIdx;
@@ -2542,7 +2786,7 @@
       team.stats.actionsTaken++;
       team.lastActionsThisCycle.push({ actorName: u.name, avatar: u.avatar, action });
 
-      const backlashCaster = findBacklashCaster(tNum, u);
+      const backlashCaster = findBacklashCaster(tNum, u, action);
 
       if (backlashCaster) {
         playSfx('backlash');
@@ -2561,7 +2805,7 @@
           }
           const mult = isDbl ? (u.monsterRageMs > 0 ? 2.0 : 1.4) : 1.0;
           if (u.isSplit) {
-            const skels = getOwnedMiniSkeletons(tNum, u.uid);
+            const skels = getOwnedMiniSkeletons(tNum, u.uid, true);
             let selfTotal = 0;
             skels.forEach(sk => {
               const si = team.units.indexOf(sk);
@@ -2578,7 +2822,7 @@
           }
         } else if (action === 'defend') {
           const healAmt = u.isSplit
-            ? Math.max(u.atk, getOwnedMiniSkeletons(tNum, u.uid).length * u.atk)
+            ? Math.max(u.atk, getOwnedMiniSkeletons(tNum, u.uid, false).length * u.atk)
             : getEffectiveAtk(u, tNum);
           const real = healUnit(backlashCaster.team, backlashCaster.idx, healAmt);
           pushTurnEvent(`🔄 【反噬】${u.name} 的防禦標籤發生逆轉，為 ${backlashCaster.unit.name} 回復 ${real} 點生命值！`);
@@ -2676,12 +2920,12 @@
         });
       }
 
-      // 2. 叢林動物與孤兒小骷髏自動突襲
-      const jungleTypes = ['wolf', 'cheetah', 'boar', 'elephant'];
+      // 2. 叢林動物、肢體傀儡、夜行蝙蝠／蝙蝠首領與孤兒小骷髏自動突襲
+      const autoAttackSummonTypes = ['wolf', 'cheetah', 'boar', 'elephant', 'limb_puppet', 'bat', 'bat_leader'];
       team.units.forEach((su, si) => {
         if (su.hp <= 0 || su.absorbed || !su.isSummon) return;
         const isOrphanMiniSkel = su.summonType === 'mini_skeleton' && !team.units.some(o => o.uid === su.ownerUid && o.hp > 0);
-        if (jungleTypes.includes(su.summonType) || isOrphanMiniSkel) {
+        if (autoAttackSummonTypes.includes(su.summonType) || isOrphanMiniSkel) {
           const targetIdx = oppTeam.units.findIndex((_, ei) => isUnitTargetableBySingle(oppNum, ei));
           if (targetIdx !== -1) {
             const targetU = oppTeam.units[targetIdx];
@@ -2693,11 +2937,18 @@
         }
       });
 
-      // 3. 該隊單位身上的灼燒標籤扣血與單輪狀態結算
+      // 3. 鬆弛熊《絨毛附身》每輪隨機守護增益
+      team.units.forEach(u => {
+        if (!u.isSummon && u.hp > 0 && !u.absorbed && u.possessingAllyUid) {
+          applyRelaxBearBlessing(tNum, u);
+        }
+      });
+
+      // 4. 該隊單位身上的灼燒標籤扣血與單輪狀態結算
       team.units.forEach((u, idx) => {
         if (u.hp <= 0 || u.absorbed) return;
         if (u.burnMs > 0 && !u.isSplit) {
-          const bDmg = u.burnDmg || 4;
+          const bDmg = u.burnDmg || 5;
           if (!u.isSummon || u.summonType !== 'mini_skeleton') {
             pushTurnEvent(`🔥 ${u.name} 受「灼燒標籤」扣除 ${bDmg} 點生命值！`);
           }
@@ -2708,7 +2959,7 @@
         u.prevRoundDidAttack = team.usedAttackUidsThisCycle.includes(u.uid);
       });
 
-      // 4. 清理召喚物並補充新週期行動點與金幣
+      // 5. 清理召喚物並補充新週期行動點、金幣與女巫新輪蝙蝠生成
       [1, 2].forEach(side => {
         b.teams[side].units = b.teams[side].units.filter(u => !u.isSummon || (u.hp > 0 && !u.absorbed));
         syncSkeletonGiantSplitHp(side);
@@ -2724,6 +2975,13 @@
       team.lastActionsThisCycle = [];
       team.cycleMs = getTeamCycleMs(tNum);
       team.cycleRemainMs = team.cycleMs;
+
+      // 女巫每輪固定自動生成夜行蝙蝠
+      const aliveMainAlive1 = b.teams[1].units.some(u => !u.isSummon && u.hp > 0);
+      const aliveMainAlive2 = b.teams[2].units.some(u => !u.isSummon && u.hp > 0);
+      if (aliveMainAlive1 && aliveMainAlive2) {
+        spawnWitchCycleBats(tNum);
+      }
 
       if (tNum === getActiveInputTeam()) lastTickSec = 99;
       if (tNum === 2 && gameMode === 'ai') {
@@ -2760,25 +3018,60 @@
       const dblSt = getDoubleAttackStatus(2, actorObj.i);
       const usedDbl = team.usedDoubleUidsThisCycle.includes(u.uid);
       const canDruidSub = u.heroId !== 'druid' || team.units.some(x => isRecyclableSummon(2, x));
+      const canWitchSub = u.heroId !== 'witch' || team.units.some(x => x.isSummon && x.hp > 0 && !x.absorbed);
+      const hasBearAlly = team.units.some(x => !x.isSummon && x.uid !== u.uid && x.hp > 0 && !x.absorbed);
 
       let act = usedDbl ? 'defend' : 'attack';
 
-      if (!u.isSummon && u.heroId === 'time_traveler') {
-        const hasNegOnTeam = team.units.some(au => au.hp > 0 && (au.burnMs > 0 || au.dazeMs > 0 || au.noHealMs > 0 || au.backlashMs > 0))
+      if (!u.isSummon && u.heroId === 'relax_bear') {
+        const curHost = getActivePossessedAlly(u, 2);
+        if (meta.unlockSub && curHost && curHost.unit.hp <= curHost.unit.maxHp * 0.22) {
+          act = 'skill2'; // 隊友殘血時緊急取消附身避免連帶陣亡
+        } else if (u.hp >= 30 && team.elx >= getMainSkillCost(u, 2) && Math.random() < 0.72) {
+          act = 'skill1';
+        } else if (meta.unlockSub && !curHost && hasBearAlly && team.elx >= getSubSkillCost(u, 2) && Math.random() < 0.65) {
+          act = 'skill2';
+        } else if (dblSt.allowed && Math.random() < 0.6) {
+          act = 'double';
+        }
+      } else if (!u.isSummon && u.heroId === 'inner_demon') {
+        const hasAnchored = oppTeam.units.some(eu => eu.hp > 0 && !eu.absorbed && eu.mindAnchorOwnerUid === u.uid);
+        const curEnemyHost = getActivePossessedEnemy(u, 2);
+        if (meta.unlockSub && !curEnemyHost && team.elx >= getSubSkillCost(u, 2) && Math.random() < 0.62) {
+          act = 'skill2';
+        } else if (team.elx >= getMainSkillCost(u, 2) && (hasAnchored || Math.random() < 0.76)) {
+          act = 'skill1';
+        } else if (dblSt.allowed && Math.random() < 0.7) {
+          act = 'double';
+        }
+      } else if (!u.isSummon && u.heroId === 'witch') {
+        const summonCnt = team.units.filter(x => x.isSummon && x.hp > 0 && !x.absorbed).length;
+        const hasRawBat = team.units.some(x => x.isSummon && x.summonType === 'bat' && x.hp > 0 && !x.absorbed);
+        if (hasRawBat && team.elx >= getMainSkillCost(u, 2) && Math.random() < 0.75) {
+          act = 'skill1';
+        } else if (meta.unlockSub && summonCnt >= 2 && team.elx >= getSubSkillCost(u, 2) && Math.random() < 0.68) {
+          act = 'skill2';
+        } else if (team.elx >= getMainSkillCost(u, 2) && Math.random() < 0.5) {
+          act = 'skill1';
+        } else if (dblSt.allowed && Math.random() < 0.72) {
+          act = 'double';
+        }
+      } else if (!u.isSummon && u.heroId === 'time_traveler') {
+        const hasNegOnTeam = team.units.some(au => au.hp > 0 && (au.burnMs > 0 || au.dazeMs > 0 || au.noHealMs > 0 || au.backlashMs > 0 || au.anchorBacklashMs > 0))
           || state.battle.fields.some(f => f.owner === 1 && f.remainMs > 0);
-        const hasActiveOurTags = team.units.some(au => au.hp > 0 && ((au.shield > 0 && au.shieldMs > 0) || au.defendMs > 0 || au.oathShieldMs > 0 || au.rageMs > 0 || au.monsterRageMs > 0))
-          || oppTeam.units.some(eu => eu.hp > 0 && (eu.burnMs > 0 || eu.dazeMs > 0 || eu.backlashMs > 0))
+        const hasActiveOurTags = team.units.some(au => au.hp > 0 && ((au.shield > 0 && au.shieldMs > 0) || au.defendMs > 0 || au.oathShieldMs > 0 || au.rageMs > 0 || au.monsterRageMs > 0 || au.possessEnemyMs > 0 || au.cloneRemainMs > 0))
+          || oppTeam.units.some(eu => eu.hp > 0 && (eu.burnMs > 0 || eu.dazeMs > 0 || eu.backlashMs > 0 || eu.anchorBacklashMs > 0))
           || state.battle.fields.some(f => f.owner === 2 && f.remainMs > 0);
 
         if (meta.unlockSub && team.elx >= getSubSkillCost(u, 2) && (hasNegOnTeam || (hasActiveOurTags && Math.random() < 0.55))) {
           act = 'skill2';
-        } else if (team.elx >= getMainSkillCost(u, 2) && Math.random() < 0.78) {
+        } else if (team.elx >= getMainSkillCost(u, 2) && team.cycleMs > meta.minTurnSec * 1000 && Math.random() < 0.78) {
           act = 'skill1';
         } else if (dblSt.allowed && Math.random() < 0.75) {
           act = 'double';
         }
       } else if (!u.isSummon && u.heroId === 'skeleton_giant') {
-        const skelCount = getOwnedMiniSkeletons(2, u.uid).length;
+        const skelCount = getOwnedMiniSkeletons(2, u.uid, false).length;
         if (!u.isSplit && team.elx >= getMainSkillCost(u, 2) && Math.random() < 0.72) {
           act = 'skill1';
         } else if (meta.unlockSub && team.elx >= getSubSkillCost(u, 2) && Math.random() < 0.45) {
@@ -2788,9 +3081,9 @@
         } else if (dblSt.allowed && Math.random() < 0.8) {
           act = 'double';
         }
-      } else if (!u.isSummon && meta.unlockSub && canDruidSub && team.elx >= getSubSkillCost(u, 2) && Math.random() < 0.45) {
+      } else if (!u.isSummon && meta.unlockSub && canDruidSub && canWitchSub && team.elx >= getSubSkillCost(u, 2) && Math.random() < 0.45) {
         act = 'skill2';
-      } else if (!u.isSummon && team.elx >= getMainSkillCost(u, 2) && Math.random() < 0.48) {
+      } else if (!u.isSummon && team.elx >= getMainSkillCost(u, 2) && Math.random() < 0.50) {
         act = 'skill1';
       } else if (dblSt.allowed && Math.random() < 0.72) {
         act = 'double';
@@ -2803,7 +3096,7 @@
       }
       if (act === 'attack' && usedDbl) {
         if (u.noDefendMs <= 0) act = 'defend';
-        else if (!u.isSummon && team.elx >= getMainSkillCost(u, 2)) act = 'skill1';
+        else if (!u.isSummon && team.elx >= getMainSkillCost(u, 2) && !(u.heroId === 'relax_bear' && u.hp < 5)) act = 'skill1';
         else return;
       }
 
@@ -2891,7 +3184,7 @@
     }
 
     /* =========================================================================
-       8. 傷害、治療、反噬與全 19 位英雄主／副技能（含時空旅人與骷髏巨人）
+       8. 傷害、治療、反噬與全 22 位英雄主／副技能（含鬆弛熊、心魔、女巫、時空旅人、骷髏巨人）
        ========================================================================= */
     function healUnit(teamNum, idx, amount) {
       const team = state.battle.teams[teamNum];
@@ -2902,7 +3195,7 @@
         return 0;
       }
       if (u.isSplit) {
-        const skels = getOwnedMiniSkeletons(teamNum, u.uid);
+        const skels = getOwnedMiniSkeletons(teamNum, u.uid, false);
         let remain = Math.max(0, Math.round(amount));
         let totalHealed = 0;
         const injured = [...skels].sort((a, b) => (a.hp / a.maxHp) - (b.hp / b.maxHp));
@@ -2959,12 +3252,12 @@
         if (u.rageMs > 0) atk += 4;
         if (u.monsterRageMs > 0) atk += 5;
       }
-      if (getFieldActive(oppTeam, 'cold')) atk = Math.max(1, Math.round(atk * 0.7));
+      if (getFieldActive(oppTeam, 'cold')) atk = Math.max(1, Math.round(atk * 0.65));
       if (u.dazeMs > 0) atk = Math.max(1, Math.round(atk * 0.65));
       return atk;
     }
 
-    function findBacklashCaster(victimTeam, victimUnit) {
+    function findBacklashCaster(victimTeam, victimUnit, action) {
       const oppTeam = victimTeam === 1 ? 2 : 1;
       const echoField = state.battle.fields.find(f => f.owner === oppTeam && f.type === 'echo_domain' && f.remainMs > 0);
       let sourceUid = null;
@@ -2972,6 +3265,8 @@
         sourceUid = echoField.casterUid || null;
       } else if (victimUnit.backlashMs > 0) {
         sourceUid = victimUnit.backlashSourceUid;
+      } else if (victimUnit.anchorBacklashMs > 0 && (action === 'attack' || action === 'double')) {
+        sourceUid = victimUnit.anchorBacklashSourceUid;
       } else {
         return null;
       }
@@ -2990,14 +3285,14 @@
       const u = team.units[actorIdx];
       if (!u || u.hp <= 0) return;
 
-      const skels = getOwnedMiniSkeletons(tNum, u.uid);
+      const skels = getOwnedMiniSkeletons(tNum, u.uid, true);
       const mult = isDouble ? (u.monsterRageMs > 0 ? 2.0 : 1.4) : 1.0;
       const vampPct = (u.rageMs > 0 ? 0.30 : 0) + (!u.isSummon && getWolfCount(tNum) > 0 ? 0.15 : 0);
       let totalDealt = 0;
 
       if (!u.isSplit) {
         let dmg = Math.round(getEffectiveAtk(u, tNum) * mult);
-        if (getFieldActive(oppNum, 'chaos_single')) dmg = Math.round(dmg * (0.65 + Math.random() * 0.4));
+        if (getFieldActive(oppNum, 'chaos_single')) dmg = Math.round(dmg * (0.60 + Math.random() * 0.45));
         const oppU = oppTeam.units[initTargetIdx];
         if (oppU && oppU.hp > 0) {
           pushTurnEvent(`${isDouble ? '⚡' : '⚔️'} ${u.name} 對 ${oppU.name} 發動${isDouble ? `二段攻擊（${mult} 倍）` : '普通攻擊'}！`);
@@ -3023,10 +3318,10 @@
 
           const skIdx = team.units.indexOf(sk);
           let baseSkAtk = sk.atk + (k === 0 ? leadFlatBonus : 0);
-          if (getFieldActive(oppNum, 'cold')) baseSkAtk = Math.max(1, Math.round(baseSkAtk * 0.7));
+          if (getFieldActive(oppNum, 'cold')) baseSkAtk = Math.max(1, Math.round(baseSkAtk * 0.65));
           if (sk.dazeMs > 0 || u.dazeMs > 0) baseSkAtk = Math.max(1, Math.round(baseSkAtk * 0.65));
           let hitDmg = Math.max(1, Math.round(baseSkAtk * mult));
-          if (getFieldActive(oppNum, 'chaos_single')) hitDmg = Math.max(1, Math.round(hitDmg * (0.65 + Math.random() * 0.4)));
+          if (getFieldActive(oppNum, 'chaos_single')) hitDmg = Math.max(1, Math.round(hitDmg * (0.60 + Math.random() * 0.45)));
 
           queueVfx({
             type: isDouble ? 'double' : 'attack',
@@ -3059,16 +3354,38 @@
       }
     }
 
-    // 破盾免溢出傷害結算 ＋ 防禦標籤減傷 ＋ 骷髏巨人被動《亡骸遺志》
+    // 破盾免溢出傷害結算 ＋ 心魔奪舍無敵轉嫁 ＋ 鬆弛熊附身連帶陣亡 ＋ 骷髏巨人被動《亡骸遺志》
     function applyDamage(atkT, atkI, defT, defI, rawDmg, oppDef, opts = {}) {
       const atkTeam = state.battle.teams[atkT];
       const defTeam = state.battle.teams[defT];
       const defU = defTeam.units[defI];
       if (!defU || defU.hp <= 0 || defU.isSplit || defU.absorbed) return 0;
 
+      // 鬆弛熊《絨毛附身》在隊友身上期間無法被選中且不受外來直擊傷害（但隊友陣亡時會連帶陣亡）
+      if (getActivePossessedAlly(defU, defT)) {
+        return 0;
+      }
+
+      // 心魔《奪舍寄生》在敵人身上期間完全無敵：被攻擊選中時扣除被附身者生命值
+      const possessEnemyHost = getActivePossessedEnemy(defU, defT);
+      if (possessEnemyHost) {
+        if (opts.isSingle && !opts.isPossessRedirect) {
+          if (!opts.quietLog) {
+            pushTurnEvent(`👁️ 【奪舍轉嫁】${defU.name} 處於奪舍無敵狀態，將攻擊傷害直接轉嫁扣除被附身者 ${possessEnemyHost.unit.name} 生命值！`);
+          }
+          queueVfx({ type: 'float', team: defT, idx: defI, text: `👁️ 轉嫁→${possessEnemyHost.unit.name}`, color: '#e879f9' });
+          queueVfx({ type: 'attack', fromT: defT, fromI: defI, toT: possessEnemyHost.team, toI: possessEnemyHost.idx, color: '#c026d3' });
+          return applyDamage(atkT, atkI, possessEnemyHost.team, possessEnemyHost.idx, rawDmg, false, { ...opts, isPossessRedirect: true });
+        }
+        if (!opts.quietLog) {
+          queueVfx({ type: 'float', team: defT, idx: defI, text: '👁️ 奪舍無敵', color: '#e879f9' });
+        }
+        return 0;
+      }
+
       let dmg = Math.max(0, Math.round(rawDmg));
 
-      if (getFieldActive(atkT, 'hellfire') && !opts.isDot) dmg = Math.round(dmg * 1.25);
+      if (getFieldActive(atkT, 'hellfire') && !opts.isDot) dmg = Math.round(dmg * 1.30);
       if (!defU.isSummon && defU.heroId === 'dream_witch' && hasDreamCloneAlive(defT) && !opts.isDot) dmg = Math.round(dmg * 0.8);
       if (defU.oathShieldMs > 0 && !opts.isDot) dmg = Math.round(dmg * 0.6);
       if (defU.ghostMs > 0 && opts.isSingle && !opts.isDot) dmg = Math.round(dmg * 0.4);
@@ -3127,7 +3444,7 @@
         }
         const owner = defTeam.units.find(x => x.uid === defU.ownerUid && !x.isSummon);
         if (owner && owner.isSplit) {
-          const aliveSkels = getOwnedMiniSkeletons(defT, owner.uid);
+          const aliveSkels = getOwnedMiniSkeletons(defT, owner.uid, false);
           if (aliveSkels.length > 0) {
             syncSkeletonGiantSplitHp(defT);
           } else {
@@ -3145,6 +3462,16 @@
               owner.isSplit = false;
               owner.hp = 0;
               pushTurnEvent(`💀 ${owner.name} 麾下所有小骷髏全數潰散，徹底陣亡！`);
+              // 若鬆弛熊正附身在此骷髏巨人身上，同時陣亡
+              defTeam.units.forEach((ally, ai) => {
+                if (!ally.isSummon && ally.hp > 0 && ally.possessingAllyUid === owner.uid) {
+                  ally.possessingAllyUid = null;
+                  ally.hp = 0;
+                  ally.isSplit = false;
+                  pushTurnEvent(`🧸💔 【附身連帶陣亡】被附身隊友 ${owner.name} 陣亡，附身其上的 ${ally.name} 同時陣亡！`);
+                  queueVfx({ type: 'hit', team: defT, idx: ai, dmg: 999 });
+                }
+              });
             }
           }
         }
@@ -3154,7 +3481,7 @@
 
       if (!defU.isSummon && defU.hp <= 0) {
         if (defU.heroId === 'skeleton_giant') {
-          const remainSkels = getOwnedMiniSkeletons(defT, defU.uid);
+          const remainSkels = getOwnedMiniSkeletons(defT, defU.uid, false);
           if (!defU.selfDeathPassiveUsed) {
             defU.selfDeathPassiveUsed = true;
             const eachHp = Math.max(1, Math.ceil(defU.maxHp / 10));
@@ -3183,93 +3510,148 @@
             queueVfx({ type: 'banner', text: `☠️ 隊友陣亡觸發《亡骸遺志》！生成 4 隻小骷髏！`, color: '#cbd5e1' });
           }
         }
+
+        // 若該英雄確實已陣亡（defU.hp <= 0），檢查是否有鬆弛熊附身其上並觸發同時陣亡
+        if (defU.hp <= 0) {
+          defTeam.units.forEach((ally, ai) => {
+            if (!ally.isSummon && ally.hp > 0 && ally.possessingAllyUid === defU.uid) {
+              ally.possessingAllyUid = null;
+              ally.hp = 0;
+              ally.isSplit = false;
+              pushTurnEvent(`🧸💔 【附身連帶陣亡】被附身的隊友 ${defU.name} 陣亡，附身其上的 ${ally.name} 同時陣亡！`);
+              queueVfx({ type: 'hit', team: defT, idx: ai, dmg: 999 });
+              queueVfx({ type: 'banner', text: `🧸💔 被附身隊友陣亡！${ally.name} 同時陣亡！`, color: '#f59e0b' });
+            }
+          });
+        }
+      }
+
+      // 若被心魔奪舍的宿主陣亡，自動解除心魔的奪舍連線
+      if (defU.hp <= 0) {
+        [1, 2].forEach(side => {
+          state.battle.teams[side].units.forEach(xu => {
+            if (xu.possessingEnemyUid === defU.uid) {
+              xu.possessingEnemyUid = null;
+              xu.possessEnemyMs = 0;
+            }
+          });
+        });
       }
 
       return actual;
     }
 
+    const SELF_OR_SUMMON_ONLY_MAIN_SKILLS = new Set([
+      'clown_mike', 'knight', 'dream_witch', 'royal_ghost', 'druid',
+      'skeleton_giant', 'time_traveler', 'relax_bear', 'witch'
+    ]);
+
     function executeMainSkill(tNum, idx, oppNum, tIdx, u, h, isBacklashTriggered) {
       const myTeam = state.battle.teams[tNum];
-      const oppTeam = state.battle.teams[oppNum];
-      const oppU = oppTeam.units[tIdx];
+      let effOppNum = oppNum;
+      let effTIdx = tIdx;
+      let wasPossessRedirected = false;
+
+      // 心魔《奪舍寄生》機制：若單體指向性技能選中附身狀態下的心魔，技能直接作用在被附身者身上！
+      if (!SELF_OR_SUMMON_ONLY_MAIN_SKILLS.has(h.id)) {
+        const rawTarget = state.battle.teams[oppNum]?.units[tIdx];
+        const possessHost = getActivePossessedEnemy(rawTarget, oppNum);
+        const isDetonatingExistingAnchor = h.id === 'inner_demon' && [1, 2].some(side =>
+          state.battle.teams[side].units.some(xu => xu.hp > 0 && !xu.absorbed && xu.mindAnchorOwnerUid === u.uid)
+        );
+        if (possessHost && !isDetonatingExistingAnchor) {
+          pushTurnEvent(`👁️ 【奪舍技能轉移】${u.name} 的《${h.mainName}》選中了奪舍狀態的 ${rawTarget.name}，技能效果直接轉移作用於被附身者 ${possessHost.unit.name}！`);
+          queueVfx({ type: 'float', team: oppNum, idx: tIdx, text: `👁️ 技能轉移→${possessHost.unit.name}`, color: '#e879f9' });
+          effOppNum = possessHost.team;
+          effTIdx = possessHost.idx;
+          wasPossessRedirected = true;
+        }
+      }
+
+      const oppTeam = state.battle.teams[effOppNum];
+      const oppU = oppTeam.units[effTIdx];
+      const realEnemyTeam = state.battle.teams[oppNum];
       const curAtk = getEffectiveAtk(u, tNum);
-      const oppTwoCyclesMs = 2 * getTeamCycleMs(oppNum);
+      const oppTwoCyclesMs = 2 * getTeamCycleMs(effOppNum);
       const oppTwoCyclesSec = (oppTwoCyclesMs / 1000).toFixed(1);
+      const myOppTwoCyclesMs = 2 * getTeamCycleMs(oppNum);
+      const myOppTwoCyclesSec = (myOppTwoCyclesMs / 1000).toFixed(1);
 
       switch (h.id) {
         case 'fire_wizard': {
-          const mult = +(1.4 + Math.random() * 0.7).toFixed(2);
-          pushTurnEvent(`🔥 ${u.name}《熾焰連彈》打出 ${mult} 倍強化烈焰並附加灼燒標籤（持續 ${oppTwoCyclesSec} 秒）！`);
-          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: oppNum, toI: tIdx, color: h.hex });
-          applyDamage(tNum, idx, oppNum, tIdx, Math.round(curAtk * mult), false, { isSingle: true });
+          const mult = +(1.45 + Math.random() * 0.70).toFixed(2);
+          pushTurnEvent(`🔥 ${u.name}《熾焰連彈》打出 ${mult} 倍強化烈焰並附加灼燒標籤（持續 ${oppTwoCyclesSec} 秒，每輪扣 5 血）！`);
+          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: effOppNum, toI: effTIdx, color: h.hex });
+          applyDamage(tNum, idx, effOppNum, effTIdx, Math.round(curAtk * mult), false, { isSingle: true, isPossessRedirect: wasPossessRedirected });
           if (oppU && oppU.hp > 0 && !oppU.isSplit) {
             oppU.burnMs = Math.max(oppU.burnMs, oppTwoCyclesMs);
-            oppU.burnDmg = Math.max(oppU.burnDmg || 4, 4);
+            oppU.burnDmg = Math.max(oppU.burnDmg || 5, 5);
           }
           if (mult >= 1.65) {
             myTeam.elx = Math.min(25, myTeam.elx + 1);
             if (oppU && oppU.hp > 0 && !oppU.isSplit) {
-              applyDamage(tNum, idx, oppNum, tIdx, 5, false, { ignoreDefense: true, ignoreShield: true, isSingle: true });
+              applyDamage(tNum, idx, effOppNum, effTIdx, 6, false, { ignoreDefense: true, ignoreShield: true, isSingle: true, isPossessRedirect: wasPossessRedirected });
             }
-            pushTurnEvent(`💧 倍率達 1.65 倍以上，額外回復 1 點聖水並引爆 5 點無視護盾灼熱真傷！`);
+            pushTurnEvent(`💧 倍率達 1.65 倍以上，額外回復 1 點聖水並引爆 6 點無視護盾灼熱真傷！`);
           }
           break;
         }
         case 'ice_wizard': {
-          const hitDmg = Math.round(curAtk * 0.8);
+          const hitDmg = Math.round(curAtk * 0.85);
           pushTurnEvent(`❄️ ${u.name}《寒霜超頻》連發 2 次冰箭並附加封鎖二段標籤（${oppTwoCyclesSec} 秒）！`);
-          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: oppNum, toI: tIdx, color: h.hex });
-          applyDamage(tNum, idx, oppNum, tIdx, hitDmg, false, { isSingle: true });
-          if (oppU && oppU.hp > 0) applyDamage(tNum, idx, oppNum, tIdx, hitDmg, false, { isSingle: true });
+          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: effOppNum, toI: effTIdx, color: h.hex });
+          applyDamage(tNum, idx, effOppNum, effTIdx, hitDmg, false, { isSingle: true, isPossessRedirect: wasPossessRedirected });
+          if (oppU && oppU.hp > 0) applyDamage(tNum, idx, effOppNum, effTIdx, hitDmg, false, { isSingle: true, isPossessRedirect: wasPossessRedirected });
           if (oppU && oppU.hp > 0) oppU.noDoubleMs = Math.max(oppU.noDoubleMs, oppTwoCyclesMs);
           break;
         }
         case 'earth_wizard': {
           const healAmt = Math.round((u.maxHp - u.hp) * 0.75);
           const real = healUnit(tNum, idx, healAmt);
-          grantShieldTag(tNum, idx, 22);
-          const curSh = u.isSplit ? getOwnedMiniSkeletons(tNum, u.uid).reduce((s, x) => s + (x.shieldMs > 0 ? x.shield : 0), 0) : (u.shieldMs > 0 ? u.shield : 0);
-          const quakeDmg = 8 + Math.round(curSh * 0.5);
-          pushTurnEvent(`🌍 ${u.name}《厚土復甦》回復 ${real} 生命、賦予 22 點護盾標籤（${oppTwoCyclesSec} 秒），並造成 ${quakeDmg} 點碎岩傷害！`);
-          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: oppNum, toI: tIdx, color: h.hex });
-          applyDamage(tNum, idx, oppNum, tIdx, quakeDmg, false, { isSingle: true });
+          grantShieldTag(tNum, idx, 24);
+          const curSh = u.isSplit ? getOwnedMiniSkeletons(tNum, u.uid, false).reduce((s, x) => s + (x.shieldMs > 0 ? x.shield : 0), 0) : (u.shieldMs > 0 ? u.shield : 0);
+          const quakeDmg = 8 + Math.round(curSh * 0.55);
+          pushTurnEvent(`🌍 ${u.name}《厚土復甦》回復 ${real} 生命、賦予 24 點護盾標籤（${myOppTwoCyclesSec} 秒），並造成 ${quakeDmg} 點碎岩傷害！`);
+          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: effOppNum, toI: effTIdx, color: h.hex });
+          applyDamage(tNum, idx, effOppNum, effTIdx, quakeDmg, false, { isSingle: true, isPossessRedirect: wasPossessRedirected });
           break;
         }
         case 'inferno_dragon': {
-          const inc = randInt(3, 4);
+          const inc = 4;
           u.atk += inc;
           u.bonusAtkAccum += inc;
-          const dmg = Math.round(getEffectiveAtk(u, tNum) * 0.8);
-          pushTurnEvent(`🐉 ${u.name}《龍息蓄能》永久提升攻擊力 ${inc} 點（累計 +${u.bonusAtkAccum}）並造成灼熱傷害！`);
-          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: oppNum, toI: tIdx, color: h.hex });
-          applyDamage(tNum, idx, oppNum, tIdx, dmg, false, { isSingle: true });
+          const dmg = Math.round(getEffectiveAtk(u, tNum) * 0.85);
+          pushTurnEvent(`🐉 ${u.name}《龍息蓄能》永久提升攻擊力 ${inc} 點（累計 +${u.bonusAtkAccum}）並造成 ${dmg} 點高熱射線傷害！`);
+          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: effOppNum, toI: effTIdx, color: h.hex });
+          applyDamage(tNum, idx, effOppNum, effTIdx, dmg, false, { isSingle: true, isPossessRedirect: wasPossessRedirected });
           break;
         }
         case 'machine': {
           const drain = Math.min(oppTeam.elx, randInt(3, 5));
           oppTeam.elx -= drain;
-          myTeam.elx = Math.min(25, myTeam.elx + drain);
-          pushTurnEvent(`🤖 ${u.name}《聖水抽離》扣除敵方 ${drain} 點聖水、回復自身 ${drain} 聖水並造成傷害！`);
-          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: oppNum, toI: tIdx, color: h.hex });
-          applyDamage(tNum, idx, oppNum, tIdx, curAtk, false, { isSingle: true });
-          if (drain > 0 && oppU && oppU.hp > 0) {
-            applyDamage(tNum, idx, oppNum, tIdx, drain, false, { ignoreDefense: true, ignoreShield: true, isSingle: true });
+          if (effOppNum !== tNum) myTeam.elx = Math.min(25, myTeam.elx + drain);
+          const bonusTrueDmg = drain * 2;
+          pushTurnEvent(`🤖 ${u.name}《聖水抽離》扣除目標隊伍 ${drain} 點聖水${effOppNum !== tNum ? `、回復自身 ${drain} 聖水` : ''}並造成傷害＋${bonusTrueDmg} 點真傷！`);
+          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: effOppNum, toI: effTIdx, color: h.hex });
+          applyDamage(tNum, idx, effOppNum, effTIdx, curAtk, false, { isSingle: true, isPossessRedirect: wasPossessRedirected });
+          if (bonusTrueDmg > 0 && oppU && oppU.hp > 0) {
+            applyDamage(tNum, idx, effOppNum, effTIdx, bonusTrueDmg, false, { ignoreDefense: true, ignoreShield: true, isSingle: true, isPossessRedirect: wasPossessRedirected });
           }
           break;
         }
         case 'bowler': {
-          grantShieldTag(tNum, idx, 14);
-          const dmg = 6 + Math.round((u.maxHp - u.hp) * 0.6);
-          pushTurnEvent(`🪨 ${u.name}《巨岩反震》獲得 14 點護盾標籤（${oppTwoCyclesSec} 秒）並反震 ${dmg} 點傷害！`);
-          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: oppNum, toI: tIdx, color: h.hex });
-          applyDamage(tNum, idx, oppNum, tIdx, dmg, false, { isSingle: true });
+          grantShieldTag(tNum, idx, 16);
+          const dmg = 6 + Math.round((u.maxHp - u.hp) * 0.65);
+          pushTurnEvent(`🪨 ${u.name}《巨岩反震》獲得 16 點護盾標籤（${myOppTwoCyclesSec} 秒）並反震 ${dmg} 點傷害！`);
+          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: effOppNum, toI: effTIdx, color: h.hex });
+          applyDamage(tNum, idx, effOppNum, effTIdx, dmg, false, { isSingle: true, isPossessRedirect: wasPossessRedirected });
           break;
         }
         case 'fire_spirit': {
-          const dmg = oppU ? Math.max(4, Math.round(oppU.hp * 0.18)) : 4;
-          pushTurnEvent(`☄️ ${u.name}《熾熱掠奪》掠奪目標 ${dmg} 點生命並吸血 50%！`);
-          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: oppNum, toI: tIdx, color: h.hex });
-          const dealt = applyDamage(tNum, idx, oppNum, tIdx, dmg, false, { isSingle: true });
+          const dmg = oppU ? Math.max(4, Math.round(oppU.hp * 0.20)) : 4;
+          pushTurnEvent(`☄️ ${u.name}《熾熱掠奪》極速刺殺掠奪目標 ${dmg} 點生命並吸血 50%！`);
+          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: effOppNum, toI: effTIdx, color: h.hex });
+          const dealt = applyDamage(tNum, idx, effOppNum, effTIdx, dmg, false, { isSingle: true, isPossessRedirect: wasPossessRedirected });
           healUnit(tNum, idx, Math.round(dealt * 0.5));
           break;
         }
@@ -3280,73 +3662,73 @@
             u.hp = Math.max(1, Math.min(u.maxHp, Math.round(u.maxHp * oppPct)));
             oppU.hp = Math.max(1, Math.min(oppU.maxHp, Math.round(oppU.maxHp * myPct)));
             syncSkeletonGiantSplitHp(tNum);
-            syncSkeletonGiantSplitHp(oppNum);
-            queueVfx({ type: 'float', team: oppNum, idx: tIdx, text: '🔄 移魂!', color: '#67e8f9' });
+            syncSkeletonGiantSplitHp(effOppNum);
+            queueVfx({ type: 'float', team: effOppNum, idx: effTIdx, text: '🔄 移魂!', color: '#67e8f9' });
           }
-          grantShieldTag(tNum, idx, 10);
-          pushTurnEvent(`🧊 ${u.name}《極冰移魂》完全交換生命值百分比並獲得 10 點護盾標籤（${oppTwoCyclesSec} 秒）！`);
+          grantShieldTag(tNum, idx, 12);
+          pushTurnEvent(`🧊 ${u.name}《極冰移魂》與 ${oppU ? oppU.name : '目標'} 交換生命值百分比並獲得 12 點護盾標籤（${myOppTwoCyclesSec} 秒）！`);
           queueVfx({ type: 'float', team: tNum, idx, text: '🔄 移魂!', color: '#67e8f9' });
           break;
         }
         case 'stone_devil': {
-          const dmg = Math.round(curAtk * 1.25);
-          pushTurnEvent(`👹 ${u.name}《嗜血魔爪》造成 125% 傷害並吸血 80%！`);
-          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: oppNum, toI: tIdx, color: h.hex });
-          const dealt = applyDamage(tNum, idx, oppNum, tIdx, dmg, false, { isSingle: true });
-          healUnit(tNum, idx, Math.round(dealt * 0.8));
+          const dmg = Math.round(curAtk * 1.30);
+          pushTurnEvent(`👹 ${u.name}《嗜血魔爪》造成 130% 傷害並吸血 85%！`);
+          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: effOppNum, toI: effTIdx, color: h.hex });
+          const dealt = applyDamage(tNum, idx, effOppNum, effTIdx, dmg, false, { isSingle: true, isPossessRedirect: wasPossessRedirected });
+          healUnit(tNum, idx, Math.round(dealt * 0.85));
           break;
         }
         case 'clown_mike': {
-          const real = healUnit(tNum, idx, Math.round((u.maxHp - u.hp) * 0.3));
-          const inc = randInt(2, 3);
+          const real = healUnit(tNum, idx, Math.round((u.maxHp - u.hp) * 0.35));
+          const inc = randInt(2, 4);
           u.atk += inc;
           u.bonusAtkAccum += inc;
-          grantShieldTag(tNum, idx, 8);
-          pushTurnEvent(`🤡 ${u.name}《瘋狂謝幕》回復 ${real} 生命、永久加攻 ${inc} 點（累計 +${u.bonusAtkAccum}）並獲得 8 點護盾標籤！`);
+          grantShieldTag(tNum, idx, 10);
+          pushTurnEvent(`🤡 ${u.name}《瘋狂謝幕》回復 ${real} 生命、永久加攻 ${inc} 點（累計 +${u.bonusAtkAccum}）並獲得 10 點護盾標籤！`);
           break;
         }
         case 'sniper': {
           const crit = Math.random() < 0.5;
-          const dmg = Math.round(curAtk * (crit ? 1.8 : 1.25));
-          pushTurnEvent(`🎯 ${u.name}《穿甲狙殺》${crit ? '觸發 180% 暴擊' : '精準穿甲'}並無視護盾與防禦標籤！`);
-          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: oppNum, toI: tIdx, color: h.hex });
-          applyDamage(tNum, idx, oppNum, tIdx, dmg, false, { ignoreDefense: true, ignoreShield: true, isSingle: true });
+          const dmg = Math.round(curAtk * (crit ? 1.85 : 1.25));
+          pushTurnEvent(`🎯 ${u.name}《穿甲狙殺》${crit ? '觸發 185% 暴擊' : '精準穿甲'}並無視護盾與防禦標籤！`);
+          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: effOppNum, toI: effTIdx, color: h.hex });
+          applyDamage(tNum, idx, effOppNum, effTIdx, dmg, false, { ignoreDefense: true, ignoreShield: true, isSingle: true, isPossessRedirect: wasPossessRedirected });
           break;
         }
         case 'monster': {
-          const selfCost = Math.max(4, Math.round(u.hp * 0.1));
+          const selfCost = Math.max(4, Math.round(u.hp * 0.10));
           u.hp = Math.max(1, u.hp - selfCost);
-          const inc = 3;
+          const inc = 4;
           u.atk += inc;
           u.bonusAtkAccum += inc;
-          const dmg = Math.round(getEffectiveAtk(u, tNum) * 0.95);
+          const dmg = Math.round(getEffectiveAtk(u, tNum) * 1.0);
           pushTurnEvent(`🦖 ${u.name}《狂化獻祭》自損 ${selfCost} 生命、永久加攻 ${inc} 點（累計 +${u.bonusAtkAccum}）並猛擊目標！`);
-          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: oppNum, toI: tIdx, color: h.hex });
-          applyDamage(tNum, idx, oppNum, tIdx, dmg, false, { isSingle: true });
+          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: effOppNum, toI: effTIdx, color: h.hex });
+          applyDamage(tNum, idx, effOppNum, effTIdx, dmg, false, { isSingle: true, isPossessRedirect: wasPossessRedirected });
           break;
         }
         case 'knight': {
-          const real = healUnit(tNum, idx, 12 + oppTeam.elx * 2);
-          grantShieldTag(tNum, idx, 16);
-          pushTurnEvent(`🛡️ ${u.name}《聖光護佑》回復 ${real} 點生命值並賦予 16 點護盾標籤（${oppTwoCyclesSec} 秒）！`);
+          const real = healUnit(tNum, idx, Math.round(12 + realEnemyTeam.elx * 2.5));
+          grantShieldTag(tNum, idx, 18);
+          pushTurnEvent(`🛡️ ${u.name}《聖光護佑》回復 ${real} 點生命值並賦予 18 點護盾標籤（${myOppTwoCyclesSec} 秒）！`);
           break;
         }
         case 'dream_witch': {
-          myTeam.units.push(createSummonUnit('dream_clone'));
+          myTeam.units.push(createSummonUnit('dream_clone', { ownerUid: u.uid }));
           const cloneCount = getDreamCloneCount(tNum);
-          pushTurnEvent(`🌙 ${u.name}《夢境幻影》召喚出「夢境影像」（目前場上共 ${cloneCount} 名，本體攻擊 +${cloneCount * 3}）！`);
+          pushTurnEvent(`🌙 ${u.name}《夢境幻影》召喚出「夢境影像」（20 血 4 攻，目前場上共 ${cloneCount} 名，本體攻擊 +${cloneCount * 3}）！`);
           break;
         }
         case 'royal_ghost': {
           const toAdd = 2;
-          for (let k = 0; k < toAdd; k++) myTeam.units.push(createSummonUnit('ghost_guard'));
+          for (let k = 0; k < toAdd; k++) myTeam.units.push(createSummonUnit('ghost_guard', { ownerUid: u.uid }));
           const curGuards = myTeam.units.filter(x => x.isSummon && x.summonType === 'ghost_guard' && x.hp > 0 && !x.absorbed).length;
           pushTurnEvent(`👻 ${u.name}《皇家亡靈》召喚 ${toAdd} 隻皇家幽魂守衛（目前場上共 ${curGuards} 隻）！`);
           break;
         }
         case 'druid': {
           const pick = JUNGLE_ANIMALS[randInt(0, JUNGLE_ANIMALS.length - 1)];
-          myTeam.units.push(createSummonUnit(pick.type));
+          myTeam.units.push(createSummonUnit(pick.type, { ownerUid: u.uid }));
           if (pick.type === 'boar') syncBoarStats(tNum);
           pushTurnEvent(`🌿 ${u.name}《自然呼喚》召喚出叢林動物【${pick.avatar} ${pick.name}】入陣！`);
           queueVfx({ type: 'float', team: tNum, idx, text: `召喚 ${pick.avatar}${pick.name}!`, color: pick.hex });
@@ -3354,15 +3736,15 @@
         }
         case 'street_star': {
           const dmg = 4 + oppTeam.elx * 2;
-          grantShieldTag(tNum, idx, 8);
-          pushTurnEvent(`🎤 ${u.name}《天籟之音》依敵方聖水（${oppTeam.elx}）造成 ${dmg} 點音浪傷害並賦予 8 點護盾標籤！`);
-          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: oppNum, toI: tIdx, color: h.hex });
-          applyDamage(tNum, idx, oppNum, tIdx, dmg, false, { isSingle: true });
+          grantShieldTag(tNum, idx, 9);
+          pushTurnEvent(`🎤 ${u.name}《天籟之音》依目標隊伍聖水（${oppTeam.elx}）造成 ${dmg} 點音浪傷害並賦予 9 點護盾標籤！`);
+          queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: effOppNum, toI: effTIdx, color: h.hex });
+          applyDamage(tNum, idx, effOppNum, effTIdx, dmg, false, { isSingle: true, isPossessRedirect: wasPossessRedirected });
           break;
         }
         case 'skeleton_giant': {
           if (u.heroId !== 'skeleton_giant') {
-            const owned = getOwnedMiniSkeletons(tNum, u.uid);
+            const owned = getOwnedMiniSkeletons(tNum, u.uid, false);
             if (owned.length > 0) {
               const sum = owned.reduce((s, x) => s + x.hp, 0);
               owned.forEach(sk => { sk.hp = 0; sk.absorbed = true; });
@@ -3390,17 +3772,26 @@
               myTeam.units.push(sk);
             }
             syncSkeletonGiantSplitHp(tNum);
-            const totalCount = getOwnedMiniSkeletons(tNum, u.uid).length;
+            const totalCount = getOwnedMiniSkeletons(tNum, u.uid, false).length;
             pushTurnEvent(`☠️ ${u.name}《骨骸重組》分裂成 10 隻小骷髏（每隻 ${eachHp} 血、${skelAtk} 攻，場上共 ${totalCount} 隻）！下次角色攻擊將全體同時圍攻！`);
             queueVfx({ type: 'aoe', color: '#cbd5e1' });
           } else {
-            const skels = getOwnedMiniSkeletons(tNum, u.uid);
+            const skels = getOwnedMiniSkeletons(tNum, u.uid, false);
             const count = skels.length;
             const sumHp = Math.max(1, skels.reduce((s, x) => s + x.hp, 0));
             const sumShield = skels.reduce((s, x) => s + (x.shieldMs > 0 ? x.shield : 0), 0);
             const maxShMs = skels.reduce((m, x) => Math.max(m, x.shield > 0 ? x.shieldMs : 0), 0);
             const maxDefMs = skels.reduce((m, x) => Math.max(m, x.defendMs || 0), 0);
-            skels.forEach(sk => { sk.hp = 0; sk.absorbed = true; });
+            skels.forEach(sk => {
+              if (sk.mindAnchorOwnerUid) u.mindAnchorOwnerUid = sk.mindAnchorOwnerUid;
+              [1, 2].forEach(side => {
+                state.battle.teams[side].units.forEach(xu => {
+                  if (xu.possessingEnemyUid === sk.uid) xu.possessingEnemyUid = u.uid;
+                });
+              });
+              sk.hp = 0;
+              sk.absorbed = true;
+            });
             u.isSplit = false;
             u.maxHp = Math.max(u.maxHp, sumHp);
             u.hp = sumHp;
@@ -3424,9 +3815,150 @@
           myTeam.cycleMs = newCycleMs;
           myTeam.cycleRemainMs = Math.min(newCycleMs, Math.max(120, myTeam.cycleRemainMs - 2000));
           const totalAgi = getTeamTotalAgility(tNum);
-          pushTurnEvent(`⏳ ${u.name}《時空加速》永久提升自身靈動 +${incAgi}（當前靈動 ${u.agi}，隊伍總靈動 ${totalAgi}），我方實際回合／行動點週期縮短至 ${(newCycleMs / 1000).toFixed(2)} 秒！`);
+          const minFloor = MODE_META[state.roomMode].minTurnSec;
+          const floorHint = newCycleMs <= minFloor * 1000 ? `（已達模式最低 ${minFloor}s 極限）` : '';
+          pushTurnEvent(`⏳ ${u.name}《時空加速》永久提升自身靈動 +${incAgi}（當前靈動 ${u.agi}，隊伍總靈動 ${totalAgi}），我方實際回合／行動點週期縮短至 ${(newCycleMs / 1000).toFixed(2)} 秒${floorHint}！`);
           queueVfx({ type: 'aoe', color: '#22d3ee' });
           queueVfx({ type: 'float', team: tNum, idx, text: `⏳ 靈動 +${incAgi} (${(newCycleMs / 1000).toFixed(2)}s)`, color: '#22d3ee' });
+          break;
+        }
+        case 'relax_bear': {
+          const activeLimbKeys = new Set(
+            myTeam.units
+              .filter(x => x.isSummon && x.summonType === 'limb_puppet' && x.ownerUid === u.uid && x.hp > 0 && !x.absorbed && !x.isTempClone)
+              .map(x => x.limbKey)
+          );
+          const unsplitPool = LIMB_PUPPET_PARTS.filter(p => !activeLimbKeys.has(p.key));
+          const pool = unsplitPool.length > 0 ? unsplitPool : LIMB_PUPPET_PARTS;
+          const chosen = pool[randInt(0, pool.length - 1)];
+
+          const hpCost = Math.max(1, Math.min(Math.max(1, u.hp - 1), Math.round(u.hp * 0.20)));
+          if (u.isSplit) {
+            const skels = getOwnedMiniSkeletons(tNum, u.uid, false);
+            let rem = hpCost;
+            for (const sk of skels) {
+              if (rem <= 0) break;
+              const cut = Math.min(Math.max(0, sk.hp - 1), rem);
+              sk.hp -= cut;
+              rem -= cut;
+            }
+            syncSkeletonGiantSplitHp(tNum);
+          } else {
+            u.hp = Math.max(1, u.hp - hpCost);
+          }
+          const puppetHp = Math.max(8, hpCost);
+          const puppet = createSummonUnit('limb_puppet', {
+            ownerUid: u.uid,
+            limbKey: chosen.key,
+            name: chosen.name,
+            avatar: chosen.avatar,
+            hp: puppetHp,
+            atk: 16
+          });
+          myTeam.units.push(puppet);
+          pushTurnEvent(`🧸 ${u.name}《四肢分離》扣除自身 ${hpCost} 點生命值，隨機將四肢分裂出【${chosen.avatar} ${chosen.name}】（生命值 ${puppetHp}、極高攻擊力 16、在場強制嘲諷）！`);
+          queueVfx({ type: 'aoe', color: '#f59e0b' });
+          queueVfx({ type: 'float', team: tNum, idx, text: `🧸 分裂 ${chosen.avatar}${chosen.name}!`, color: '#fbbf24' });
+          break;
+        }
+        case 'inner_demon': {
+          const anchoredTargets = [];
+          [1, 2].forEach(side => {
+            state.battle.teams[side].units.forEach((xu, xi) => {
+              if (xu.hp > 0 && !xu.absorbed && xu.mindAnchorOwnerUid === u.uid) {
+                anchoredTargets.push({ side, idx: xi, unit: xu });
+              }
+            });
+          });
+
+          if (anchoredTargets.length === 0) {
+            // 首次釋放：設定標籤「心錨」
+            pushTurnEvent(`👁️⚓ ${u.name}《心錨引爆》（首次釋放）對 ${oppU ? oppU.name : '目標'} 植入「心錨標籤」並造成 ${curAtk} 點精神傷害！`);
+            queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: effOppNum, toI: effTIdx, color: h.hex });
+            applyDamage(tNum, idx, effOppNum, effTIdx, curAtk, false, { isSingle: true, isPossessRedirect: wasPossessRedirected });
+            const afterU = oppTeam.units[effTIdx];
+            if (afterU && afterU.hp > 0 && !afterU.absorbed) {
+              afterU.mindAnchorOwnerUid = u.uid;
+              if (afterU.isSummon && afterU.summonType === 'mini_skeleton' && afterU.ownerUid) {
+                const skOwner = oppTeam.units.find(x => x.uid === afterU.ownerUid && !x.isSummon && x.hp > 0);
+                if (skOwner) skOwner.mindAnchorOwnerUid = u.uid;
+              }
+              queueVfx({ type: 'float', team: effOppNum, idx: effTIdx, text: '⚓ 心錨標籤!', color: '#e879f9' });
+            } else if (afterU && afterU.isSummon && afterU.summonType === 'mini_skeleton' && afterU.ownerUid) {
+              const skOwner = oppTeam.units.find(x => x.uid === afterU.ownerUid && !x.isSummon && x.hp > 0);
+              if (skOwner) {
+                skOwner.mindAnchorOwnerUid = u.uid;
+                const skIdx2 = oppTeam.units.findIndex(x => x.summonType === 'mini_skeleton' && x.ownerUid === skOwner.uid && x.hp > 0);
+                if (skIdx2 !== -1) queueVfx({ type: 'float', team: effOppNum, idx: skIdx2, text: '⚓ 心錨標籤!', color: '#e879f9' });
+              }
+            }
+          } else {
+            // 再次釋放：引爆心錨！期間兩回合若對方使用攻擊則觸發反噬
+            queueVfx({ type: 'aoe', color: '#c026d3' });
+            anchoredTargets.forEach(({ side, idx: ai, unit: au }) => {
+              au.mindAnchorOwnerUid = null;
+              const sideTwoCyclesMs = 2 * getTeamCycleMs(side);
+              const sideTwoSec = (sideTwoCyclesMs / 1000).toFixed(1);
+              if (!au.isSplit) {
+                queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: side, toI: ai, color: '#e879f9' });
+                applyDamage(tNum, idx, side, ai, 10, false, { isSingle: true, isPossessRedirect: true });
+              } else {
+                const skIdx = state.battle.teams[side].units.findIndex(x => x.isSummon && x.summonType === 'mini_skeleton' && x.ownerUid === au.uid && x.hp > 0);
+                if (skIdx !== -1) {
+                  queueVfx({ type: 'attack', fromT: tNum, fromI: idx, toT: side, toI: skIdx, color: '#e879f9' });
+                  applyDamage(tNum, idx, side, skIdx, 10, false, { isSingle: true, isPossessRedirect: true });
+                }
+              }
+              if (au.hp > 0 && !au.absorbed) {
+                au.anchorBacklashMs = Math.max(au.anchorBacklashMs, sideTwoCyclesMs);
+                au.anchorBacklashSourceUid = u.uid;
+                if (au.isSummon && au.summonType === 'mini_skeleton' && au.ownerUid) {
+                  const skOwner = state.battle.teams[side].units.find(x => x.uid === au.ownerUid && !x.isSummon && x.hp > 0);
+                  if (skOwner) {
+                    skOwner.anchorBacklashMs = Math.max(skOwner.anchorBacklashMs, sideTwoCyclesMs);
+                    skOwner.anchorBacklashSourceUid = u.uid;
+                  }
+                }
+                const floatI = au.isSplit
+                  ? Math.max(0, state.battle.teams[side].units.findIndex(x => x.summonType === 'mini_skeleton' && x.ownerUid === au.uid && x.hp > 0))
+                  : ai;
+                queueVfx({ type: 'float', team: side, idx: floatI, text: `💥 心錨引爆! 攻擊反噬(${sideTwoSec}s)`, color: '#f472b6' });
+                pushTurnEvent(`👁️💥 ${u.name}《心錨引爆》引爆 ${au.name} 的心錨，造成 10 點震爆傷害並附加「心錨反噬標籤」（持續 2 輪共 ${sideTwoSec} 秒，期間使用攻擊將觸發反噬）！`);
+              } else {
+                pushTurnEvent(`👁️💥 ${u.name}《心錨引爆》引爆心錨，直接震碎擊倒了 ${au.name}！`);
+              }
+            });
+          }
+          break;
+        }
+        case 'witch': {
+          let targetBat = myTeam.units.find(x => x.isSummon && x.summonType === 'bat' && x.ownerUid === u.uid && x.spawnCycle === myTeam.cycleNum && !x.isTempClone && x.hp > 0 && !x.absorbed)
+            || myTeam.units.find(x => x.isSummon && x.summonType === 'bat' && x.ownerUid === u.uid && !x.isTempClone && x.hp > 0 && !x.absorbed)
+            || myTeam.units.find(x => x.isSummon && x.summonType === 'bat' && x.hp > 0 && !x.absorbed);
+
+          if (targetBat) {
+            targetBat.summonType = 'bat_leader';
+            targetBat.name = targetBat.isTempClone ? '蝙蝠首領(克隆)' : '蝙蝠首領';
+            targetBat.hex = '#c084fc';
+            targetBat.maxHp = Math.max(30, targetBat.maxHp + 22);
+            targetBat.hp = Math.min(targetBat.maxHp, targetBat.hp + 22);
+            targetBat.baseHp = 30;
+            targetBat.atk = Math.max(6, targetBat.atk + 2);
+            targetBat.baseAtk = 6;
+            const batIdx = myTeam.units.indexOf(targetBat);
+            queueVfx({ type: 'aoe', color: '#c084fc' });
+            if (batIdx !== -1) queueVfx({ type: 'float', team: tNum, idx: batIdx, text: '🦇👑 進化蝙蝠首領(嘲諷)!', color: '#fde047' });
+            pushTurnEvent(`🦇👑 ${u.name}《血月統御》令場上夜行蝙蝠進化為「蝙蝠首領」（生命值提升至 ${targetBat.hp}、攻擊力 ${targetBat.atk}，並具有強制嘲諷）！`);
+          } else if (u.heroId === 'witch') {
+            u.pendingLeaderBats = (u.pendingLeaderBats || 0) + 1;
+            queueVfx({ type: 'aoe', color: '#c084fc' });
+            queueVfx({ type: 'float', team: tNum, idx, text: `🦇👑 下輪首領就緒(×${u.pendingLeaderBats})`, color: '#e9d5ff' });
+            pushTurnEvent(`🦇👑 ${u.name}《血月統御》蓄滿血月之力！下輪生成的蝙蝠將直接進化為「蝙蝠首領」（30 血、6 攻、強制嘲諷）！`);
+          } else {
+            myTeam.units.push(createSummonUnit('bat_leader', { ownerUid: u.uid, spawnCycle: myTeam.cycleNum }));
+            queueVfx({ type: 'aoe', color: '#c084fc' });
+            pushTurnEvent(`🦇👑 ${u.name} 反向施放《血月統御》，直接喚出 1 隻「蝙蝠首領」（30 血、6 攻、強制嘲諷）！`);
+          }
           break;
         }
       }
@@ -3441,22 +3973,37 @@
       const myTeam = state.battle.teams[tNum];
       const oppTeam = state.battle.teams[oppNum];
       const curAtk = getEffectiveAtk(u, tNum);
+      const myOneCycleMs = getTeamCycleMs(tNum);
       const oppOneCycleMs = getTeamCycleMs(oppNum);
       const oppTwoCyclesMs = 2 * oppOneCycleMs;
-      const myTwoCyclesMs = 2 * getTeamCycleMs(tNum);
+      const myTwoCyclesMs = 2 * myOneCycleMs;
       const oppTwoSec = (oppTwoCyclesMs / 1000).toFixed(1);
       queueVfx({ type: 'aoe', color: h.hex });
 
+      // 單體指向敵方的副技能（攝夢女《噩夢震懾》、心魔《奪舍寄生》）若選中奪舍狀態的心魔，轉移作用於被附身者
+      let effOppNum = oppNum;
+      let effTIdx = tIdx;
+      if (h.id === 'dream_witch' || h.id === 'inner_demon') {
+        const rawTarget = oppTeam.units[tIdx];
+        const possessHost = getActivePossessedEnemy(rawTarget, oppNum);
+        if (possessHost) {
+          pushTurnEvent(`👁️ 【奪舍技能轉移】${u.name} 的《${h.subName}》選中了奪舍狀態的 ${rawTarget.name}，效果直接轉移至被附身者 ${possessHost.unit.name}！`);
+          queueVfx({ type: 'float', team: oppNum, idx: tIdx, text: `👁️ 技能轉移→${possessHost.unit.name}`, color: '#e879f9' });
+          effOppNum = possessHost.team;
+          effTIdx = possessHost.idx;
+        }
+      }
+
       switch (h.id) {
         case 'fire_wizard': {
-          const dmg = Math.round(curAtk * 1.35);
-          pushTurnEvent(`🔥 ${u.name}《烈焰風暴》對敵方全體造成 ${dmg} 點傷害並附加強效灼燒標籤（${oppTwoSec} 秒，每輪扣 5 血）！`);
+          const dmg = Math.round(curAtk * 1.40);
+          pushTurnEvent(`🔥 ${u.name}《烈焰風暴》對敵方全體造成 ${dmg} 點傷害並附加強效灼燒標籤（${oppTwoSec} 秒，每輪扣 6 血）！`);
           oppTeam.units.forEach((eu, ei) => {
             if (eu.hp > 0 && !eu.isSplit && !eu.absorbed) {
               applyDamage(tNum, idx, oppNum, ei, dmg, false);
-              if (eu.hp > 0) {
+              if (eu.hp > 0 && !getActivePossessedEnemy(eu, oppNum) && !getActivePossessedAlly(eu, oppNum)) {
                 eu.burnMs = Math.max(eu.burnMs, oppTwoCyclesMs);
-                eu.burnDmg = 5;
+                eu.burnDmg = 6;
               }
             }
           });
@@ -3464,22 +4011,22 @@
         }
         case 'ice_wizard': {
           addFieldEffect(tNum, 'cold', '❄️ 極寒領域', oppTwoCyclesMs, '#38bdf8', u.uid);
-          pushTurnEvent(`❄️ ${u.name}《極寒領域》對敵方全體造成 5 點傷害並展開極寒領域標籤（${oppTwoSec} 秒）！`);
+          pushTurnEvent(`❄️ ${u.name}《極寒領域》對敵方全體造成 6 點傷害並展開極寒領域標籤（${oppTwoSec} 秒，敵攻降 35% 且封二段）！`);
           oppTeam.units.forEach((eu, ei) => {
-            if (eu.hp > 0 && !eu.isSplit && !eu.absorbed) applyDamage(tNum, idx, oppNum, ei, 5, false);
+            if (eu.hp > 0 && !eu.isSplit && !eu.absorbed) applyDamage(tNum, idx, oppNum, ei, 6, false);
           });
           break;
         }
         case 'earth_wizard': {
-          pushTurnEvent(`🌍 ${u.name}《大地庇護》為己方全體回復 20 點生命值、賦予 20 點護盾標籤（${oppTwoSec} 秒）並清除所有負面標籤！`);
+          pushTurnEvent(`🌍 ${u.name}《大地庇護》為己方全體回復 22 點生命值、賦予 22 點護盾標籤（${oppTwoSec} 秒）並清除所有負面標籤！`);
           myTeam.units.forEach((au, ai) => {
             if (au.hp > 0 && !au.absorbed) {
-              if (!au.isSplit && !(au.isSummon && au.summonType === 'mini_skeleton' && myTeam.units.some(o => o.uid === au.ownerUid && o.isSplit))) {
-                healUnit(tNum, ai, 20);
-                grantShieldTag(tNum, ai, 20);
+              if (!au.isSplit && !(au.isSummon && au.summonType === 'mini_skeleton' && !au.isTempClone && myTeam.units.some(o => o.uid === au.ownerUid && o.isSplit))) {
+                healUnit(tNum, ai, 22);
+                grantShieldTag(tNum, ai, 22);
               } else if (au.isSplit) {
-                healUnit(tNum, ai, 20);
-                grantShieldTag(tNum, ai, 20);
+                healUnit(tNum, ai, 22);
+                grantShieldTag(tNum, ai, 22);
               }
               clearUnitNegativeTags(au);
             }
@@ -3489,9 +4036,9 @@
         }
         case 'inferno_dragon': {
           addFieldEffect(tNum, 'hellfire', '🔥 煉獄火海', oppTwoCyclesMs, '#ef4444', u.uid);
-          pushTurnEvent(`🐉 ${u.name}《煉獄火海》對敵方全體造成 10 點真實傷害並展開煉獄火海標籤（${oppTwoSec} 秒）！`);
+          pushTurnEvent(`🐉 ${u.name}《煉獄火海》對敵方全體造成 12 點真實傷害並展開煉獄火海標籤（${oppTwoSec} 秒，敵承傷 +30%）！`);
           oppTeam.units.forEach((eu, ei) => {
-            if (eu.hp > 0 && !eu.isSplit && !eu.absorbed) applyDamage(tNum, idx, oppNum, ei, 10, false, { ignoreDefense: true, ignoreShield: true });
+            if (eu.hp > 0 && !eu.isSplit && !eu.absorbed) applyDamage(tNum, idx, oppNum, ei, 12, false, { ignoreDefense: true, ignoreShield: true });
           });
           break;
         }
@@ -3499,31 +4046,33 @@
           const drain = Math.min(oppTeam.elx, 3);
           oppTeam.elx -= drain;
           addFieldEffect(tNum, 'emp', '⚡ 電磁干擾', oppTwoCyclesMs, '#94a3b8', u.uid);
-          pushTurnEvent(`🤖 ${u.name}《電磁干擾》對敵方全體造成 6 點傷害、扣除 ${drain} 聖水並展開電磁干擾標籤（${oppTwoSec} 秒）！`);
+          pushTurnEvent(`🤖 ${u.name}《電磁干擾》對敵方全體造成 7 點傷害、扣除 ${drain} 聖水並展開電磁干擾標籤（${oppTwoSec} 秒）！`);
           oppTeam.units.forEach((eu, ei) => {
-            if (eu.hp > 0 && !eu.isSplit && !eu.absorbed) applyDamage(tNum, idx, oppNum, ei, 6, false);
+            if (eu.hp > 0 && !eu.isSplit && !eu.absorbed) applyDamage(tNum, idx, oppNum, ei, 7, false);
           });
           break;
         }
         case 'bowler': {
-          pushTurnEvent(`🪨 ${u.name}《震地巨岩》對敵方全體造成 14 點傷害並附加震懾標籤（${oppTwoSec} 秒，傷害降 35%）！`);
+          pushTurnEvent(`🪨 ${u.name}《震地巨岩》對敵方全體造成 15 點傷害並附加震懾標籤（${oppTwoSec} 秒，傷害降 35%）！`);
           oppTeam.units.forEach((eu, ei) => {
             if (eu.hp > 0 && !eu.absorbed) {
-              if (!eu.isSplit) applyDamage(tNum, idx, oppNum, ei, 14, false);
-              if (eu.hp > 0) eu.dazeMs = Math.max(eu.dazeMs, oppTwoCyclesMs);
+              if (!eu.isSplit) applyDamage(tNum, idx, oppNum, ei, 15, false);
+              if (eu.hp > 0 && !getActivePossessedEnemy(eu, oppNum) && !getActivePossessedAlly(eu, oppNum)) {
+                eu.dazeMs = Math.max(eu.dazeMs, oppTwoCyclesMs);
+              }
             }
           });
           break;
         }
         case 'fire_spirit': {
-          pushTurnEvent(`☄️ ${u.name}《炎魂狂潮》己方全體回 6 血並賦予炎魂狂暴標籤（${(myTwoCyclesMs / 1000).toFixed(1)} 秒，攻擊 +4 且普攻／二段 30% 吸血）！`);
+          pushTurnEvent(`☄️ ${u.name}《炎魂狂潮》己方全體回 7 血並賦予炎魂狂暴標籤（${(myTwoCyclesMs / 1000).toFixed(1)} 秒，攻擊 +4 且普攻／二段 30% 吸血）！`);
           myTeam.units.forEach((au, ai) => {
             if (au.hp > 0 && !au.absorbed) {
-              if (!au.isSplit && !(au.isSummon && au.summonType === 'mini_skeleton' && myTeam.units.some(o => o.uid === au.ownerUid && o.isSplit))) {
-                healUnit(tNum, ai, 6);
+              if (!au.isSplit && !(au.isSummon && au.summonType === 'mini_skeleton' && !au.isTempClone && myTeam.units.some(o => o.uid === au.ownerUid && o.isSplit))) {
+                healUnit(tNum, ai, 7);
                 queueVfx({ type: 'float', team: tNum, idx: ai, text: '🔥 炎魂狂暴!', color: '#fb923c' });
               } else if (au.isSplit) {
-                healUnit(tNum, ai, 6);
+                healUnit(tNum, ai, 7);
               }
               au.rageMs = Math.max(au.rageMs, myTwoCyclesMs);
             }
@@ -3533,23 +4082,28 @@
         }
         case 'ice_spirit': {
           addFieldEffect(tNum, 'ice_barrier', '🧊 冰封結界', oppTwoCyclesMs, '#67e8f9', u.uid);
-          grantShieldTag(tNum, idx, 6);
-          pushTurnEvent(`🧊 ${u.name}《冰封結界》展開（${oppTwoSec} 秒）並獲得 6 點護盾標籤！`);
+          grantShieldTag(tNum, idx, 8);
+          pushTurnEvent(`🧊 ${u.name}《冰封結界》展開（${oppTwoSec} 秒）並獲得 8 點護盾標籤！`);
           break;
         }
         case 'stone_devil': {
-          const dmg = Math.round(curAtk * 1.05);
+          const dmg = Math.round(curAtk * 1.10);
           let totalDealt = 0;
           oppTeam.units.forEach((eu, ei) => {
             if (eu.hp > 0 && !eu.absorbed) {
               if (!eu.isSplit) totalDealt += applyDamage(tNum, idx, oppNum, ei, dmg, false);
-              if (eu.hp > 0) eu.noHealMs = Math.max(eu.noHealMs, oppTwoCyclesMs);
+              if (eu.hp > 0 && !getActivePossessedEnemy(eu, oppNum) && !getActivePossessedAlly(eu, oppNum)) {
+                eu.noHealMs = Math.max(eu.noHealMs, oppTwoCyclesMs);
+              }
             }
           });
-          const healAmt = Math.round(totalDealt * 0.35);
+          const healAmt = Math.round(totalDealt * 0.40);
           myTeam.units.forEach((au, ai) => {
-            if (au.hp > 0 && !au.isSplit && !au.absorbed) healUnit(tNum, ai, healAmt);
-            else if (au.hp > 0 && au.isSplit && !au.absorbed) healUnit(tNum, ai, healAmt);
+            if (au.hp > 0 && !au.isSplit && !au.absorbed && !(au.isSummon && au.summonType === 'mini_skeleton' && !au.isTempClone && myTeam.units.some(o => o.uid === au.ownerUid && o.isSplit))) {
+              healUnit(tNum, ai, healAmt);
+            } else if (au.hp > 0 && au.isSplit && !au.absorbed) {
+              healUnit(tNum, ai, healAmt);
+            }
           });
           syncSkeletonGiantSplitHp(tNum);
           pushTurnEvent(`👹 ${u.name}《暗岩裂隙》群傷並附加禁療標籤（${oppTwoSec} 秒），為全隊回復 ${healAmt} 點生命值！`);
@@ -3561,24 +4115,24 @@
             const tmp = oppMain[0].atk; oppMain[0].atk = oppMain[1].atk; oppMain[1].atk = tmp;
             oppMain.forEach(om => {
               if (om.heroId === 'skeleton_giant') {
-                getOwnedMiniSkeletons(oppNum, om.uid).forEach(sk => { sk.atk = om.atk; });
+                getOwnedMiniSkeletons(oppNum, om.uid, true).forEach(sk => { sk.atk = om.atk; });
               }
             });
             pushTurnEvent(`🤡 ${u.name}《混亂劇場》交換敵方兩名武將攻擊力並隨機強化全隊！`);
           } else {
             addFieldEffect(tNum, 'chaos_single', '🤡 混亂劇場', oppTwoCyclesMs, '#e879f9', u.uid);
-            pushTurnEvent(`🤡 ${u.name}《混亂劇場》展開（${oppTwoSec} 秒，敵傷隨機浮動）並隨機強化全隊！`);
+            pushTurnEvent(`🤡 ${u.name}《混亂劇場》展開（${oppTwoSec} 秒，敵傷隨機浮動 0.60–1.05 倍）並隨機強化全隊！`);
           }
           myTeam.units.forEach((au, ai) => {
             if (au.hp > 0 && !au.absorbed) {
-              if (au.isSummon && au.summonType === 'mini_skeleton' && myTeam.units.some(o => o.uid === au.ownerUid && o.isSplit)) return;
+              if (au.isSummon && au.summonType === 'mini_skeleton' && !au.isTempClone && myTeam.units.some(o => o.uid === au.ownerUid && o.isSplit)) return;
               if (Math.random() < 0.5) {
-                au.atk += 4;
-                if (au.heroId === 'skeleton_giant') getOwnedMiniSkeletons(tNum, au.uid).forEach(sk => { sk.atk = au.atk; });
+                au.atk += 5;
+                if (au.heroId === 'skeleton_giant') getOwnedMiniSkeletons(tNum, au.uid, true).forEach(sk => { sk.atk = au.atk; });
                 const vfxI = au.isSplit ? Math.max(0, myTeam.units.findIndex(x => x.summonType === 'mini_skeleton' && x.ownerUid === au.uid && x.hp > 0)) : ai;
-                queueVfx({ type: 'float', team: tNum, idx: vfxI, text: '攻擊 +4', color: '#fbbf24' });
+                queueVfx({ type: 'float', team: tNum, idx: vfxI, text: '攻擊 +5', color: '#fbbf24' });
               } else {
-                grantShieldTag(tNum, ai, 16);
+                grantShieldTag(tNum, ai, 18);
               }
             }
           });
@@ -3589,9 +4143,13 @@
           pushTurnEvent(`🎯 ${u.name}《火力覆蓋》對敵方全體造成 ${dmg} 點無視護盾傷害，清除防禦標籤並附加禁防禦標籤（${oppTwoSec} 秒）！`);
           oppTeam.units.forEach((eu, ei) => {
             if (eu.hp > 0 && !eu.absorbed) {
-              eu.defendMs = 0;
+              if (!getActivePossessedEnemy(eu, oppNum) && !getActivePossessedAlly(eu, oppNum)) {
+                eu.defendMs = 0;
+              }
               if (!eu.isSplit) applyDamage(tNum, idx, oppNum, ei, dmg, false, { ignoreShield: true });
-              if (eu.hp > 0) eu.noDefendMs = Math.max(eu.noDefendMs, oppTwoCyclesMs);
+              if (eu.hp > 0 && !getActivePossessedEnemy(eu, oppNum) && !getActivePossessedAlly(eu, oppNum)) {
+                eu.noDefendMs = Math.max(eu.noDefendMs, oppTwoCyclesMs);
+              }
             }
           });
           break;
@@ -3611,33 +4169,35 @@
         case 'knight': {
           myTeam.units.forEach((au, ai) => {
             if (au.hp > 0 && !au.absorbed) {
-              const isOwnedSplitSkel = au.isSummon && au.summonType === 'mini_skeleton' && myTeam.units.some(o => o.uid === au.ownerUid && o.isSplit);
+              const isOwnedSplitSkel = au.isSummon && au.summonType === 'mini_skeleton' && !au.isTempClone && myTeam.units.some(o => o.uid === au.ownerUid && o.isSplit);
               if (!isOwnedSplitSkel) {
-                grantShieldTag(tNum, ai, 24);
+                grantShieldTag(tNum, ai, 26);
               }
               au.oathShieldMs = Math.max(au.oathShieldMs, oppTwoCyclesMs);
               clearUnitNegativeTags(au);
             }
           });
-          pushTurnEvent(`🛡️ ${u.name}《聖盾誓約》全隊獲得 24 點護盾標籤與聖盾減傷 40% 標籤（${oppTwoSec} 秒），並清除所有負面標籤！`);
+          pushTurnEvent(`🛡️ ${u.name}《聖盾誓約》全隊獲得 26 點護盾標籤與聖盾減傷 40% 標籤（${oppTwoSec} 秒），並清除所有負面標籤！`);
           break;
         }
         case 'dream_witch': {
-          const targetU = oppTeam.units[tIdx];
+          const targetTeam = state.battle.teams[effOppNum];
+          const targetU = targetTeam.units[effTIdx];
+          const durMs = 2 * getTeamCycleMs(effOppNum);
           if (targetU && targetU.hp > 0) {
-            targetU.backlashMs = Math.max(targetU.backlashMs, oppTwoCyclesMs);
+            targetU.backlashMs = Math.max(targetU.backlashMs, durMs);
             targetU.backlashSourceTeam = tNum;
             targetU.backlashSourceUid = u.uid;
             if (targetU.isSummon && targetU.summonType === 'mini_skeleton' && targetU.ownerUid) {
-              const owner = oppTeam.units.find(x => x.uid === targetU.ownerUid && x.isSplit);
+              const owner = targetTeam.units.find(x => x.uid === targetU.ownerUid && x.isSplit);
               if (owner) {
-                owner.backlashMs = Math.max(owner.backlashMs, oppTwoCyclesMs);
+                owner.backlashMs = Math.max(owner.backlashMs, durMs);
                 owner.backlashSourceTeam = tNum;
                 owner.backlashSourceUid = u.uid;
               }
             }
-            pushTurnEvent(`🌙 ${u.name}《噩夢震懾》令 ${targetU.name} 附加「衰弱反噬標籤」（持續 ${oppTwoSec} 秒）！`);
-            queueVfx({ type: 'float', team: oppNum, idx: tIdx, text: '🌙 衰弱反噬!', color: '#818cf8' });
+            pushTurnEvent(`🌙 ${u.name}《噩夢震懾》令 ${targetU.name} 附加「衰弱反噬標籤」（持續 ${(durMs / 1000).toFixed(1)} 秒）！`);
+            queueVfx({ type: 'float', team: effOppNum, idx: effTIdx, text: '🌙 衰弱反噬!', color: '#818cf8' });
           }
           break;
         }
@@ -3652,8 +4212,8 @@
           const summonCount = recyclables.length;
           if (summonCount > 0) {
             recyclables.forEach(su => { su.hp = 0; su.absorbed = true; });
-            const healAmt = summonCount * 10;
-            const shAmt = summonCount * 6;
+            const healAmt = summonCount * 11;
+            const shAmt = summonCount * 7;
             myTeam.units.forEach((au, ai) => {
               if (!au.isSummon && au.hp > 0) {
                 healUnit(tNum, ai, healAmt);
@@ -3678,7 +4238,7 @@
             myTeam.units.push(sk);
           }
           if (u.isSplit) syncSkeletonGiantSplitHp(tNum);
-          const totalCount = getOwnedMiniSkeletons(tNum, u.uid).length;
+          const totalCount = getOwnedMiniSkeletons(tNum, u.uid, false).length;
           pushTurnEvent(`☠️ ${u.name}《骸骨增援》釋放 4 隻小骷髏（每隻 ${eachHp} 血、${skelAtk} 攻，場上共 ${totalCount} 隻），自身不損生命！`);
           break;
         }
@@ -3687,7 +4247,7 @@
           let extendedCount = 0;
           let clearedCount = 0;
 
-          // 1. 延長所有我方使用的標籤（我方正面的護盾／防禦／增益標籤）
+          // 1. 延長所有我方使用的標籤（含護盾／防禦／增益／奪舍寄生／克隆體標籤）
           myTeam.units.forEach(au => {
             if (au.hp <= 0 || au.absorbed) return;
             if (au.shield > 0 && au.shieldMs > 0) { au.shieldMs += extMs; extendedCount++; }
@@ -3696,6 +4256,8 @@
             if (au.ghostMs > 0) { au.ghostMs += extMs; extendedCount++; }
             if (au.rageMs > 0) { au.rageMs += extMs; extendedCount++; }
             if (au.monsterRageMs > 0) { au.monsterRageMs += extMs; extendedCount++; }
+            if (au.possessEnemyMs > 0 && au.possessingEnemyUid) { au.possessEnemyMs += extMs; extendedCount++; }
+            if (au.isTempClone && au.cloneRemainMs > 0) { au.cloneRemainMs += extMs; extendedCount++; }
           });
 
           // 2. 延長我方展開的戰場領域標籤
@@ -3706,7 +4268,7 @@
             }
           });
 
-          // 3. 延長我方施加在敵方單位上的負面標籤
+          // 3. 延長我方施加在敵方單位上的負面標籤（含心錨反噬標籤）
           oppTeam.units.forEach(eu => {
             if (eu.hp <= 0 || eu.absorbed) return;
             if (eu.burnMs > 0) { eu.burnMs += extMs; extendedCount++; }
@@ -3715,9 +4277,10 @@
             if (eu.noHealMs > 0) { eu.noHealMs += extMs; extendedCount++; }
             if (eu.noDefendMs > 0) { eu.noDefendMs += extMs; extendedCount++; }
             if (eu.backlashMs > 0) { eu.backlashMs += extMs; extendedCount++; }
+            if (eu.anchorBacklashMs > 0) { eu.anchorBacklashMs += extMs; extendedCount++; }
           });
 
-          // 4. 刪除我方承受的所有負面標籤（含單位負面標籤與敵方施加的負面領域標籤）
+          // 4. 刪除我方承受的所有負面標籤（含單位負面標籤、心錨標籤與敵方施加的負面領域標籤）
           myTeam.units.forEach(au => {
             if (au.hp <= 0 || au.absorbed) return;
             clearedCount += clearUnitNegativeTags(au);
@@ -3730,6 +4293,92 @@
 
           pushTurnEvent(`⏳ ${u.name}《時間延展》將所有我方使用的標籤（共 ${extendedCount} 項）各延長 ${(extMs / 1000).toFixed(1)} 秒，並刪除我方承受的 ${clearedCount} 項負面標籤！`);
           queueVfx({ type: 'float', team: tNum, idx, text: `⏳ 延展+${(extMs / 1000).toFixed(0)}s ＆ 淨化!`, color: '#22d3ee' });
+          break;
+        }
+        case 'relax_bear': {
+          const curHost = getActivePossessedAlly(u, tNum);
+          if (curHost) {
+            u.possessingAllyUid = null;
+            pushTurnEvent(`🧸 ${u.name} 再次開啟《絨毛附身》，取消對 ${curHost.unit.name} 的附身並重返戰場前線！`);
+            queueVfx({ type: 'float', team: tNum, idx, text: '🧸 取消附身!', color: '#fbbf24' });
+          } else {
+            const candidates = myTeam.units.filter(x => !x.isSummon && x.uid !== u.uid && x.hp > 0 && !x.absorbed && x.possessingAllyUid !== u.uid);
+            if (candidates.length > 0) {
+              const pickedAlly = candidates[randInt(0, candidates.length - 1)];
+              u.possessingAllyUid = pickedAlly.uid;
+              pushTurnEvent(`🧸✨ ${u.name}《絨毛附身》附身於隊友 ${pickedAlly.name} 身上並進入「無法被選中」狀態！（若被附身隊友陣亡，${u.name} 將同時陣亡）`);
+              queueVfx({ type: 'float', team: tNum, idx, text: `🧸 附身→${pickedAlly.name}`, color: '#f59e0b' });
+              applyRelaxBearBlessing(tNum, u);
+            } else {
+              pushTurnEvent(`🧸 ${u.name} 嘗試開啟《絨毛附身》，但場上無可附身的存活隊友英雄！`);
+            }
+          }
+          break;
+        }
+        case 'inner_demon': {
+          if (effOppNum === tNum) {
+            pushTurnEvent(`👁️ ${u.name} 的《奪舍寄生》遭敵方奪舍折射回己方陣營，無法寄生己方隊友！`);
+            break;
+          }
+          const targetEnemy = state.battle.teams[effOppNum].units[effTIdx];
+          if (targetEnemy && targetEnemy.hp > 0 && !targetEnemy.absorbed) {
+            u.possessingEnemyUid = targetEnemy.uid;
+            u.possessEnemyMs = oppTwoCyclesMs;
+            pushTurnEvent(`👁️🔮 ${u.name}《奪舍寄生》附身於敵方 ${targetEnemy.name} 身上（持續 ${oppTwoSec} 秒）：${u.name} 進入完全「無敵」狀態但仍顯示實體，期間被攻擊或技能選中將全數轉嫁作用於 ${targetEnemy.name}！`);
+            queueVfx({ type: 'float', team: tNum, idx, text: `👁️ 奪舍無敵(${oppTwoSec}s)`, color: '#e879f9' });
+            queueVfx({ type: 'float', team: effOppNum, idx: effTIdx, text: `👁️ 遭心魔奪舍!`, color: '#c026d3' });
+          }
+          break;
+        }
+        case 'witch': {
+          const originals = myTeam.units.filter(x => x.isSummon && x.hp > 0 && !x.absorbed);
+          if (originals.length > 0) {
+            const cloneDurSec = (myOneCycleMs / 1000).toFixed(1);
+            originals.forEach(orig => {
+              const clone = {
+                ...createBaseTagFields(),
+                uid: 's_' + (uidCounter++),
+                ownerUid: orig.ownerUid,
+                heroId: orig.heroId,
+                name: orig.name.includes('(克隆)') ? orig.name : `${orig.name}(克隆)`,
+                avatar: orig.avatar,
+                hex: orig.hex,
+                isSummon: true,
+                summonType: orig.summonType,
+                isSplit: false,
+                absorbed: false,
+                canAct: orig.canAct,
+                hp: orig.hp,
+                maxHp: orig.maxHp,
+                atk: orig.atk,
+                baseHp: orig.baseHp,
+                baseAtk: orig.baseAtk,
+                agi: 0, baseAgi: 0, bonusAgiAccum: 0,
+                bonusAtkAccum: 0,
+                prevRoundDidAttack: false,
+                shieldElxBonusTriggered: false,
+                tempAtkBonus: orig.tempAtkBonus || 0,
+                shield: orig.shieldMs > 0 ? orig.shield : 0,
+                shieldMs: orig.shieldMs > 0 ? orig.shieldMs : 0,
+                defendMs: orig.defendMs || 0,
+                rageMs: orig.rageMs || 0,
+                monsterRageMs: orig.monsterRageMs || 0,
+                oathShieldMs: orig.oathShieldMs || 0,
+                limbKey: orig.limbKey || null,
+                spawnCycle: myTeam.cycleNum,
+                isTempClone: true,
+                cloneRemainMs: myOneCycleMs
+              };
+              myTeam.units.push(clone);
+            });
+            if (myTeam.units.some(x => x.isSummon && x.summonType === 'boar' && x.hp > 0)) {
+              syncBoarStats(tNum);
+            }
+            pushTurnEvent(`🦇🪞 ${u.name}《魔影克隆》瞬間克隆場上全部 ${originals.length} 隻己方召喚物（克隆體存在 1 輪共 ${cloneDurSec} 秒）！`);
+            queueVfx({ type: 'float', team: tNum, idx, text: `🪞 克隆 ×${originals.length} (${cloneDurSec}s)!`, color: '#e9d5ff' });
+          } else {
+            pushTurnEvent(`🦇 ${u.name} 施放《魔影克隆》，但場上尚無可克隆的召喚物！`);
+          }
           break;
         }
       }
@@ -3788,7 +4437,8 @@
     }
 
     function showRoundSettlementModal() {
-      const b = state.battle;
+      const b = state?.battle;
+      if (!b || !b.roundScores) return;
       const meta = MODE_META[state.roomMode];
       const isFinal = state.phase === 'match_end';
       const wText = b.winner === 0 ? '雙方平手！' : `${state.players[b.winner].name} 獲勝！`;
@@ -3827,12 +4477,12 @@
         ` : ''}
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <button onclick="openRoundHistoryModal(${state.round - 1})" class="btn btn-cyan">📜 查看戰鬥紀錄</button>
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;gap:8px;align-items:center;">
             ${isFinal
               ? `<button onclick="returnToLobby()" class="btn btn-primary">🏠 返回大廳</button>`
               : (canAdvance
-                  ? `<button onclick="proceedNextRound()" class="btn btn-primary">➡️ 進入第 ${state.round + 1} 場選角</button>`
-                  : `<span style="font-size:12px;color:var(--text-muted);">等待房主開啟下一場...</span>`)
+                  ? `<button onclick="proceedNextRound(${state.round})" class="btn btn-primary">➡️ 進入第 ${state.round + 1} 場選角</button>`
+                  : `<button onclick="guestRequestNextRound(${state.round})" class="btn btn-primary">➡️ 進入第 ${state.round + 1} 場選角</button>`)
             }
           </div>
         </div>
@@ -3840,11 +4490,24 @@
       openModal('roundModal');
     }
 
-    function proceedNextRound() {
+    function proceedNextRound(expectedRound) {
+      if (!state || state.phase !== 'round_end') return;
+      if (expectedRound !== undefined && state.round !== expectedRound) return;
       closeModal('roundModal');
       state.round += 1;
       enterSelectView();
       pushStateToGuest(true);
+      if (gameMode === 'online' && myRole === 1) {
+        setTimeout(() => { if (state) pushStateToGuest(true); }, 200);
+      }
+    }
+
+    function guestRequestNextRound(fromRound) {
+      if (!state) return;
+      playSfx('lock');
+      sendIntentToHost({ kind: 'NEXT_ROUND', fromRound });
+      sendIntentToHost({ kind: 'REQUEST_SYNC' });
+      showToast('🔄 正在同步開啟下一場選角...', '#22d3ee');
     }
 
     /* =========================================================================
@@ -3934,6 +4597,7 @@
 
       [1, 2].forEach(tNum => {
         const team = b.teams[tNum];
+        const otherSide = tNum === 1 ? 2 : 1;
         const isMySide = (tNum === myT);
         const sideColor = tNum === 1 ? 'var(--cyan)' : 'var(--rose)';
         const sidebar = document.getElementById(`p${tNum}Sidebar`);
@@ -3948,14 +4612,17 @@
           if (u.absorbed) return '';
           if (u.isSummon && u.summonType === 'mini_skeleton') miniSkelSeq++;
           const displayName = (u.isSummon && u.summonType === 'mini_skeleton') ? `${u.name} #${miniSkelSeq}` : u.name;
-          const ownedSkels = (!u.isSummon && u.heroId === 'skeleton_giant') ? getOwnedMiniSkeletons(tNum, u.uid) : [];
+          const ownedSkels = (!u.isSummon && u.heroId === 'skeleton_giant') ? getOwnedMiniSkeletons(tNum, u.uid, false) : [];
+          const allSwarmSkels = (!u.isSummon && u.heroId === 'skeleton_giant') ? getOwnedMiniSkeletons(tNum, u.uid, true) : [];
 
           const hpPct = Math.max(0, Math.min(100, (u.hp / Math.max(1, u.maxHp)) * 100));
           const isDead = u.hp <= 0;
           const isSelectedAlly = isMySide && idx === selectedAllyIdx && !isDead;
           const isSelectedTarget = !isMySide && idx === selectedEnemyIdx && !isDead;
           const untargetable = !isMySide && !isUnitTargetableBySingle(tNum, idx) && !isDead;
-          const isElephantTaunt = u.isSummon && u.summonType === 'elephant' && !isDead;
+          const isUnitTaunting = isTauntUnit(u) && !isDead;
+          const allyHost = !isDead ? getActivePossessedAlly(u, tNum) : null;
+          const enemyHost = !isDead ? getActivePossessedEnemy(u, tNum) : null;
 
           const shieldVal = u.isSplit
             ? ownedSkels.reduce((s, x) => s + (x.shieldMs > 0 ? x.shield : 0), 0)
@@ -3965,22 +4632,66 @@
             : u.shieldMs;
 
           const tags = [];
-          if (u.isSummon) tags.push(`<span class="status-tag" style="background:rgba(245,158,11,0.28);color:#fde68a;">${u.summonType === 'mini_skeleton' ? '💀 骨海圍攻' : '召喚物'}</span>`);
+          if (u.isSummon && !u.isTempClone) {
+            tags.push(`<span class="status-tag" style="background:rgba(245,158,11,0.28);color:#fde68a;">${u.summonType === 'mini_skeleton' ? '💀 骨海圍攻' : '召喚物'}</span>`);
+          }
+          if (!isDead && u.isTempClone && u.cloneRemainMs > 0) {
+            tags.push(`<span class="status-tag" style="background:rgba(192,132,252,0.34);color:#f3e8ff;">🪞 克隆體 (<span data-utag="${tNum}_${idx}_cloneRemainMs">${(u.cloneRemainMs / 1000).toFixed(1)}s</span>)</span>`);
+          }
           if (!u.isSummon && u.heroId === 'skeleton_giant' && !isDead) {
             if (u.isSplit) tags.push(`<span class="status-tag" style="background:rgba(203,213,225,0.3);color:#f8fafc;">☠️ 分裂中(${ownedSkels.length}隻)</span>`);
-            else if (ownedSkels.length > 0) tags.push(`<span class="status-tag" style="background:rgba(203,213,225,0.22);color:#e2e8f0;">💀 麾下 ${ownedSkels.length} 隻</span>`);
+            else if (allSwarmSkels.length > 0) tags.push(`<span class="status-tag" style="background:rgba(203,213,225,0.22);color:#e2e8f0;">💀 麾下 ${allSwarmSkels.length} 隻</span>`);
             tags.push(`<span class="status-tag" style="background:rgba(16,185,129,0.25);color:#6ee7b7;">${u.selfDeathPassiveUsed ? '亡骸遺志(已觸發)' : '☠️ 被動：亡骸遺志'}</span>`);
+          }
+          if (!u.isSummon && u.heroId === 'witch' && !isDead) {
+            tags.push(`<span class="status-tag" style="background:rgba(168,85,247,0.28);color:#e9d5ff;">🦇 被動：夜蝠湧現</span>`);
+            if ((u.pendingLeaderBats || 0) > 0) {
+              tags.push(`<span class="status-tag" style="background:rgba(250,204,21,0.32);color:#fef08a;">🦇👑 下輪首領×${u.pendingLeaderBats}</span>`);
+            }
           }
           if (!u.isSummon && u.bonusAgiAccum > 0 && !isDead) {
             tags.push(`<span class="status-tag" style="background:rgba(34,211,238,0.28);color:#a5f3fc;">⏳ 加速靈動 +${u.bonusAgiAccum}</span>`);
           }
-          if (u.summonType === 'elephant' && !isDead) tags.push(`<span class="status-tag" style="background:rgba(245,158,11,0.4);color:#fef08a;">🐘 咆哮嘲諷</span>`);
+          if (u.summonType === 'elephant' && !isDead) tags.push(`<span class="status-tag" style="background:rgba(245,158,11,0.42);color:#fef08a;">🐘 咆哮嘲諷</span>`);
+          if (u.summonType === 'limb_puppet' && !isDead) tags.push(`<span class="status-tag" style="background:rgba(245,158,11,0.45);color:#fef08a;">🦾 傀儡嘲諷</span>`);
+          if (u.summonType === 'bat_leader' && !isDead) tags.push(`<span class="status-tag" style="background:rgba(192,132,252,0.45);color:#fef08a;">🦇👑 首領嘲諷</span>`);
           if (u.summonType === 'wolf' && !isDead) tags.push(`<span class="status-tag" style="background:rgba(249,115,22,0.35);color:#fed7aa;">🐺 己方狂暴</span>`);
           if (u.summonType === 'boar' && !isDead && boarCount > 1) tags.push(`<span class="status-tag" style="background:rgba(234,179,8,0.35);color:#fef08a;">🐗 指數強化</span>`);
           if (u.summonType === 'ghost_guard') tags.push(`<span class="status-tag" style="background:rgba(45,212,191,0.28);color:#99f6e4;">每輪全體 1 傷</span>`);
           if (!u.isSummon && u.heroId === 'dream_witch' && cloneCount > 0 && !isDead) tags.push(`<span class="status-tag" style="background:rgba(129,140,248,0.32);color:#e0e7ff;">🪞 幻影 +${cloneCount * 3} 攻</span>`);
           if (!u.isSummon && wolfCount > 0 && !isDead) tags.push(`<span class="status-tag" style="background:rgba(249,115,22,0.3);color:#fed7aa;">🐺 狼犬 +${wolfCount * 2} 攻</span>`);
           if (u.prevRoundDidAttack && !isDead && u.canAct) tags.push(`<span class="status-tag" style="background:rgba(251,191,36,0.3);color:#fde047;">⚡ 二段就緒</span>`);
+
+          // 鬆弛熊附身與心魔奪舍／心錨狀態標籤
+          if (allyHost) {
+            tags.push(`<span class="status-tag" style="background:rgba(245,158,11,0.38);color:#fef08a;">🧸 附身→${allyHost.unit.name}(不可選中)</span>`);
+          }
+          if (!isDead) {
+            const attachedBears = team.units.filter(x => !x.isSummon && x.hp > 0 && x.possessingAllyUid === u.uid);
+            if (attachedBears.length > 0) {
+              tags.push(`<span class="status-tag" style="background:rgba(245,158,11,0.3);color:#fde68a;">🧸 受鬆弛熊附身(亡則同亡)</span>`);
+            }
+          }
+          if (enemyHost) {
+            tags.push(`<span class="status-tag" style="background:rgba(192,38,211,0.4);color:#f5d0fe;">👁️ 奪舍無敵→${enemyHost.unit.name} (<span data-utag="${tNum}_${idx}_possessEnemyMs">${(u.possessEnemyMs / 1000).toFixed(1)}s</span>)</span>`);
+          }
+          if (!isDead) {
+            const enemyParasites = b.teams[otherSide].units.filter(x => x.hp > 0 && (x.possessEnemyMs || 0) > 0 && x.possessingEnemyUid === u.uid);
+            if (enemyParasites.length > 0) {
+              tags.push(`<span class="status-tag" style="background:rgba(192,38,211,0.32);color:#f5d0fe;">👁️ 遭心魔寄生(代受傷害)</span>`);
+            }
+          }
+          if (!isDead && u.mindAnchorOwnerUid) {
+            const casterAlive = [1, 2].some(s => b.teams[s].units.some(c => c.uid === u.mindAnchorOwnerUid && c.hp > 0));
+            if (casterAlive) {
+              tags.push(`<span class="status-tag" style="background:rgba(217,70,239,0.36);color:#fae8ff;">⚓ 心錨標籤(待引爆)</span>`);
+            } else {
+              u.mindAnchorOwnerUid = null;
+            }
+          }
+          if (!isDead && u.anchorBacklashMs > 0) {
+            tags.push(`<span class="status-tag" style="background:rgba(236,72,153,0.4);color:#fbcfe8;">💥 心錨攻反噬 (<span data-utag="${tNum}_${idx}_anchorBacklashMs">${(u.anchorBacklashMs / 1000).toFixed(1)}s</span>)</span>`);
+          }
 
           // 即時倒數標籤（正面與負面）
           if (!isDead && shieldVal > 0 && effShieldMs > 0) {
@@ -3996,7 +4707,7 @@
             tags.push(`<span class="status-tag" style="background:rgba(45,212,191,0.3);color:#99f6e4;">👻 幽靈 (<span data-utag="${tNum}_${idx}_ghostMs">${(u.ghostMs / 1000).toFixed(1)}s</span>)</span>`);
           }
           if (!isDead && u.rageMs > 0) {
-            tags.push(`<span class="status-tag" style="background:rgba(249,115,22,0.32);color:#fed7aa;">🔥 炎魂狂暴 (<span data-utag="${tNum}_${idx}_rageMs">${(u.rageMs / 1000).toFixed(1)}s</span>)</span>`);
+            tags.push(`<span class="status-tag" style="background:rgba(249,115,22,0.32);color:#fed7aa;">🔥 狂暴 (<span data-utag="${tNum}_${idx}_rageMs">${(u.rageMs / 1000).toFixed(1)}s</span>)</span>`);
           }
           if (!isDead && u.monsterRageMs > 0) {
             tags.push(`<span class="status-tag" style="background:rgba(132,204,22,0.32);color:#ecfccb;">🦖 嗜血狂怒 (<span data-utag="${tNum}_${idx}_monsterRageMs">${(u.monsterRageMs / 1000).toFixed(1)}s</span>)</span>`);
@@ -4020,19 +4731,20 @@
             tags.push(`<span class="status-tag" style="background:rgba(16,185,129,0.3);color:#a7f3d0;">🎯 禁防禦 (<span data-utag="${tNum}_${idx}_noDefendMs">${(u.noDefendMs / 1000).toFixed(1)}s</span>)</span>`);
           }
 
-          const atkLabel = (!u.isSummon && u.heroId === 'skeleton_giant' && ownedSkels.length > 0)
-            ? (u.isSplit ? `${u.atk}×${ownedSkels.length}` : `${getEffectiveAtk(u, tNum)}+${u.atk}×${ownedSkels.length}`)
+          const atkLabel = (!u.isSummon && u.heroId === 'skeleton_giant' && allSwarmSkels.length > 0)
+            ? (u.isSplit ? `${u.atk}×${allSwarmSkels.length}` : `${getEffectiveAtk(u, tNum)}+${u.atk}×${allSwarmSkels.length}`)
             : getEffectiveAtk(u, tNum);
 
           let rightBadge = '';
           if (isDead) rightBadge = '<span class="role-badge role-輸出">陣亡</span>';
-          else if (isSelectedAlly) rightBadge = `<span class="role-badge role-坦克">${u.isSplit ? '指揮骨海' : '出招中'}</span>`;
-          else if (isSelectedTarget) rightBadge = '<span class="role-badge role-輸出">🎯 目標</span>';
+          else if (isSelectedAlly) rightBadge = `<span class="role-badge role-坦克">${u.isSplit ? '指揮骨海' : (allyHost ? '附身出招' : '出招中')}</span>`;
+          else if (isSelectedTarget) rightBadge = `<span class="role-badge role-輸出">${enemyHost ? '🎯 奪舍實體' : '🎯 目標'}</span>`;
           else if (u.isSplit && !isMySide) rightBadge = '<span class="role-badge role-召喚物">已分裂</span>';
-          else if (untargetable) rightBadge = '<span class="role-badge role-控制">不可選中</span>';
+          else if (untargetable) rightBadge = `<span class="role-badge role-控制">${allyHost ? '附身中' : '不可選中'}</span>`;
+          else if (enemyHost && !isMySide) rightBadge = '<span class="role-badge role-刺客">奪舍實體</span>';
 
           return `
-            <div onclick="selectBattleHero(${tNum}, ${idx})" class="hero-unit-card ${u.isSummon ? 'summon-card' : ''} ${isElephantTaunt ? 'taunt-glow' : ''} ${isSelectedAlly ? 'active-ally' : ''} ${isSelectedTarget ? 'active-target' : ''} ${isDead ? 'dead' : ''} ${untargetable ? 'untargetable' : ''}" style="${u.summonType === 'mini_skeleton' ? 'padding:5px 7px;gap:3px;' : ''}">
+            <div onclick="selectBattleHero(${tNum}, ${idx})" class="hero-unit-card ${u.isSummon ? 'summon-card' : ''} ${isUnitTaunting ? 'taunt-glow' : ''} ${isSelectedAlly ? 'active-ally' : ''} ${isSelectedTarget ? 'active-target' : ''} ${isDead ? 'dead' : ''} ${untargetable ? 'untargetable' : ''}" style="${u.summonType === 'mini_skeleton' ? 'padding:5px 7px;gap:3px;' : ''}">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
                 <div style="display:flex;align-items:center;gap:6px;min-width:0;">
                   <span style="font-size:${u.summonType === 'mini_skeleton' ? '15px' : '18px'};">${u.avatar}</span>
@@ -4114,13 +4826,14 @@
 
       const dblSt = getDoubleAttackStatus(myT, selectedAllyIdx);
       const usedDbl = activeUnit ? myTeam.usedDoubleUidsThisCycle.includes(activeUnit.uid) : false;
-      const myOwnedSkels = (activeUnit && !activeUnit.isSummon) ? getOwnedMiniSkeletons(myT, activeUnit.uid) : [];
+      const myPermSkels = (activeUnit && !activeUnit.isSummon) ? getOwnedMiniSkeletons(myT, activeUnit.uid, false) : [];
+      const myAllSkels = (activeUnit && !activeUnit.isSummon) ? getOwnedMiniSkeletons(myT, activeUnit.uid, true) : [];
 
       document.getElementById('btnActAttack').disabled = noAp || usedDbl;
       const atkSubEl = document.querySelector('#btnActAttack .act-btn-sub');
       if (atkSubEl) {
-        atkSubEl.textContent = myOwnedSkels.length > 0
-          ? (activeUnit.isSplit ? `💀 全體 ${myOwnedSkels.length} 隻小骷髏同時圍攻` : `本體與 ${myOwnedSkels.length} 隻小骷髏同時出擊`)
+        atkSubEl.textContent = myAllSkels.length > 0
+          ? (activeUnit.isSplit ? `💀 全體 ${myAllSkels.length} 隻小骷髏同時圍攻` : `本體與 ${myAllSkels.length} 隻小骷髏同時出擊`)
           : '基礎攻擊力 100% 傷害';
       }
 
@@ -4145,27 +4858,59 @@
         document.getElementById('btnS2SubText').textContent = '召喚物可執行攻擊或防禦標籤';
       } else {
         const h = getHero(activeUnit.heroId);
+        if (!getActivePossessedAlly(activeUnit, myT)) activeUnit.possessingAllyUid = null;
         const s1Cost = getMainSkillCost(activeUnit, myT);
         const s2Cost = getSubSkillCost(activeUnit, myT);
         const druidNeedsSummon = h.id === 'druid' && !myTeam.units.some(x => isRecyclableSummon(myT, x));
+        const bearLowHp = h.id === 'relax_bear' && activeUnit.hp < 5;
+        const bearHost = h.id === 'relax_bear' ? getActivePossessedAlly(activeUnit, myT) : null;
+        const bearNeedsAlly = h.id === 'relax_bear' && !bearHost && !myTeam.units.some(x => !x.isSummon && x.uid !== activeUnit.uid && x.hp > 0 && !x.absorbed);
+        const witchSummonCnt = h.id === 'witch' ? myTeam.units.filter(x => x.isSummon && x.hp > 0 && !x.absorbed).length : 0;
+        const witchNeedsSummon = h.id === 'witch' && witchSummonCnt === 0;
 
-        document.getElementById('btnActSkill1').disabled = noAp || myTeam.elx < s1Cost;
+        document.getElementById('btnActSkill1').disabled = noAp || myTeam.elx < s1Cost || bearLowHp;
         if (h.id === 'skeleton_giant') {
           document.getElementById('btnS1Title').textContent = activeUnit.isSplit
-            ? `✨ 《${h.mainName}》(合體${myOwnedSkels.length}隻)`
+            ? `✨ 《${h.mainName}》(合體${myPermSkels.length}隻)`
             : `✨ 《${h.mainName}》(分裂10隻)`;
         } else if (h.id === 'time_traveler') {
           document.getElementById('btnS1Title').textContent = `✨ 《${h.mainName}》(靈動${activeUnit.agi}→${activeUnit.agi + 2})`;
+        } else if (h.id === 'relax_bear') {
+          document.getElementById('btnS1Title').textContent = `✨ 《${h.mainName}》(傀儡嘲諷)`;
+        } else if (h.id === 'inner_demon') {
+          const hasActiveAnchor = [1, 2].some(s => b.teams[s].units.some(xu => xu.hp > 0 && !xu.absorbed && xu.mindAnchorOwnerUid === activeUnit.uid));
+          document.getElementById('btnS1Title').textContent = hasActiveAnchor
+            ? `✨ 《引爆心錨》(攻反噬)`
+            : `✨ 《心錨引爆》(設心錨)`;
+        } else if (h.id === 'witch') {
+          const hasRawBat = myTeam.units.some(x => x.isSummon && x.summonType === 'bat' && x.hp > 0 && !x.absorbed);
+          document.getElementById('btnS1Title').textContent = hasRawBat
+            ? `✨ 《${h.mainName}》(進化首領)`
+            : `✨ 《${h.mainName}》(預約首領)`;
         } else {
           document.getElementById('btnS1Title').textContent = `✨ 《${h.mainName}》`;
         }
-        document.getElementById('btnS1CostBadge').textContent = `消耗 ${s1Cost} 聖水`;
+        document.getElementById('btnS1CostBadge').textContent = bearLowHp ? '生命不足' : `消耗 ${s1Cost} 聖水`;
         document.getElementById('btnS1SubText').textContent = h.mainDesc;
 
-        document.getElementById('btnActSkill2').disabled = noAp || !meta.unlockSub || myTeam.elx < s2Cost || druidNeedsSummon;
-        document.getElementById('btnS2Title').textContent = meta.unlockSub ? `🌟 《${h.subName}》` : '🌟 副技能';
-        document.getElementById('btnS2CostBadge').textContent = meta.unlockSub ? (druidNeedsSummon ? '需有召喚物' : `消耗 ${s2Cost} 聖水`) : '🔒 雙武將解鎖';
-        document.getElementById('btnS2SubText').textContent = meta.unlockSub ? h.subDesc : '僅雙武將模式解鎖';
+        document.getElementById('btnActSkill2').disabled = noAp || !meta.unlockSub || myTeam.elx < s2Cost || druidNeedsSummon || bearNeedsAlly || witchNeedsSummon;
+        if (!meta.unlockSub) {
+          document.getElementById('btnS2Title').textContent = '🌟 副技能';
+          document.getElementById('btnS2CostBadge').textContent = '🔒 雙武將解鎖';
+          document.getElementById('btnS2SubText').textContent = '僅雙武將模式解鎖';
+        } else {
+          if (h.id === 'relax_bear') {
+            document.getElementById('btnS2Title').textContent = bearHost ? `🌟 《取消附身》` : `🌟 《${h.subName}》`;
+            document.getElementById('btnS2CostBadge').textContent = bearHost ? '消耗 0 聖水' : (bearNeedsAlly ? '需存活隊友' : `消耗 ${s2Cost} 聖水`);
+          } else if (h.id === 'witch') {
+            document.getElementById('btnS2Title').textContent = witchSummonCnt > 0 ? `🌟 《${h.subName}》(×${witchSummonCnt})` : `🌟 《${h.subName}》`;
+            document.getElementById('btnS2CostBadge').textContent = witchNeedsSummon ? '需有召喚物' : `消耗 ${s2Cost} 聖水`;
+          } else {
+            document.getElementById('btnS2Title').textContent = `🌟 《${h.subName}》`;
+            document.getElementById('btnS2CostBadge').textContent = druidNeedsSummon ? '需有召喚物' : `消耗 ${s2Cost} 聖水`;
+          }
+          document.getElementById('btnS2SubText').textContent = h.subDesc;
+        }
       }
 
       document.getElementById('btnOpenShop').disabled = !!b.finishing;
@@ -4238,12 +4983,12 @@
         const parts = el.getAttribute('data-utag').split('_');
         const tNum = Number(parts[0]);
         const uIdx = Number(parts[1]);
-        const prop = parts[2];
+        const prop = parts.slice(2).join('_');
         const u = b.teams[tNum]?.units[uIdx];
         if (!u) return;
         let ms = u[prop] || 0;
         if (prop === 'shieldMs' && u.isSplit) {
-          ms = getOwnedMiniSkeletons(tNum, u.uid).reduce((m, x) => Math.max(m, x.shield > 0 ? x.shieldMs : 0), 0);
+          ms = getOwnedMiniSkeletons(tNum, u.uid, false).reduce((m, x) => Math.max(m, x.shield > 0 ? x.shieldMs : 0), 0);
         }
         el.textContent = (Math.max(0, ms) / 1000).toFixed(1) + 's';
       });
@@ -4256,7 +5001,7 @@
     }
 
     /* =========================================================================
-       11. 60FPS 實時靈動引擎主迴圈與 HTML5 動態戰場（支援 10+ 小骷髏與無上限召喚物陣列）
+       11. 60FPS 實時靈動引擎主迴圈與 HTML5 動態戰場（附身依附、心魔奪舍靈線、統一嘲諷光環）
        ========================================================================= */
     const canvas = document.getElementById('battleCanvas');
     const ctx = canvas.getContext('2d');
@@ -4273,15 +5018,23 @@
 
     const UNIT_TIMED_TAG_KEYS = [
       'shieldMs', 'defendMs', 'ghostMs', 'rageMs', 'monsterRageMs', 'oathShieldMs',
-      'burnMs', 'dazeMs', 'noDoubleMs', 'noHealMs', 'noDefendMs', 'backlashMs'
+      'burnMs', 'dazeMs', 'noDoubleMs', 'noHealMs', 'noDefendMs', 'backlashMs',
+      'anchorBacklashMs', 'possessEnemyMs', 'cloneRemainMs'
     ];
 
-    function getUnitPos(tNum, idx) {
+    function getUnitPos(tNum, idx, ignoreAllyAttach = false) {
       const units = state?.battle?.teams[tNum]?.units || [];
       const u = units[idx];
       if (!u) return { x: stageW * (tNum === 1 ? 0.25 : 0.75), y: stageH * 0.55 };
 
       if (!u.isSummon) {
+        if (!ignoreAllyAttach) {
+          const allyHost = getActivePossessedAlly(u, tNum);
+          if (allyHost && allyHost.idx !== idx) {
+            const hp = getUnitPos(tNum, allyHost.idx, true);
+            return { x: hp.x + (tNum === 1 ? -26 : 26), y: hp.y - 22 };
+          }
+        }
         const mains = units.filter(x => !x.isSummon);
         const mIdx = mains.indexOf(u);
         const x = tNum === 1 ? stageW * 0.17 : stageW * 0.83;
@@ -4389,7 +5142,7 @@
       });
       if (b.finishing) return;
 
-      // 2. 全場正面／負面／護盾／防禦／領域標籤即時倒數
+      // 2. 全場正面／負面／護盾／防禦／奪舍／克隆／領域標籤即時倒數
       let tagExpiredDirty = false;
       [1, 2].forEach(tNum => {
         b.teams[tNum].units.forEach(u => {
@@ -4399,6 +5152,12 @@
               if (u[k] === 0 && isAuth) {
                 if (k === 'shieldMs') u.shield = 0;
                 if (k === 'backlashMs') { u.backlashSourceTeam = 0; u.backlashSourceUid = null; }
+                if (k === 'anchorBacklashMs') { u.anchorBacklashSourceUid = null; }
+                if (k === 'possessEnemyMs') { u.possessingEnemyUid = null; }
+                if (k === 'cloneRemainMs' && u.isTempClone) {
+                  u.hp = 0;
+                  u.absorbed = true;
+                }
                 tagExpiredDirty = true;
               }
             }
@@ -4415,6 +5174,11 @@
 
       if (isAuth && tagExpiredDirty) {
         b.fields = b.fields.filter(f => f.remainMs > 0);
+        [1, 2].forEach(side => {
+          b.teams[side].units = b.teams[side].units.filter(su => !su.isSummon || (su.hp > 0 && !su.absorbed));
+          syncSkeletonGiantSplitHp(side);
+          syncBoarStats(side);
+        });
         ensureValidSelections();
         renderBattleHUD();
         pushStateToGuest(true);
@@ -4487,6 +5251,43 @@
       const mySelectedUnit = state.battle.teams[myT]?.units[selectedAllyIdx];
       const bob = Math.sin(now / 360) * 3.5;
 
+      // 繪製鬆弛熊《絨毛附身》與心魔《奪舍寄生》動態靈魂連結線
+      [1, 2].forEach(tNum => {
+        state.battle.teams[tNum].units.forEach((u, idx) => {
+          if (u.hp <= 0 || u.isSplit || u.absorbed) return;
+          const p1 = getUnitPos(tNum, idx);
+          const y1 = p1.y + bob * (tNum === 1 ? 1 : -1);
+
+          const allyHost = getActivePossessedAlly(u, tNum);
+          if (allyHost) {
+            const p2 = getUnitPos(allyHost.team, allyHost.idx, true);
+            const y2 = p2.y + bob * (tNum === 1 ? 1 : -1);
+            ctx.beginPath();
+            ctx.moveTo(p1.x, y1);
+            ctx.lineTo(p2.x, y2);
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+          }
+
+          const enemyHost = getActivePossessedEnemy(u, tNum);
+          if (enemyHost) {
+            const p2 = getUnitPos(enemyHost.team, enemyHost.idx);
+            const y2 = p2.y + bob * (enemyHost.team === 1 ? 1 : -1);
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(p1.x, y1);
+            ctx.quadraticCurveTo((p1.x + p2.x) / 2, Math.min(y1, y2) - 28, p2.x, y2);
+            ctx.strokeStyle = '#e879f9';
+            ctx.lineWidth = 2.6;
+            ctx.setLineDash([7, 5]);
+            ctx.lineDashOffset = -(now / 35);
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+      });
+
       [1, 2].forEach(tNum => {
         const teamUnits = state.battle.teams[tNum].units;
         const visSummonCount = teamUnits.filter(x => x.isSummon && !x.absorbed).length;
@@ -4499,15 +5300,27 @@
           hitFlash[key] = (hitFlash[key] || 0) * 0.86;
           shieldsFx[key] = (shieldsFx[key] || 0) * 0.94;
           const isDead = u.hp <= 0;
-          const radius = u.isSummon ? (visSummonCount > 10 ? 14 : (visSummonCount > 6 ? 16 : 20)) : 29;
+          const allyHost = !isDead ? getActivePossessedAlly(u, tNum) : null;
+          const enemyHost = !isDead ? getActivePossessedEnemy(u, tNum) : null;
+          const radius = allyHost ? 21 : (u.isSummon ? (visSummonCount > 10 ? 14 : (visSummonCount > 6 ? 16 : 20)) : 29);
 
-          ctx.globalAlpha = isDead ? 0.28 : (u.ghostMs > 0 ? 0.55 : 1);
+          ctx.globalAlpha = isDead ? 0.28 : (u.ghostMs > 0 ? 0.55 : (allyHost ? 0.82 : 1));
 
-          if (!isDead && u.isSummon && u.summonType === 'elephant') {
+          // 統一嘲諷金色脈衝光環（巨象／肢體傀儡／蝙蝠首領）
+          if (!isDead && isTauntUnit(u)) {
             ctx.beginPath();
             ctx.arc(p.x, y, radius + 8 + Math.sin(now / 180) * 3, 0, Math.PI * 2);
             ctx.strokeStyle = '#fbbf24';
             ctx.lineWidth = 3;
+            ctx.stroke();
+          }
+
+          // 心魔奪舍無敵紫晶光環（實體清晰可見且可被選中）
+          if (enemyHost) {
+            ctx.beginPath();
+            ctx.arc(p.x, y, radius + 9 + Math.sin(now / 150) * 2.5, 0, Math.PI * 2);
+            ctx.strokeStyle = '#e879f9';
+            ctx.lineWidth = 2.6;
             ctx.stroke();
           }
 
@@ -4529,10 +5342,12 @@
           ctx.fillStyle = hitFlash[key] > 0.2 ? 'rgba(244,63,94,0.7)' : (u.hex + '33');
           ctx.fill();
           ctx.lineWidth = u.isSummon ? 1.8 : 2.5;
-          ctx.strokeStyle = u.isSummon ? (u.summonType === 'mini_skeleton' ? '#cbd5e1' : '#fbbf24') : (tNum === 1 ? '#22d3ee' : '#fb7185');
+          ctx.strokeStyle = u.isTempClone
+            ? '#e879f9'
+            : (u.isSummon ? (u.summonType === 'mini_skeleton' ? '#cbd5e1' : '#fbbf24') : (tNum === 1 ? '#22d3ee' : '#fb7185'));
           ctx.stroke();
 
-          const fontSize = u.isSummon ? (visSummonCount > 10 ? 14 : 19) : 28;
+          const fontSize = allyHost ? 20 : (u.isSummon ? (visSummonCount > 10 ? 14 : 19) : 28);
           ctx.font = `${fontSize}px sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
@@ -4540,8 +5355,20 @@
 
           ctx.font = visSummonCount > 10 && u.isSummon ? 'bold 9px sans-serif' : 'bold 10px sans-serif';
           ctx.fillStyle = '#f8fafc';
-          const labelText = (visSummonCount > 8 && u.summonType === 'mini_skeleton') ? `${u.hp}血` : `${u.name}(${u.hp})`;
+          const labelText = (visSummonCount > 8 && u.summonType === 'mini_skeleton')
+            ? `${u.hp}血`
+            : `${u.name}(${u.hp})`;
           ctx.fillText(labelText, p.x, y + radius + 10);
+
+          if (!isDead && u.mindAnchorOwnerUid) {
+            ctx.font = 'bold 11px sans-serif';
+            ctx.fillStyle = '#f5d0fe';
+            ctx.fillText('⚓心錨', p.x, y - radius - 8);
+          } else if (!isDead && u.anchorBacklashMs > 0) {
+            ctx.font = 'bold 11px sans-serif';
+            ctx.fillStyle = '#fbcfe8';
+            ctx.fillText('💥攻反噬', p.x, y - radius - 8);
+          }
 
           const hasShieldOrDef = (u.shield > 0 && u.shieldMs > 0) || u.defendMs > 0;
           if (!isDead && (hasShieldOrDef || shieldsFx[key] > 0.1)) {
@@ -4602,7 +5429,7 @@
     }
 
     /* =========================================================================
-       12. 英雄六維雷達圖 SVG 生成器與三合一圖鑑（全 19 位靈動英雄）
+       12. 英雄新六維雷達圖（傷害、生存、壓制、靈活、控場、輔助）與全 22 位七大定位圖鑑
        ========================================================================= */
     function buildRadarSvg(dimsA, colorA, dimsB = null, colorB = '#fb7185') {
       const cx = 145, cy = 132, maxR = 86;
@@ -4722,11 +5549,11 @@
         const avg = Math.round(h.dims.reduce((a, b) => a + b, 0) / 6);
         const ovr = scoreToGrade(avg);
         const soloSec = calcCycleSeconds(20, h.agi);
-        const mainCostText = h.mainCost === 'dynamic' ? '動態消耗（當前生命值÷24 向上取整，約 2 至 5 點聖水）' : `消耗 ${h.mainCost} 點聖水`;
+        const mainCostText = h.mainCost === 'dynamic' ? '動態消耗（當前生命值÷26 向上取整，約 2 至 5 點聖水）' : `消耗 ${h.mainCost} 點聖水`;
 
         const passiveCard = h.passiveName ? `
           <div style="padding:11px;border-radius:12px;background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.48);">
-            <div style="font-size:12px;font-weight:900;color:#6ee7b7;margin-bottom:3px;">☠️ 專屬被動《${h.passiveName}》（全模式常駐生效）</div>
+            <div style="font-size:12px;font-weight:900;color:#6ee7b7;margin-bottom:3px;">🌟 專屬被動《${h.passiveName}》（全模式常駐生效）</div>
             <div style="font-size:13px;line-height:1.5;">${h.passiveDesc}</div>
           </div>
         ` : '';
@@ -4783,17 +5610,80 @@
           <div style="padding:11px;border-radius:12px;background:rgba(34,211,238,0.14);border:1px solid rgba(34,211,238,0.45);">
             <div style="font-size:12px;font-weight:900;color:#67e8f9;margin-bottom:6px;">⏳ 時空旅人「靈動加速＆時間標籤操控」核心戰術機制</div>
             <table class="enc-table">
-              <thead><tr><th>技能</th><th>作用對象</th><th>時空機制細節（全無上限）</th></tr></thead>
+              <thead><tr><th>技能</th><th>作用對象</th><th>時空機制細節（全無上限 · 含極限週期下限）</th></tr></thead>
               <tbody>
                 <tr>
                   <td style="font-weight:900;white-space:nowrap;">✨ 主技能《時空加速》</td>
                   <td style="white-space:nowrap;">自身與全隊行動條</td>
-                  <td style="color:#e2e8f0;">每次施放永久提升自身靈動 <b>+2</b>（無上限！），立即重算並縮短我方實際回合與行動點時間（單武將 <b>20 − 靈動</b>、雙武將 <b>30 − 雙英雄靈動之和</b>），並使當前充能條立即推進 2 秒。</td>
+                  <td style="color:#e2e8f0;">每次施放永久提升自身靈動 <b>+2</b>（無上限！），立即重算並縮短我方實際回合時間（單武將最低 <b>3.5 秒</b>、雙武將最低 <b>5.5 秒</b>），並使當前充能條立即推進 2 秒。</td>
                 </tr>
                 <tr>
                   <td style="font-weight:900;white-space:nowrap;">🌟 副技能《時間延展》</td>
                   <td style="white-space:nowrap;">全場我方標籤＆負面淨化</td>
-                  <td style="color:#e2e8f0;">將所有「我方使用的標籤」（含我方護盾標籤、防禦標籤、增益標籤、我方領域標籤，以及我方施加在敵方身上的灼燒／震懾／反噬等負面標籤）各延長<b>對手 1 輪實際回合時間</b>（可無限疊加延長），並同時<b>刪除我方承受的所有負面標籤與敵方領域</b>！</td>
+                  <td style="color:#e2e8f0;">將所有「我方使用的標籤」（含護盾／防禦／增益／心魔奪舍／女巫克隆體標籤、我方領域標籤及施加在敵方身上的灼燒／震懾／反噬／心錨反噬等負面標籤）各延長<b>對手 1 輪實際回合時間</b>，並<b>刪除我方承受的所有負面標籤與敵方領域</b>！</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        ` : '';
+
+        const relaxBearExtra = h.id === 'relax_bear' ? `
+          <div style="padding:11px;border-radius:12px;background:rgba(245,158,11,0.14);border:1px solid rgba(251,191,36,0.45);">
+            <div style="font-size:12px;font-weight:900;color:#fde047;margin-bottom:6px;">🧸 鬆弛熊「四肢傀儡嘲諷＆絨毛附身共生」戰術機制一覽</div>
+            <table class="enc-table">
+              <thead><tr><th>技能／單位</th><th>生命與攻擊</th><th>核心機制與風險回報</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:900;white-space:nowrap;">🦾《四肢分離》肢體傀儡</td>
+                  <td style="font-family:var(--font-mono);white-space:nowrap;">血量＝熊當前血20%<br>攻擊力＝16（極高）</td>
+                  <td style="color:#e2e8f0;">隨機分裂左臂／右臂／左腿／右腿傀儡並相應扣除自身 20% 生命值；傀儡在場時強制<b>嘲諷</b>敵方單體目標，且每輪自動以 16 點極高傷害重擊敵軍！</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:900;white-space:nowrap;">🧸《絨毛附身》隊友共生</td>
+                  <td style="font-family:var(--font-mono);white-space:nowrap;">開啟 3 水／取消 0 水</td>
+                  <td style="color:#e2e8f0;">附身隨機存活隊友並<b>無法被選中</b>，立即及每輪隨機賦予隊友<b>「+22 生命」</b>、<b>「狂暴(+4攻&30%吸血)」</b>或<b>「24 護盾標籤」</b>；<b>若附身期間隊友陣亡則鬆弛熊同時陣亡</b>，再次開啟即可取消附身！</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        ` : '';
+
+        const innerDemonExtra = h.id === 'inner_demon' ? `
+          <div style="padding:11px;border-radius:12px;background:rgba(192,38,211,0.14);border:1px solid rgba(232,121,249,0.45);">
+            <div style="font-size:12px;font-weight:900;color:#f5d0fe;margin-bottom:6px;">👁️ 心魔「心錨二段反噬＆奪舍無敵轉嫁」戰術機制一覽</div>
+            <table class="enc-table">
+              <thead><tr><th>技能階段</th><th>消耗與持續</th><th>精神操控細節</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:900;white-space:nowrap;">⚓《心錨引爆》二段式</td>
+                  <td style="font-family:var(--font-mono);white-space:nowrap;">2 聖水 · 反噬 2 輪</td>
+                  <td style="color:#e2e8f0;"><b>首次釋放</b>植入「心錨標籤」並造成 100% 傷害；<b>再次釋放</b>引爆心錨造成 10 點傷害並開啟 2 輪「心錨反噬」——期間對方若使用<b>攻擊（普攻／二段）</b>立即觸發反噬自傷！</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:900;white-space:nowrap;">🔮《奪舍寄生》敵身轉嫁</td>
+                  <td style="font-family:var(--font-mono);white-space:nowrap;">5 聖水 · 持續對手 2 輪</td>
+                  <td style="color:#e2e8f0;">附身敵人期間心魔完全<b>無敵</b>但場上<b>仍顯示實體</b>且可被選中：若心魔被敵方<b>攻擊選中</b>，直接扣除被附身敵人血量；若被<b>技能選中</b>，該技能直接作用於被附身敵人！</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        ` : '';
+
+        const witchExtra = h.id === 'witch' ? `
+          <div style="padding:11px;border-radius:12px;background:rgba(168,85,247,0.14);border:1px solid rgba(192,132,252,0.45);">
+            <div style="font-size:12px;font-weight:900;color:#e9d5ff;margin-bottom:6px;">🦇 女巫「每輪生蝠進化首領＆單輪全軍克隆」戰術機制一覽</div>
+            <table class="enc-table">
+              <thead><tr><th>召喚物／技能</th><th>數值</th><th>召喚師軍團連動</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:900;white-space:nowrap;">🦇 夜行蝙蝠 → 蝙蝠首領</td>
+                  <td style="font-family:var(--font-mono);white-space:nowrap;">夜蝠：8 血 / 4 攻<br>首領：30 血 / 6 攻</td>
+                  <td style="color:#e2e8f0;">開局與每輪固定生成 1 隻夜行蝙蝠；施放主技能《血月統御》後該輪蝙蝠進化為<b>蝙蝠首領</b>（血量升至 30 點並具有強制<b>嘲諷</b>）。</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:900;white-space:nowrap;">🪞 副技能《魔影克隆》</td>
+                  <td style="font-family:var(--font-mono);white-space:nowrap;">消耗 4 水 · 存在 1 輪</td>
+                  <td style="color:#e2e8f0;">瞬間複製場上<b>所有己方存活召喚物</b>（含蝙蝠首領、16 攻肢體傀儡、指數野豬、10 隻小骷髏等，無上限），在 1 輪內爆發雙倍召喚海壓制！</td>
                 </tr>
               </tbody>
             </table>
@@ -4809,13 +5699,13 @@
                   <span style="font-size:21px;font-weight:900;">${h.num}. ${h.name}</span>
                   <span class="grade-badge ${ovr.cls}" style="font-size:12px;padding:2px 8px;">綜合評級 ${ovr.label}</span>
                 </div>
-                <div style="display:flex;gap:6px;margin:5px 0;">
+                <div style="display:flex;gap:6px;margin:5px 0;flex-wrap:wrap;">
                   ${h.roles.map(r => `<span class="role-badge role-${r}">${r}</span>`).join('')}
                 </div>
                 <div style="display:flex;gap:12px;font-size:12px;font-family:var(--font-mono);margin-top:4px;flex-wrap:wrap;">
                   <span style="color:#fda4af;">生命值：${h.hpRange ? h.hpRange[0]+' 至 '+h.hpRange[1] : h.hp}</span>
                   <span style="color:#fbbf24;">攻擊力：${h.atkRange ? h.atkRange[0]+' 至 '+h.atkRange[1] : h.atk}</span>
-                  <span style="color:#22d3ee;font-weight:900;">靈動：${h.agi}（單武將實際週期 20 − ${h.agi} ＝ ${soloSec} 秒）</span>
+                  <span style="color:#22d3ee;font-weight:900;">靈動：${h.agi}（單將實際週期 max(3.5, 20 − ${h.agi}) ＝ ${soloSec} 秒）</span>
                   <span style="color:#c084fc;">初始聖水：${h.elx}</span>
                 </div>
               </div>
@@ -4855,6 +5745,9 @@
             ${druidExtra}
             ${skeletonExtra}
             ${timeTravelerExtra}
+            ${relaxBearExtra}
+            ${innerDemonExtra}
+            ${witchExtra}
             <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid var(--border-subtle);">
               <button onclick="stepInspectedHero(-1)" class="btn btn-ghost" style="padding:6px 14px;font-size:12px;">⬅️ 上一位</button>
               <span style="font-size:12px;color:var(--text-muted);">${h.num} / ${HEROES.length}</span>
@@ -4874,13 +5767,13 @@
           <div style="display:flex;flex-direction:column;gap:12px;">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
               <div style="background:rgba(8,47,73,0.45);border:1px solid var(--cyan);border-radius:10px;padding:8px 10px;">
-                <div style="font-size:11px;color:var(--cyan);font-weight:800;margin-bottom:4px;">🔵 比較英雄 A（靈動 ${hA.agi} · 單武將 ${calcCycleSeconds(20, hA.agi)}s）</div>
+                <div style="font-size:11px;color:var(--cyan);font-weight:800;margin-bottom:4px;">🔵 比較英雄 A（靈動 ${hA.agi} · 單將 ${calcCycleSeconds(20, hA.agi)}s）</div>
                 <select onchange="setCompareHero('A', this.value)" style="width:100%;background:#090d1c;color:#fff;border:1px solid var(--border-subtle);border-radius:8px;padding:6px;font-size:13px;">
                   ${optionsA}
                 </select>
               </div>
               <div style="background:rgba(76,5,25,0.45);border:1px solid var(--rose);border-radius:10px;padding:8px 10px;">
-                <div style="font-size:11px;color:var(--rose);font-weight:800;margin-bottom:4px;">🔴 比較英雄 B（靈動 ${hB.agi} · 單武將 ${calcCycleSeconds(20, hB.agi)}s）</div>
+                <div style="font-size:11px;color:var(--rose);font-weight:800;margin-bottom:4px;">🔴 比較英雄 B（靈動 ${hB.agi} · 單將 ${calcCycleSeconds(20, hB.agi)}s）</div>
                 <select onchange="setCompareHero('B', this.value)" style="width:100%;background:#090d1c;color:#fff;border:1px solid var(--border-subtle);border-radius:8px;padding:6px;font-size:13px;">
                   ${optionsB}
                 </select>
@@ -4889,7 +5782,7 @@
 
             ${hA.id !== hB.id ? `
               <div style="padding:8px 12px;border-radius:10px;background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.4);font-size:12px;color:#e2e8f0;text-align:center;">
-                🤝 若於<b>雙武將模式</b>同隊搭檔：雙英雄靈動之和 <b>${hA.agi} ＋ ${hB.agi} ＝ ${dualPairAgi}</b> → 實際雙行動點週期 <b>30 − ${dualPairAgi} ＝ ${dualPairSec} 秒</b>
+                🤝 若於<b>雙武將模式</b>同隊搭檔：雙英雄靈動之和 <b>${hA.agi} ＋ ${hB.agi} ＝ ${dualPairAgi}</b> → 實際雙行動點週期 <b>max(5.5, 30 − ${dualPairAgi}) ＝ ${dualPairSec} 秒</b>
               </div>
             ` : ''}
 
@@ -4915,7 +5808,7 @@
         const list = HEROES.filter(h => encTableFilter === '全部' || h.roles.includes(encTableFilter));
         body.innerHTML = `
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-            ${['全部', '坦克', '輸出', '特殊輔助', '控制'].map(r => `
+            ${HERO_ROLE_FILTERS.map(r => `
               <button onclick="setEncTableFilter('${r}')" class="btn ${encTableFilter === r ? 'btn-primary' : 'btn-ghost'}" style="padding:4px 10px;font-size:11px;">
                 ${r === '全部' ? `全部 (${HEROES.length})` : r}
               </button>
@@ -4924,7 +5817,7 @@
           <div style="overflow-x:auto;">
             <table class="enc-table">
               <thead>
-                <tr><th>英雄名稱</th><th>評級</th><th>基礎數值＆靈動週期</th><th>主技能與被動（全模式開放）</th><th>副技能（雙武將模式解鎖）</th></tr>
+                <tr><th>英雄名稱＆定位</th><th>評級</th><th>基礎數值＆靈動週期</th><th>主技能與被動（全模式開放）</th><th>副技能（雙武將模式解鎖）</th></tr>
               </thead>
               <tbody>
                 ${list.map(h => {
@@ -4948,8 +5841,31 @@
     }
 
     /* =========================================================================
-       13. 鍵盤與啟動（支援 Tab 同機切換與 GitHub Pages ?room=XXXXXX 邀請連結自動帶入）
+       13. 鍵盤、聯機背景同步守護與啟動（支援 Tab 同機切換與 ?room=XXXXXX 邀請連結自動帶入）
        ========================================================================= */
+    function onlineWatchdogTick() {
+      if (gameMode !== 'online' || !peerConn || !peerConn.open || !state) return;
+      const now = performance.now();
+      if (myRole === 1) {
+        if (state.phase === 'battle' && state.battle && !state.battle.finishing && now - lastFrameTime > 280) {
+          const dt = Math.min(300, Math.max(16, now - lastFrameTime));
+          lastFrameTime = now;
+          tickRealTimeBattle(dt, now);
+        }
+        if (now - lastNetSyncTime >= 1100) {
+          pushStateToGuest(state.phase !== 'battle');
+        }
+      } else if (myRole === 2) {
+        const roundModalOpen = !document.getElementById('roundModal').classList.contains('hidden');
+        if (roundModalOpen && state.phase !== 'round_end' && state.phase !== 'match_end') {
+          syncGuestView();
+        }
+        if ((state.phase === 'round_end' || state.phase === 'select') && now - lastGuestRecvTime >= 1800) {
+          sendIntentToHost({ kind: 'REQUEST_SYNC' });
+        }
+      }
+    }
+
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeModal('heroTabsModal');
@@ -4974,6 +5890,7 @@
           }
         }
       } catch (e) {}
+      if (!onlineWatchdogTimer) onlineWatchdogTimer = setInterval(onlineWatchdogTick, 500);
       if (!rafId) rafId = requestAnimationFrame(mainLoop);
     };
   </script>
